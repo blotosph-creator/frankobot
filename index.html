@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#eef3fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#090d16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e9f0fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#081022" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>ФранкоБот — Розклад ЖДУ та НЛІФ у Telegram</title>
@@ -27,11 +27,11 @@
         ? saved
         : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.dataset.theme = theme;
-      document.documentElement.style.backgroundColor = theme === 'dark' ? '#090d16' : '#eef3fa';
+      document.documentElement.style.backgroundColor = theme === 'dark' ? '#081022' : '#e9f0fb';
       if (saved === 'dark' || saved === 'light') {
         document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
           m.removeAttribute('media');
-          m.content = theme === 'dark' ? '#090d16' : '#eef3fa';
+          m.content = theme === 'dark' ? '#081022' : '#e9f0fb';
         });
       }
     } catch {
@@ -45,12 +45,13 @@
     --gutter: 24px;
     --grid-gap: 20px;
     --radius: 24px;
-    --bg-base: #eef3fa;
-    --bg-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.56) 0%, rgba(238, 243, 250, 0) 60%);
-    --orb-1: rgba(96, 165, 250, 0.30);
-    --orb-2: rgba(52, 211, 153, 0.22);
-    --orb-3: rgba(167, 139, 250, 0.22);
-    --orb-4: rgba(56, 189, 248, 0.20);
+    --bg-base: #e9f0fb;
+    --bg-sheen: linear-gradient(155deg, rgba(219, 234, 254, 0.72) 0%, rgba(238, 243, 250, 0.35) 48%, rgba(209, 250, 229, 0.42) 100%);
+    --orb-1: rgba(37, 99, 235, 0.28);
+    --orb-2: rgba(16, 185, 129, 0.24);
+    --orb-3: rgba(99, 102, 241, 0.24);
+    --orb-4: rgba(14, 165, 233, 0.26);
+    --orb-5: rgba(30, 58, 138, 0.16);
     --glass-card: rgba(255, 255, 255, 0.74);
     --glass-sub: rgba(255, 255, 255, 0.66);
     --glass-strong: rgba(255, 255, 255, 0.92);
@@ -93,12 +94,13 @@
   }
 
   html[data-theme="dark"] {
-    --bg-base: #090d16;
-    --bg-sheen: linear-gradient(160deg, rgba(0, 0, 0, 0.24) 0%, rgba(9, 13, 22, 0) 60%);
-    --orb-1: rgba(37, 99, 235, 0.32);
-    --orb-2: rgba(16, 185, 129, 0.22);
-    --orb-3: rgba(99, 102, 241, 0.28);
-    --orb-4: rgba(14, 165, 233, 0.20);
+    --bg-base: #081022;
+    --bg-sheen: linear-gradient(155deg, #0c1b3a 0%, #081124 48%, #071928 100%);
+    --orb-1: rgba(37, 99, 235, 0.46);
+    --orb-2: rgba(16, 185, 129, 0.28);
+    --orb-3: rgba(99, 102, 241, 0.34);
+    --orb-4: rgba(14, 165, 233, 0.30);
+    --orb-5: rgba(29, 78, 216, 0.34);
     --glass-card: rgba(24, 32, 48, 0.64);
     --glass-sub: rgba(15, 23, 42, 0.58);
     --glass-strong: rgba(30, 41, 59, 0.88);
@@ -154,15 +156,15 @@
     min-height: 100dvh;
     font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     color: var(--text);
-    background-color: var(--bg-base);
+    background-color: transparent;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
     position: relative;
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+    transition: color 0.3s var(--ease);
   }
 
-  /* Oversized fixed layer covers top Dynamic Island/notch, bottom iOS toolbar collapse & overscroll */
+  /* Rich multi-color deep-blue Liquid Glass aurora (viewport-scaled so mobile & desktop both glow evenly) */
   .aurora {
     position: fixed;
     top: -160px;
@@ -175,10 +177,11 @@
     pointer-events: none;
     background-color: var(--bg-base);
     background-image:
-      radial-gradient(640px 540px at 10% 14%, var(--orb-1), transparent 68%),
-      radial-gradient(620px 520px at 88% 18%, var(--orb-2), transparent 66%),
-      radial-gradient(700px 580px at 78% 72%, var(--orb-3), transparent 70%),
-      radial-gradient(560px 480px at 16% 84%, var(--orb-4), transparent 68%),
+      radial-gradient(82vw 58vh at 10% 10%, var(--orb-1), transparent 64%),
+      radial-gradient(76vw 54vh at 92% 16%, var(--orb-2), transparent 62%),
+      radial-gradient(74vw 56vh at 52% 46%, var(--orb-5), transparent 66%),
+      radial-gradient(84vw 60vh at 86% 78%, var(--orb-3), transparent 64%),
+      radial-gradient(78vw 54vh at 12% 86%, var(--orb-4), transparent 64%),
       var(--bg-sheen);
     transform: translateZ(0);
   }
@@ -1633,7 +1636,7 @@
   function applyTheme(theme, persist = false) {
     const dark = theme === 'dark';
     document.documentElement.dataset.theme = theme;
-    const bg = dark ? '#090d16' : '#eef3fa';
+    const bg = dark ? '#081022' : '#e9f0fb';
     document.documentElement.style.backgroundColor = bg;
     if (persist) {
       document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
