@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" id="themeColorMeta" content="#eef3fa">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#eef3fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090d16" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>ФранкоБот — Розклад ЖДУ та НЛІФ у Telegram</title>
 <meta name="description" content="Офіційний розклад занять ЖДУ ім. Івана Франка та НЛІФ, сповіщення про зміни, домашні завдання та пошук вільних аудиторій у Telegram-боті та Mini App.">
 <link rel="canonical" href="https://frankobot.pp.ua/">
@@ -25,8 +27,13 @@
         ? saved
         : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.dataset.theme = theme;
-      const m = document.getElementById('themeColorMeta');
-      if (m) m.content = theme === 'dark' ? '#090d16' : '#eef3fa';
+      document.documentElement.style.backgroundColor = theme === 'dark' ? '#090d16' : '#eef3fa';
+      if (saved === 'dark' || saved === 'light') {
+        document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
+          m.removeAttribute('media');
+          m.content = theme === 'dark' ? '#090d16' : '#eef3fa';
+        });
+      }
     } catch {
       document.documentElement.dataset.theme = 'light';
     }
@@ -155,19 +162,21 @@
     transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
   }
 
-  /* Oversized fixed layer covers iOS Safari dynamic toolbar collapse + rubber-band overscroll edge-to-edge */
+  /* Oversized fixed layer covers top Dynamic Island/notch, bottom iOS toolbar collapse & overscroll */
   .aurora {
     position: fixed;
-    top: -120px;
-    left: -20px;
-    right: -20px;
-    bottom: -180px;
-    min-height: 120lvh;
+    top: -160px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: calc(100vh + 320px);
+    height: calc(100lvh + 320px);
     z-index: -1;
     pointer-events: none;
-    background:
-      radial-gradient(640px 540px at 10% 10%, var(--orb-1), transparent 68%),
-      radial-gradient(620px 520px at 88% 16%, var(--orb-2), transparent 66%),
+    background-color: var(--bg-base);
+    background-image:
+      radial-gradient(640px 540px at 10% 14%, var(--orb-1), transparent 68%),
+      radial-gradient(620px 520px at 88% 18%, var(--orb-2), transparent 66%),
       radial-gradient(700px 580px at 78% 72%, var(--orb-3), transparent 70%),
       radial-gradient(560px 480px at 16% 84%, var(--orb-4), transparent 68%),
       var(--bg-sheen);
@@ -206,12 +215,13 @@
     }
   }
 
-  /* Sticky Glass Navigation — aligned to exact container width */
+  /* Sticky Glass Navigation — padding instead of margin prevents top margin collapse above body */
   .nav-wrap {
     position: sticky;
-    top: 12px;
+    top: 0;
     z-index: 40;
-    margin-top: 12px;
+    padding-top: calc(12px + env(safe-area-inset-top, 0px));
+    margin-top: 0;
   }
   .nav {
     padding: 8px 10px 8px 12px;
@@ -1051,7 +1061,7 @@
       --grid-gap: 14px;
       --radius: 20px;
     }
-    .nav-wrap { top: 10px; margin-top: 10px; }
+    .nav-wrap { top: 0; padding-top: calc(10px + env(safe-area-inset-top, 0px)); margin-top: 0; }
     .nav { padding: 7px 8px 7px 10px; gap: 8px; }
     .brand img { width: 34px; height: 34px; }
     .brand-name { font-size: 15.5px; }
@@ -1623,8 +1633,14 @@
   function applyTheme(theme, persist = false) {
     const dark = theme === 'dark';
     document.documentElement.dataset.theme = theme;
-    const tc = document.getElementById('themeColorMeta');
-    if (tc) tc.content = dark ? '#090d16' : '#eef3fa';
+    const bg = dark ? '#090d16' : '#eef3fa';
+    document.documentElement.style.backgroundColor = bg;
+    if (persist) {
+      document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
+        m.removeAttribute('media');
+        m.content = bg;
+      });
+    }
     if (persist) {
       try { localStorage.setItem('frankobot_site_theme', theme); } catch {}
     }
