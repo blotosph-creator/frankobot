@@ -234,11 +234,16 @@
     -webkit-backdrop-filter: blur(24px) saturate(170%);
     border: 1px solid var(--nav-border);
     box-shadow: var(--shadow-glass);
+    transition: border-radius 0.34s var(--ease), box-shadow 0.34s var(--ease), background-color 0.28s var(--ease);
+  }
+  .nav-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    width: 100%;
   }
+  .menu-toggle, .nav-mobile-menu { display: none; }
   .brand {
     display: flex;
     align-items: center;
@@ -525,7 +530,7 @@
   }
 
   /* Sections */
-  section { padding: 56px 0; }
+  section { padding: 56px 0; scroll-margin-top: 84px; }
   .sec-head { max-width: 680px; margin-bottom: 30px; }
   .sec-head.center { margin: 0 auto 34px; text-align: center; }
   .sec-head h2 {
@@ -1066,9 +1071,134 @@
     *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   }
 
-  /* Tablet (<= 980px) */
+  /* Tablet & Mobile (<= 980px): Expandable Liquid Glass Island Menu */
   @media (max-width: 980px) {
     .nav-links { display: none; }
+    .nav {
+      border-radius: 28px;
+      overflow: hidden;
+    }
+    .nav.open {
+      border-radius: 26px;
+      box-shadow: var(--shadow-lift);
+      background: var(--glass-strong);
+    }
+    .menu-toggle {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--glass-sub);
+      color: var(--text);
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 var(--specular);
+      transition: background 0.22s var(--ease), transform 0.22s var(--ease), border-color 0.22s var(--ease);
+    }
+    .menu-toggle:active { transform: scale(0.93); }
+    .nav.open .menu-toggle {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+    .menu-bars {
+      width: 16px;
+      height: 12px;
+      position: relative;
+      display: block;
+    }
+    .menu-bars i {
+      position: absolute;
+      left: 0;
+      width: 16px;
+      height: 2px;
+      border-radius: 999px;
+      background: currentColor;
+      transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease, top 0.3s var(--ease);
+    }
+    .menu-bars i:nth-child(1) { top: 1px; }
+    .menu-bars i:nth-child(2) { top: 5px; }
+    .menu-bars i:nth-child(3) { top: 9px; }
+    .nav.open .menu-bars i:nth-child(1) { top: 5px; transform: rotate(45deg); }
+    .nav.open .menu-bars i:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+    .nav.open .menu-bars i:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+
+    .nav-mobile-menu {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+    }
+    .nav.open .nav-mobile-menu {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .nav-mobile-inner {
+      overflow: hidden;
+    }
+    .nav-mobile-list {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-mobile-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      background: transparent;
+      transform: translateY(-6px);
+      opacity: 0;
+      transition:
+        background 0.2s var(--ease),
+        color 0.2s var(--ease),
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.26s ease;
+    }
+    .nav.open .nav-mobile-list a {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .nav.open .nav-mobile-list a:nth-child(1) { transition-delay: 0.03s; }
+    .nav.open .nav-mobile-list a:nth-child(2) { transition-delay: 0.06s; }
+    .nav.open .nav-mobile-list a:nth-child(3) { transition-delay: 0.09s; }
+    .nav.open .nav-mobile-list a:nth-child(4) { transition-delay: 0.12s; }
+    .nav.open .nav-mobile-list a:nth-child(5) { transition-delay: 0.15s; }
+    .nav-mobile-list a:hover,
+    .nav-mobile-list a:active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+    .nav-m-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-m-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dot, var(--accent));
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot, var(--accent)) 20%, transparent);
+      flex-shrink: 0;
+    }
+    .nav-m-chev {
+      color: var(--hint);
+      opacity: 0.7;
+      font-size: 16px;
+      line-height: 1;
+    }
+
     .hero { padding: 36px 0 48px; }
     .hero-copy, .hero-visual { grid-column: span 12; }
     .hero-lead, .hero-stats { max-width: none; }
@@ -1131,12 +1261,14 @@
       --radius: 20px;
     }
     .nav-wrap { top: 0; padding-top: calc(10px + env(safe-area-inset-top, 0px)); margin-top: 0; }
-    .nav { padding: 7px 8px 7px 10px; gap: 8px; }
+    .nav { padding: 7px 8px 7px 10px; }
+    .nav-bar { gap: 8px; }
     .brand img { width: 34px; height: 34px; }
     .brand-name { font-size: 15.5px; }
     .brand-sub { display: none; }
-    .theme-btn { width: 36px; height: 36px; }
-    .btn-nav { padding: 8px 13px; font-size: 13px; gap: 6px; }
+    .theme-btn, .menu-toggle { width: 36px; height: 36px; }
+    .nav-actions { gap: 6px; }
+    .btn-nav { padding: 8px 12px; font-size: 13px; gap: 6px; }
     .btn-nav .nav-cta-extra { display: none; }
 
     .hero { padding: 24px 0 36px; }
@@ -1222,30 +1354,48 @@
 <!-- Floating Liquid Glass Navbar -->
 <div class="nav-wrap">
   <div class="container">
-    <nav class="nav" aria-label="Головна навігація">
-      <a class="brand" href="#">
-        <img src="img/avatar-bot.png" alt="ФранкоБот">
-        <div>
-          <span class="brand-name">ФранкоБот</span>
-          <span class="brand-sub">Розклад ЖДУ та НЛІФ</span>
-        </div>
-      </a>
-      <div class="nav-links">
-        <a href="#features">Можливості</a>
-        <a href="#bot-app">Бот і Mini App</a>
-        <a href="#story">Історія</a>
-        <a href="#trust">Приватність</a>
-        <a href="#support">Контакти</a>
-      </div>
-      <div class="nav-actions">
-        <button type="button" class="theme-btn" id="themeToggle" aria-label="Перемкнути тему" title="Перемкнути світлу / темну тему">
-          <svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        </button>
-        <a class="btn btn-primary btn-nav" href="https://t.me/NLIF_UA_BOT" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.3-1.2-.9-2.1-2-1.7L2.8 9.6c-1.2.5-1.1 2.2.1 2.5l4.4 1.3 1.7 5.3c.3 1 1.6 1.2 2.2.4l2.5-3 4.6 3.4c.9.7 2.2.2 2.4-.9l1.2-14zM9.2 13.4l8.3-5.2-6.6 6.6-.4 2.7-1.3-4.1z"/></svg>
-          Відкрити<span class="nav-cta-extra"> бота</span>
+    <nav class="nav" id="siteNav" aria-label="Головна навігація">
+      <div class="nav-bar">
+        <a class="brand" href="#">
+          <img src="img/avatar-bot.png" alt="ФранкоБот">
+          <div>
+            <span class="brand-name">ФранкоБот</span>
+            <span class="brand-sub">Розклад ЖДУ та НЛІФ</span>
+          </div>
         </a>
+        <div class="nav-links">
+          <a href="#features">Можливості</a>
+          <a href="#bot-app">Бот і Mini App</a>
+          <a href="#story">Історія</a>
+          <a href="#trust">Приватність</a>
+          <a href="#support">Контакти</a>
+        </div>
+        <div class="nav-actions">
+          <button type="button" class="theme-btn" id="themeToggle" aria-label="Перемкнути тему" title="Перемкнути світлу / темну тему">
+            <svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <a class="btn btn-primary btn-nav" href="https://t.me/NLIF_UA_BOT" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.3-1.2-.9-2.1-2-1.7L2.8 9.6c-1.2.5-1.1 2.2.1 2.5l4.4 1.3 1.7 5.3c.3 1 1.6 1.2 2.2.4l2.5-3 4.6 3.4c.9.7 2.2.2 2.4-.9l1.2-14zM9.2 13.4l8.3-5.2-6.6 6.6-.4 2.7-1.3-4.1z"/></svg>
+            Відкрити<span class="nav-cta-extra"> бота</span>
+          </a>
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Меню навігації" aria-expanded="false" aria-controls="mobileNavMenu">
+            <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable column inside the same Liquid Glass island (mobile only) -->
+      <div class="nav-mobile-menu" id="mobileNavMenu">
+        <div class="nav-mobile-inner">
+          <div class="nav-mobile-list">
+            <a href="#features"><span class="nav-m-left"><span class="nav-m-dot" style="--dot:#2563eb;"></span>Можливості</span><span class="nav-m-chev">›</span></a>
+            <a href="#bot-app"><span class="nav-m-left"><span class="nav-m-dot" style="--dot:#10b981;"></span>МініАПП</span><span class="nav-m-chev">›</span></a>
+            <a href="#story"><span class="nav-m-left"><span class="nav-m-dot" style="--dot:#8b5cf6;"></span>Історія</span><span class="nav-m-chev">›</span></a>
+            <a href="#trust"><span class="nav-m-left"><span class="nav-m-dot" style="--dot:#0ea5e9;"></span>Приватність</span><span class="nav-m-chev">›</span></a>
+            <a href="#support"><span class="nav-m-left"><span class="nav-m-dot" style="--dot:#f59e0b;"></span>Контакти</span><span class="nav-m-chev">›</span></a>
+          </div>
+        </div>
       </div>
     </nav>
   </div>
@@ -1795,6 +1945,22 @@
   cardBtns.forEach(btn => btn.addEventListener('click', () => setCardTheme(btn.dataset.cardTheme)));
   roomBtns.forEach(btn => btn.addEventListener('click', () => setRoomsView(btn.dataset.roomsView)));
 
+  // Mobile Liquid Glass Island Menu toggle
+  const siteNav = document.getElementById('siteNav');
+  const menuToggle = document.getElementById('menuToggle');
+  function setMenuOpen(open) {
+    siteNav.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+  }
+  menuToggle.addEventListener('click', e => {
+    e.stopPropagation();
+    setMenuOpen(!siteNav.classList.contains('open'));
+  });
+  document.querySelectorAll('#mobileNavMenu a').forEach(a => a.addEventListener('click', () => setMenuOpen(false)));
+  document.addEventListener('click', e => {
+    if (siteNav.classList.contains('open') && !siteNav.contains(e.target)) setMenuOpen(false);
+  });
+
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lbImg');
   const lbCap = document.getElementById('lbCap');
@@ -1806,7 +1972,9 @@
   const closeLb = () => lb.classList.remove('open');
   document.getElementById('lbClose').addEventListener('click', closeLb);
   lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeLb(); setMenuOpen(false); }
+  });
 </script>
 </body>
 </html>
