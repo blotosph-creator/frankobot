@@ -751,6 +751,72 @@
     color: var(--text);
   }
 
+  /* Origin Story section */
+  .story-panel {
+    padding: 32px;
+    background: var(--cta-bg);
+  }
+  .story-head {
+    max-width: 760px;
+    margin-bottom: 24px;
+  }
+  .story-head h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin: 12px 0 10px;
+    font-weight: 800;
+  }
+  .story-head p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--body);
+  }
+  .story-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+  .story-card {
+    position: relative;
+    padding: 20px 20px 20px 24px;
+    border-radius: 18px;
+    background: var(--glass-sub);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+  }
+  .story-card::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 18px;
+    bottom: 18px;
+    width: 3.5px;
+    border-radius: 999px;
+    background: var(--bar, var(--accent));
+  }
+  .story-tag {
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.02em;
+    color: var(--tag-col, var(--accent-text));
+    margin-bottom: 6px;
+  }
+  .story-card h3 {
+    margin: 0 0 6px;
+    font-size: 16.5px;
+    letter-spacing: -0.015em;
+  }
+  .story-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--hint);
+  }
+
   /* Roles & Privacy — equal-height 2-col */
   .trust-grid {
     display: grid;
@@ -1047,7 +1113,7 @@
       box-shadow: none;
     }
 
-    .bento-4, .trust-grid, .steps-grid { grid-template-columns: 1fr; }
+    .bento-4, .trust-grid, .steps-grid, .story-grid { grid-template-columns: 1fr; }
     .bot-grid { grid-template-columns: 1fr; gap: 20px; }
     .bot-grid .device { max-width: 260px; }
     .app-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1121,6 +1187,12 @@
     .cats-strip { padding: 16px; }
     .cat-tag { font-size: 12.5px; padding: 6px 12px; }
 
+    .story-panel { padding: 20px; }
+    .story-head { margin-bottom: 18px; }
+    .story-head h2 { font-size: 23px; }
+    .story-head p { font-size: 14.5px; }
+    .story-card { padding: 16px 16px 16px 20px; }
+
     .trust-card { padding: 20px; }
     .trust-card h3 { font-size: 20px; }
     .mini-metrics { gap: 8px; }
@@ -1161,8 +1233,8 @@
       <div class="nav-links">
         <a href="#features">Можливості</a>
         <a href="#bot-app">Бот і Mini App</a>
-        <a href="#how">Як почати</a>
-        <a href="#trust">Ролі й приватність</a>
+        <a href="#story">Історія</a>
+        <a href="#trust">Приватність</a>
         <a href="#support">Контакти</a>
       </div>
       <div class="nav-actions">
@@ -1425,6 +1497,41 @@
         <span class="cat-tag">Магістратура</span>
         <span class="cat-tag">Аспірантура</span>
         <span class="cat-tag">Підвищення кваліфікації</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORIGIN STORY -->
+<section id="story">
+  <div class="container">
+    <div class="glass story-panel">
+      <div class="story-head">
+        <span class="pill pill-violet">Передісторія проєкту</span>
+        <h2>Створений, щоб спростити навчання студентам і викладачам</h2>
+        <p>
+          Ми започаткували ФранкоБот із простою метою — покращити освітній процес і прибрати щоденний хаос навколо розкладу. Особливо це відчувалося під час і після повітряних тривог, коли зв’язок ледь ловить, а дізнатися потрібну пару й аудиторію потрібно швидко.
+        </p>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-card" style="--bar: #2563eb; --tag-col: var(--accent-text);">
+          <span class="story-tag">01 · Ідея та старт</span>
+          <h3>Перший крок Максима й Євгена</h3>
+          <p>Усе почалося з власної ініціативи: Максим і Євген заклали концепцію сервісу, спроєктували його базову структуру та написали початковий код бота.</p>
+        </article>
+
+        <article class="story-card" style="--bar: #10b981; --tag-col: var(--mint-text);">
+          <span class="story-tag">02 · Команда «ІнфоЧек»</span>
+          <h3>Ключовий поштовх у розвитку</h3>
+          <p>До проєкту долучилася команда «ІнфоЧек» — разом посилили технічну частину, додали нові ідеї, Mini App, дизайн і продумали всі організаційні деталі.</p>
+        </article>
+
+        <article class="story-card" style="--bar: #8b5cf6; --tag-col: var(--violet-text);">
+          <span class="story-tag">03 · Результат сьогодні</span>
+          <h3>Живий сервіс для спільноти</h3>
+          <p>Спільна робота перетворила студентську ідею на повноцінний волонтерський інструмент для ЖДУ та НЛІФ, який щодня працює й оновлюється за вашими відгуками.</p>
+        </article>
       </div>
     </div>
   </div>
