@@ -1074,6 +1074,10 @@
   /* Tablet & Mobile (<= 980px): Expandable Liquid Glass Island Menu */
   @media (max-width: 980px) {
     .nav-links { display: none; }
+    .nav-wrap {
+      height: calc(68px + env(safe-area-inset-top, 0px));
+      overflow: visible;
+    }
     .nav {
       border-radius: 28px;
       overflow: hidden;
@@ -1260,7 +1264,12 @@
       --grid-gap: 14px;
       --radius: 20px;
     }
-    .nav-wrap { top: 0; padding-top: calc(10px + env(safe-area-inset-top, 0px)); margin-top: 0; }
+    .nav-wrap {
+      top: 0;
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+      height: calc(62px + env(safe-area-inset-top, 0px));
+      margin-top: 0;
+    }
     .nav { padding: 7px 8px 7px 10px; }
     .nav-bar { gap: 8px; }
     .brand img { width: 34px; height: 34px; }
@@ -1956,7 +1965,21 @@
     e.stopPropagation();
     setMenuOpen(!siteNav.classList.contains('open'));
   });
-  document.querySelectorAll('#mobileNavMenu a').forEach(a => a.addEventListener('click', () => setMenuOpen(false)));
+  document.querySelectorAll('#mobileNavMenu a').forEach(a => a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        setMenuOpen(false);
+        const top = target.getBoundingClientRect().top + window.scrollY - 82;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        if (history.replaceState) history.replaceState(null, '', href);
+        return;
+      }
+    }
+    setMenuOpen(false);
+  }));
   document.addEventListener('click', e => {
     if (siteNav.classList.contains('open') && !siteNav.contains(e.target)) setMenuOpen(false);
   });
