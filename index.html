@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#e9f0fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#081022" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eaf1fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070f21" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>ФранкоБот: розклад ЖДУ та НЛІФ у Telegram</title>
@@ -27,11 +27,12 @@
         ? saved
         : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.dataset.theme = theme;
-      document.documentElement.style.backgroundColor = theme === 'dark' ? '#081022' : '#e9f0fb';
+      const bg = theme === 'dark' ? '#070f21' : '#eaf1fc';
+      document.documentElement.style.backgroundColor = bg;
       if (saved === 'dark' || saved === 'light') {
         document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
           m.removeAttribute('media');
-          m.content = theme === 'dark' ? '#081022' : '#e9f0fb';
+          m.content = bg;
         });
       }
     } catch {
@@ -41,105 +42,125 @@
 </script>
 <style>
   :root {
-    --container-max: 1160px;
+    --max: 1180px;
     --gutter: 24px;
-    --grid-gap: 20px;
-    --radius: 24px;
-    --bg-base: #e9f0fb;
-    --bg-sheen: linear-gradient(155deg, rgba(219, 234, 254, 0.72) 0%, rgba(238, 243, 250, 0.35) 48%, rgba(209, 250, 229, 0.42) 100%);
+    --gap: 20px;
+    --radius: 26px;
+    --radius-sm: 18px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Light Liquid Glass palette */
+    --bg-base: #eaf1fc;
+    --bg-sheen: linear-gradient(155deg, rgba(219, 234, 254, 0.78) 0%, rgba(238, 244, 252, 0.45) 48%, rgba(209, 250, 229, 0.46) 100%);
     --orb-1: rgba(37, 99, 235, 0.28);
     --orb-2: rgba(16, 185, 129, 0.24);
-    --orb-3: rgba(99, 102, 241, 0.24);
-    --orb-4: rgba(14, 165, 233, 0.26);
-    --orb-5: rgba(30, 58, 138, 0.16);
-    --glass-card: rgba(255, 255, 255, 0.74);
-    --glass-sub: rgba(255, 255, 255, 0.66);
-    --glass-strong: rgba(255, 255, 255, 0.92);
-    --glass-header: rgba(242, 246, 253, 0.80);
-    --nav-border: rgba(255, 255, 255, 0.90);
-    --specular: rgba(255, 255, 255, 0.94);
+    --orb-3: rgba(99, 102, 241, 0.23);
+    --orb-4: rgba(14, 165, 233, 0.25);
+    --orb-5: rgba(30, 58, 138, 0.14);
+
+    --glass: rgba(255, 255, 255, 0.72);
+    --glass-sub: rgba(255, 255, 255, 0.62);
+    --glass-strong: rgba(255, 255, 255, 0.90);
+    --glass-nav: rgba(244, 248, 255, 0.80);
+    --glass-cta: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(235, 247, 255, 0.84) 100%);
+    --specular: rgba(255, 255, 255, 0.95);
     --border: rgba(15, 23, 42, 0.08);
-    --border-strong: rgba(15, 23, 42, 0.13);
-    --text: #0f172a;
+    --border-strong: rgba(15, 23, 42, 0.14);
+    --nav-border: rgba(255, 255, 255, 0.92);
+
+    --text: #0b1220;
     --body: #334155;
-    --hint: #526077;
+    --hint: #55637a;
+
     --accent: #2563eb;
-    --accent-soft: rgba(37, 99, 235, 0.09);
-    --accent-border: rgba(37, 99, 235, 0.17);
+    --accent-2: #0ea5e9;
+    --accent-soft: rgba(37, 99, 235, 0.10);
+    --accent-border: rgba(37, 99, 235, 0.20);
     --accent-text: #1d4ed8;
-    --mint-soft: rgba(16, 185, 129, 0.10);
-    --mint-border: rgba(16, 185, 129, 0.22);
+
+    --mint-soft: rgba(16, 185, 129, 0.11);
+    --mint-border: rgba(16, 185, 129, 0.24);
     --mint-text: #047857;
-    --violet-soft: rgba(139, 92, 246, 0.10);
-    --violet-border: rgba(139, 92, 246, 0.22);
+
+    --violet-soft: rgba(139, 92, 246, 0.11);
+    --violet-border: rgba(139, 92, 246, 0.24);
     --violet-text: #6d28d9;
-    --amber-soft: rgba(245, 158, 11, 0.11);
-    --amber-border: rgba(245, 158, 11, 0.25);
+
+    --amber-soft: rgba(245, 158, 11, 0.12);
+    --amber-border: rgba(245, 158, 11, 0.26);
     --amber-text: #b45309;
-    --stat-blue: #2563eb;
-    --stat-mint: #0d9488;
-    --stat-violet: #7c3aed;
-    --device-bg: linear-gradient(145deg, #ffffff 0%, #dce5f4 100%);
-    --device-bg-2: linear-gradient(145deg, #f8fafc 0%, #cfd9e8 100%);
-    --device-border: rgba(255, 255, 255, 0.96);
-    --seg-bg: rgba(15, 23, 42, 0.06);
+
+    --device-bg: linear-gradient(145deg, #ffffff 0%, #dbe4f3 100%);
+    --device-border: rgba(255, 255, 255, 0.98);
+    --seg-bg: rgba(15, 23, 42, 0.065);
     --seg-active: #ffffff;
-    --cta-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(236, 248, 255, 0.84) 100%);
-    --forget-bg: rgba(37, 99, 235, 0.06);
+    --seg-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
+    --forget-bg: rgba(37, 99, 235, 0.065);
     --forget-cmd-bg: #ffffff;
-    --shadow-glass: 0 12px 32px rgba(15, 23, 42, 0.055), inset 0 1px 0 var(--specular);
-    --shadow-lift: 0 22px 48px rgba(15, 23, 42, 0.095), inset 0 1px 0 var(--specular);
-    --shadow-phone: 0 22px 54px rgba(15, 23, 42, 0.15), 0 4px 12px rgba(15, 23, 42, 0.06);
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --shadow-glass: 0 14px 36px rgba(15, 23, 42, 0.06), inset 0 1px 0 var(--specular);
+    --shadow-lift: 0 22px 52px rgba(15, 23, 42, 0.10), inset 0 1px 0 var(--specular);
+    --shadow-phone: 0 24px 58px rgba(15, 23, 42, 0.16), 0 4px 14px rgba(15, 23, 42, 0.06);
   }
 
   html[data-theme="dark"] {
-    --bg-base: #081022;
-    --bg-sheen: linear-gradient(155deg, #0c1b3a 0%, #081124 48%, #071928 100%);
-    --orb-1: rgba(37, 99, 235, 0.46);
+    --bg-base: #070f21;
+    --bg-sheen: linear-gradient(155deg, #0d1d3d 0%, #071022 50%, #071b2b 100%);
+    --orb-1: rgba(37, 99, 235, 0.44);
     --orb-2: rgba(16, 185, 129, 0.28);
     --orb-3: rgba(99, 102, 241, 0.34);
     --orb-4: rgba(14, 165, 233, 0.30);
-    --orb-5: rgba(29, 78, 216, 0.34);
-    --glass-card: rgba(24, 32, 48, 0.64);
-    --glass-sub: rgba(15, 23, 42, 0.58);
-    --glass-strong: rgba(30, 41, 59, 0.88);
-    --glass-header: rgba(13, 18, 30, 0.78);
-    --nav-border: rgba(255, 255, 255, 0.12);
-    --specular: rgba(255, 255, 255, 0.13);
+    --orb-5: rgba(29, 78, 216, 0.36);
+
+    --glass: rgba(18, 28, 48, 0.68);
+    --glass-sub: rgba(12, 20, 38, 0.62);
+    --glass-strong: rgba(26, 38, 62, 0.88);
+    --glass-nav: rgba(11, 18, 34, 0.82);
+    --glass-cta: linear-gradient(135deg, rgba(20, 32, 56, 0.86) 0%, rgba(12, 34, 52, 0.82) 100%);
+    --specular: rgba(255, 255, 255, 0.14);
     --border: rgba(255, 255, 255, 0.10);
-    --border-strong: rgba(255, 255, 255, 0.17);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --nav-border: rgba(255, 255, 255, 0.13);
+
     --text: #f8fafc;
     --body: #cbd5e1;
     --hint: #94a3b8;
+
     --accent: #38bdf8;
+    --accent-2: #2563eb;
     --accent-soft: rgba(56, 189, 248, 0.14);
-    --accent-border: rgba(56, 189, 248, 0.28);
+    --accent-border: rgba(56, 189, 248, 0.30);
     --accent-text: #7dd3fc;
+
     --mint-soft: rgba(52, 211, 153, 0.14);
     --mint-border: rgba(52, 211, 153, 0.28);
     --mint-text: #6ee7b7;
+
     --violet-soft: rgba(167, 139, 250, 0.15);
     --violet-border: rgba(167, 139, 250, 0.30);
     --violet-text: #c4b5fd;
+
     --amber-soft: rgba(251, 191, 36, 0.14);
     --amber-border: rgba(251, 191, 36, 0.30);
     --amber-text: #fcd34d;
-    --stat-blue: #38bdf8;
-    --stat-mint: #5fd3c1;
-    --stat-violet: #a78bfa;
-    --device-bg: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-    --device-bg-2: linear-gradient(145deg, #1e293b 0%, #0b1120 100%);
+
+    --device-bg: linear-gradient(145deg, #1e2d48 0%, #0d1629 100%);
     --device-border: rgba(255, 255, 255, 0.18);
     --seg-bg: rgba(255, 255, 255, 0.08);
-    --seg-active: rgba(255, 255, 255, 0.16);
-    --cta-bg: linear-gradient(135deg, rgba(24, 34, 54, 0.86) 0%, rgba(14, 35, 52, 0.82) 100%);
+    --seg-active: rgba(255, 255, 255, 0.17);
+    --seg-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
     --forget-bg: rgba(56, 189, 248, 0.10);
-    --forget-cmd-bg: rgba(15, 23, 42, 0.86);
-    --shadow-glass: 0 12px 34px rgba(0, 0, 0, 0.34), inset 0 1px 0 var(--specular);
-    --shadow-lift: 0 24px 52px rgba(0, 0, 0, 0.46), inset 0 1px 0 var(--specular);
-    --shadow-phone: 0 26px 64px rgba(0, 0, 0, 0.50), 0 6px 18px rgba(0, 0, 0, 0.26);
+    --forget-cmd-bg: rgba(15, 23, 42, 0.88);
+
+    --shadow-glass: 0 16px 38px rgba(0, 0, 0, 0.36), inset 0 1px 0 var(--specular);
+    --shadow-lift: 0 26px 56px rgba(0, 0, 0, 0.48), inset 0 1px 0 var(--specular);
+    --shadow-phone: 0 28px 64px rgba(0, 0, 0, 0.52), 0 6px 18px rgba(0, 0, 0, 0.28);
   }
+
+  /* Pure-CSS instant dual-theme image switching (0ms, zero flicker, always in sync) */
+  .img-dark { display: none; }
+  html[data-theme="dark"] .img-light { display: none; }
+  html[data-theme="dark"] .img-dark { display: block; }
 
   * { box-sizing: border-box; }
   html {
@@ -147,9 +168,8 @@
     -webkit-text-size-adjust: 100%;
     background-color: var(--bg-base);
     min-height: 100%;
-    transition: background-color 0.3s var(--ease);
+    transition: background-color 0.28s var(--ease);
   }
-
   body {
     margin: 0;
     min-height: 100vh;
@@ -159,538 +179,452 @@
     background-color: transparent;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
-    position: relative;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    transition: color 0.3s var(--ease);
+    transition: color 0.28s var(--ease);
   }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; }
 
-  /* Rich multi-color deep-blue Liquid Glass aurora (viewport-scaled so mobile & desktop both glow evenly) */
+  /* Full-bleed Liquid Glass Aurora Canvas */
   .aurora {
     position: fixed;
-    top: -160px;
     left: 0;
     right: 0;
+    top: -180px;
     width: 100%;
-    height: calc(100vh + 320px);
-    height: calc(100lvh + 320px);
+    height: calc(100vh + 360px);
+    height: calc(100lvh + 360px);
     z-index: -1;
     pointer-events: none;
     background-color: var(--bg-base);
     background-image:
-      radial-gradient(82vw 58vh at 10% 10%, var(--orb-1), transparent 64%),
-      radial-gradient(76vw 54vh at 92% 16%, var(--orb-2), transparent 62%),
-      radial-gradient(74vw 56vh at 52% 46%, var(--orb-5), transparent 66%),
-      radial-gradient(84vw 60vh at 86% 78%, var(--orb-3), transparent 64%),
-      radial-gradient(78vw 54vh at 12% 86%, var(--orb-4), transparent 64%),
+      radial-gradient(88vw 56vh at 6% 8%, var(--orb-1) 0%, transparent 62%),
+      radial-gradient(76vw 52vh at 94% 12%, var(--orb-2) 0%, transparent 62%),
+      radial-gradient(80vw 50vh at 48% 42%, var(--orb-5) 0%, transparent 64%),
+      radial-gradient(84vw 56vh at 90% 72%, var(--orb-3) 0%, transparent 64%),
+      radial-gradient(78vw 52vh at 10% 88%, var(--orb-4) 0%, transparent 64%),
       var(--bg-sheen);
-    transform: translateZ(0);
+    background-repeat: no-repeat;
+    transition: background-color 0.32s var(--ease);
   }
 
-  a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
-
-  /* Strict shared grid container */
   .container {
     width: 100%;
-    max-width: var(--container-max);
+    max-width: calc(var(--max) + var(--gutter) * 2);
     margin: 0 auto;
     padding: 0 var(--gutter);
   }
 
   .glass {
-    background: var(--glass-card);
-    backdrop-filter: blur(22px) saturate(160%);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    background: var(--glass);
     border: 1px solid var(--border);
-    box-shadow: var(--shadow-glass);
     border-radius: var(--radius);
-    transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
-  }
-
-  @supports not (backdrop-filter: blur(1px)) {
-    .glass, .nav { background: var(--glass-strong); }
-  }
-  @media (prefers-reduced-transparency: reduce) {
-    .glass, .nav, .hero-card-panel {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: var(--glass-strong);
-    }
-  }
-
-  /* Sticky Glass Navigation — padding instead of margin prevents top margin collapse above body */
-  .nav-wrap {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    padding-top: calc(12px + env(safe-area-inset-top, 0px));
-    margin-top: 0;
-  }
-  .nav {
-    padding: 8px 10px 8px 12px;
-    border-radius: 999px;
-    background: var(--glass-header);
-    backdrop-filter: blur(24px) saturate(170%);
-    -webkit-backdrop-filter: blur(24px) saturate(170%);
-    border: 1px solid var(--nav-border);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
     box-shadow: var(--shadow-glass);
-    transition: border-radius 0.34s var(--ease), box-shadow 0.34s var(--ease), background-color 0.28s var(--ease);
+    transition: background 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
   }
-  .nav-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    width: 100%;
-  }
-  .menu-toggle, .nav-mobile-menu { display: none; }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    min-width: 0;
-  }
-  .brand img {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
-    border: 2px solid var(--nav-border);
-    flex-shrink: 0;
-  }
-  .brand-name { font-size: 16.5px; line-height: 1.1; white-space: nowrap; }
-  .brand-sub {
-    display: block;
-    font-size: 11.5px;
-    font-weight: 500;
-    color: var(--hint);
-    margin-top: 1px;
-    white-space: nowrap;
-  }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-  }
-  .nav-links a {
-    font-size: 14px;
-    font-weight: 550;
-    color: var(--body);
-    padding: 8px 12px;
-    border-radius: 999px;
-    transition: background 0.2s var(--ease), color 0.2s var(--ease);
-    white-space: nowrap;
-  }
-  .nav-links a:hover {
-    background: var(--accent-soft);
-    color: var(--accent-text);
-  }
-  .nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-  .theme-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid var(--border-strong);
-    background: var(--glass-sub);
-    color: var(--text);
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    box-shadow: inset 0 1px 0 var(--specular);
-    transition: transform 0.2s var(--ease), background 0.2s var(--ease);
-    padding: 0;
-    flex-shrink: 0;
-  }
-  .theme-btn:hover { background: var(--glass-strong); transform: translateY(-1px); }
-  .theme-btn:active { transform: scale(0.95); }
-  .theme-btn .ico-sun { display: none; }
-  html[data-theme="dark"] .theme-btn .ico-moon { display: none; }
-  html[data-theme="dark"] .theme-btn .ico-sun { display: block; color: #fcd34d; }
 
-  /* Buttons */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-weight: 650;
-    font-size: 15px;
-    padding: 13px 22px;
-    border-radius: 999px;
-    border: 1px solid transparent;
-    cursor: pointer;
-    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
-    white-space: nowrap;
-  }
-  .btn:active { transform: scale(0.98); }
-  .btn-primary {
-    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
-    color: #fff;
-    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  }
-  .btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.42);
-  }
-  .btn-nav { padding: 9px 16px; font-size: 14px; }
-  .btn-glass {
-    background: var(--glass-card);
-    color: var(--text);
-    border-color: var(--border-strong);
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06), inset 0 1px 0 var(--specular);
-  }
-  .btn-glass:hover { background: var(--glass-strong); transform: translateY(-1px); }
-
-  /* Pills */
+  /* Pill Badges */
   .pill {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     padding: 6px 13px;
     border-radius: 999px;
     font-size: 12.5px;
-    font-weight: 650;
+    font-weight: 700;
     letter-spacing: 0.01em;
     background: var(--accent-soft);
     color: var(--accent-text);
     border: 1px solid var(--accent-border);
-    max-width: 100%;
   }
   .pill .dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background: #10b981;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.24);
-    flex-shrink: 0;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
   }
   .pill-mint { background: var(--mint-soft); color: var(--mint-text); border-color: var(--mint-border); }
   .pill-violet { background: var(--violet-soft); color: var(--violet-text); border-color: var(--violet-border); }
   .pill-amber { background: var(--amber-soft); color: var(--amber-text); border-color: var(--amber-border); }
 
-  /* HERO — 12-col aligned grid */
-  .hero { padding: 52px 0 64px; }
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1;
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    color: #ffffff;
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+    box-shadow: 0 10px 26px rgba(37, 99, 235, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(37, 99, 235, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  }
+  .btn-glass {
+    color: var(--text);
+    background: var(--glass-strong);
+    border-color: var(--border-strong);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06), inset 0 1px 0 var(--specular);
+  }
+  .btn-glass:hover { transform: translateY(-2px); }
+
+  /* Floating Liquid Glass Navbar */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 0 0;
+  }
+  .nav {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 10px 8px 14px;
+    border-radius: 30px;
+    background: var(--glass-nav);
+    border: 1px solid var(--nav-border);
+    backdrop-filter: blur(26px) saturate(185%);
+    -webkit-backdrop-filter: blur(26px) saturate(185%);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08), inset 0 1px 0 var(--specular);
+    transition: background 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+  }
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .brand img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1.5px solid var(--nav-border);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  }
+  .brand-name { display: block; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; line-height: 1.15; }
+  .brand-sub { display: block; font-size: 11.5px; font-weight: 600; color: var(--hint); line-height: 1.2; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-links a {
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--body);
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { background: var(--accent-soft); color: var(--accent-text); }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--glass-strong);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 var(--specular);
+    transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .theme-toggle:hover { transform: translateY(-1px); }
+  .theme-toggle:active { transform: scale(0.95); }
+  .theme-toggle .ico-sun { display: none; }
+  html[data-theme="dark"] .theme-toggle .ico-moon { display: none; }
+  html[data-theme="dark"] .theme-toggle .ico-sun { display: block; }
+  .theme-toggle .lbl-light { display: none; }
+  html[data-theme="dark"] .theme-toggle .lbl-dark { display: none; }
+  html[data-theme="dark"] .theme-toggle .lbl-light { display: inline; }
+
+  .btn-nav { padding: 10px 18px; font-size: 14px; }
+
+  .menu-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--glass-strong);
+    color: var(--text);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 var(--specular);
+  }
+  .menu-bars { position: relative; width: 17px; height: 12px; display: block; }
+  .menu-bars i {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.28s var(--ease), opacity 0.2s var(--ease), top 0.28s var(--ease);
+  }
+  .menu-bars i:nth-child(1) { top: 0; }
+  .menu-bars i:nth-child(2) { top: 5px; }
+  .menu-bars i:nth-child(3) { top: 10px; }
+  .nav.open .menu-bars i:nth-child(1) { top: 5px; transform: rotate(45deg); }
+  .nav.open .menu-bars i:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .nav.open .menu-bars i:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+  .nav-mobile-menu { display: none; }
+
+  /* HERO */
+  .hero { padding: 34px 0 56px; }
   .hero-grid {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--grid-gap);
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    gap: 32px;
     align-items: center;
   }
-  .hero-copy { grid-column: span 6; }
-  .hero-visual { grid-column: span 6; }
-
   .hero h1 {
-    font-size: clamp(32px, 4.3vw, 54px);
-    line-height: 1.08;
-    letter-spacing: -0.035em;
-    margin: 16px 0 16px;
-    font-weight: 800;
+    margin: 18px 0 16px;
+    font-size: clamp(34px, 4.6vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.036em;
+    font-weight: 850;
   }
   .grad-text {
-    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 55%, #0d9488 100%);
+    background: linear-gradient(125deg, #2563eb 0%, #0ea5e9 52%, #10b981 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   html[data-theme="dark"] .grad-text {
-    background: linear-gradient(135deg, #38bdf8 0%, #5fd3c1 65%, #a78bfa 100%);
+    background: linear-gradient(125deg, #60a5fa 0%, #38bdf8 52%, #34d399 100%);
     -webkit-background-clip: text;
     background-clip: text;
+    color: transparent;
   }
   .hero-lead {
-    font-size: 17.5px;
-    line-height: 1.6;
-    color: var(--body);
     margin: 0 0 26px;
+    font-size: 17.5px;
+    line-height: 1.62;
+    color: var(--body);
     max-width: 520px;
   }
   .hero-cta {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 26px;
+    margin-bottom: 28px;
   }
-  .hero-stats {
+
+  /* Unified Glass Metrics Strip */
+  .metrics-strip {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    max-width: 480px;
-  }
-  .stat-chip {
-    padding: 14px 16px;
-    border-radius: 18px;
-    background: var(--glass-card);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-radius: 20px;
+    background: var(--glass);
     border: 1px solid var(--border);
     box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    overflow: hidden;
   }
-  .stat-val {
-    font-size: 22px;
-    font-weight: 800;
+  .metric-cell {
+    padding: 14px 12px;
+    text-align: center;
+    position: relative;
+  }
+  .metric-cell + .metric-cell::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18%;
+    bottom: 18%;
+    width: 1px;
+    background: var(--border);
+  }
+  .metric-val {
+    font-size: 20px;
+    font-weight: 850;
     letter-spacing: -0.025em;
-    line-height: 1.1;
+    line-height: 1.15;
+    color: var(--text);
   }
-  .stat-val.blue { color: var(--stat-blue); }
-  .stat-val.mint { color: var(--stat-mint); }
-  .stat-val.violet { color: var(--stat-violet); }
-  .stat-lbl { font-size: 12.5px; color: var(--hint); margin-top: 4px; }
+  .metric-val.c-blue { color: var(--accent-text); }
+  .metric-val.c-mint { color: var(--mint-text); }
+  .metric-val.c-violet { color: var(--violet-text); }
+  .metric-lbl {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--hint);
+    margin-top: 3px;
+    line-height: 1.25;
+  }
 
-  /* Hero Device Composition (Desktop layered, Mobile clean zero-collision grid!) */
+  /* Hero Visual Stage */
   .hero-stage {
     position: relative;
-    min-height: 520px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    padding: 16px;
+    border-radius: 30px;
+    background: var(--glass-sub);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lift);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    max-width: 472px;
+    width: 100%;
+    margin-left: auto;
   }
   .stage-glow {
     position: absolute;
-    inset: 16px;
-    border-radius: 36px;
-    background:
-      radial-gradient(circle at 28% 34%, rgba(56, 189, 248, 0.28), transparent 56%),
-      radial-gradient(circle at 74% 66%, rgba(52, 211, 153, 0.24), transparent 56%);
-    filter: blur(24px);
+    inset: 14% 12%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.24), rgba(16, 185, 129, 0.16) 55%, transparent 72%);
+    filter: blur(36px);
     z-index: 0;
     pointer-events: none;
   }
   .hero-phones {
     position: relative;
-    width: 100%;
-    height: 520px;
     z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
   }
   .device {
-    position: relative;
-    border-radius: 30px;
-    padding: 7px;
+    padding: 6px;
+    border-radius: 26px;
     background: var(--device-bg);
-    border: 1px solid var(--device-border);
+    border: 1.5px solid var(--device-border);
     box-shadow: var(--shadow-phone);
     cursor: zoom-in;
-    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
   }
   .device:hover { transform: translateY(-4px); }
   .device img {
-    border-radius: 23px;
     width: 100%;
-    height: auto;
+    border-radius: 20px;
     display: block;
   }
-  .hero-phone-main {
-    position: absolute;
-    left: 24px;
-    top: 6px;
-    width: 244px;
+  .device .img-dark { display: none; }
+  html[data-theme="dark"] .device .img-light { display: none; }
+  html[data-theme="dark"] .device .img-dark { display: block; }
+
+  .hero-card-wrap {
+    position: relative;
     z-index: 2;
-  }
-  .hero-phone-bot {
-    position: absolute;
-    right: 20px;
-    top: 22px;
-    width: 214px;
-    z-index: 1;
-    background: var(--device-bg-2);
-  }
-  .hero-card-panel {
-    position: absolute;
-    right: 0;
-    bottom: 4px;
-    width: 280px;
-    z-index: 3;
-    border-radius: 22px;
+    margin-top: 14px;
     padding: 8px;
+    border-radius: 20px;
     background: var(--glass-strong);
-    backdrop-filter: blur(18px);
-    border: 1px solid var(--device-border);
-    box-shadow: var(--shadow-phone);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lift);
     cursor: zoom-in;
-    transition: transform 0.3s var(--ease);
+    transition: transform 0.28s var(--ease);
   }
-  .hero-card-panel:hover { transform: translateY(-4px) scale(1.015); }
-  .hero-card-panel img { border-radius: 15px; width: 100%; }
-  .float-tag {
-    position: absolute;
-    top: -12px;
-    left: 14px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 700;
-    background: var(--glass-strong);
-    color: var(--accent-text);
-    border: 1px solid var(--accent-border);
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
-  }
+  .hero-card-wrap:hover { transform: translateY(-3px); }
+  .hero-card-wrap img { width: 100%; border-radius: 13px; }
+  .hero-card-wrap .img-dark { display: none; }
+  html[data-theme="dark"] .hero-card-wrap .img-light { display: none; }
+  html[data-theme="dark"] .hero-card-wrap .img-dark { display: block; }
 
   /* Sections */
-  section { padding: 56px 0; scroll-margin-top: 84px; }
-  .sec-head { max-width: 680px; margin-bottom: 30px; }
-  .sec-head.center { margin: 0 auto 34px; text-align: center; }
-  .sec-head h2 {
-    font-size: clamp(26px, 3.2vw, 38px);
-    line-height: 1.14;
-    letter-spacing: -0.03em;
-    margin: 12px 0 10px;
-    font-weight: 800;
+  section {
+    padding: 64px 0;
+    scroll-margin-top: 84px;
   }
-  .sec-head p { margin: 0; font-size: 16px; color: var(--hint); }
+  .sec-head { margin-bottom: 30px; max-width: 680px; }
+  .sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .sec-head h2 {
+    margin: 12px 0 10px;
+    font-size: clamp(26px, 3.2vw, 38px);
+    line-height: 1.12;
+    letter-spacing: -0.032em;
+    font-weight: 850;
+  }
+  .sec-head p { margin: 0; font-size: 16px; color: var(--body); line-height: 1.6; }
 
-  /* 4-Card Bento Features — symmetrical 2x2 */
+  /* Bento Features (2x2) */
   .bento-4 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--grid-gap);
-    align-items: stretch;
+    gap: var(--gap);
   }
   .feature-card {
-    position: relative;
-    padding: 26px 26px 26px 32px;
+    padding: 26px 26px 26px 28px;
     display: flex;
     flex-direction: column;
-    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
   }
-  .feature-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
   .feature-card::before {
     content: "";
     position: absolute;
-    left: 10px;
+    left: 0;
     top: 22px;
     bottom: 22px;
-    width: 4.5px;
-    border-radius: 999px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
     background: var(--bar, var(--accent));
   }
-  .feature-card h3 {
-    margin: 14px 0 8px;
-    font-size: 20px;
-    letter-spacing: -0.02em;
-    font-weight: 750;
-  }
-  .feature-card p { margin: 0; font-size: 15px; color: var(--body); }
-
-  /* Showcase Blocks */
-  .showcase-block { padding: 30px; margin-bottom: var(--grid-gap); }
-  .showcase-block:last-child { margin-bottom: 0; }
-  .showcase-top {
+  .feature-head {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 26px;
-  }
-  .showcase-top h3 { margin: 10px 0 6px; font-size: 25px; letter-spacing: -0.025em; }
-  .showcase-top p { margin: 0; color: var(--hint); max-width: 560px; font-size: 15px; }
-
-  /* Segmented Control */
-  .seg {
-    display: inline-grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    padding: 4px;
-    border-radius: 999px;
-    background: var(--seg-bg);
-    border: 1px solid var(--border);
-    gap: 4px;
-  }
-  .seg button {
-    border: 0;
-    background: transparent;
-    color: var(--hint);
-    font: 600 13.5px/1.1 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
-    padding: 9px 15px;
-    border-radius: 999px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-  }
-  .seg button.active {
-    background: var(--seg-active);
-    color: var(--text);
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
-  }
-
-  /* Bot Showcase — balanced 12-col aligned layout */
-  .bot-grid {
-    display: grid;
-    grid-template-columns: 248px minmax(0, 1.02fr) minmax(0, 0.98fr);
-    gap: 24px;
-    align-items: center;
-  }
-  .shot-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     gap: 10px;
   }
-  .shot-caption {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--hint);
-    text-align: center;
-  }
-  .seg.seg-inline {
-    width: 100%;
-    max-width: 248px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 2px;
-  }
-  .seg.seg-inline button {
-    padding: 8px 10px;
-    font-size: 13px;
-  }
-  .card-frame {
-    width: 100%;
-    padding: 10px;
-    border-radius: 22px;
-    background: var(--glass-strong);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-lift);
-    cursor: zoom-in;
-    transition: transform 0.25s var(--ease);
-  }
-  .card-frame:hover { transform: translateY(-3px); }
-  .card-frame img { width: 100%; border-radius: 14px; }
-
-  .bullet-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .bullet-list li {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 14px 16px;
-    border-radius: 16px;
-    background: var(--glass-sub);
-    border: 1px solid var(--border);
-  }
-  .b-ico {
-    flex: 0 0 28px;
-    height: 28px;
-    border-radius: 9px;
+  .feature-ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
     display: grid;
     place-items: center;
-    font-size: 13px;
-    font-weight: 800;
-    background: var(--accent-soft);
-    color: var(--accent-text);
+    background: var(--ico-bg, var(--accent-soft));
+    color: var(--ico-fg, var(--accent-text));
+    border: 1px solid var(--ico-bd, var(--accent-border));
+    flex-shrink: 0;
   }
-  .b-ico.mint { background: var(--mint-soft); color: var(--mint-text); }
-  .bullet-list strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
-  .bullet-list span { display: block; font-size: 13.5px; color: var(--hint); line-height: 1.45; }
+  .feature-card h3 {
+    margin: 2px 0 0;
+    font-size: 20px;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+  .feature-card p { margin: 0; font-size: 15px; color: var(--body); line-height: 1.58; }
 
   code.inline {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -701,34 +635,254 @@
     color: var(--accent-text);
   }
 
-  /* Mini App Showcase — 3 equal-height aligned columns */
-  .app-phones {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--grid-gap);
-    align-items: stretch;
+  /* Interactive Showcase Panels */
+  .showcase-panel {
+    padding: 32px;
+    margin-bottom: 24px;
+    scroll-margin-top: 86px;
   }
-  .app-phone-card {
-    padding: 20px;
-    border-radius: 22px;
-    background: var(--glass-sub);
+  .showcase-panel:last-child { margin-bottom: 0; }
+
+  .panel-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+  }
+  .panel-header h3 {
+    margin: 10px 0 6px;
+    font-size: clamp(22px, 2.4vw, 29px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+    font-weight: 850;
+  }
+  .panel-header p { margin: 0; font-size: 15px; color: var(--body); max-width: 600px; }
+
+  /* Segmented Control (Crisp Apple-style Pill) */
+  .seg {
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--seg-bg);
     border: 1px solid var(--border);
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--hint);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.22s var(--ease), color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+  }
+  .seg button.active {
+    background: var(--seg-active);
+    color: var(--text);
+    box-shadow: var(--seg-shadow);
+  }
+
+  /* Showcase Split Grid */
+  .studio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 32px;
+    align-items: center;
+  }
+  .studio-grid.reverse .studio-stage { order: 2; }
+  .studio-grid.reverse .studio-side { order: 1; }
+
+  .studio-stage {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
-    text-align: center;
+    gap: 16px;
+    padding: 24px;
+    border-radius: 24px;
+    background: var(--glass-sub);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 var(--specular);
   }
-  .app-phone-card .device { width: 100%; max-width: 228px; }
-  .app-phone-card h4 { margin: 2px 0 4px; font-size: 16.5px; letter-spacing: -0.015em; }
-  .app-phone-card p { margin: 0; font-size: 13.5px; color: var(--hint); line-height: 1.45; }
+  .stage-controls {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stage-frame {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .stage-pane {
+    display: none;
+    width: 100%;
+    justify-content: center;
+    animation: paneIn 0.26s var(--ease);
+  }
+  .stage-pane.active { display: flex; }
+  @keyframes paneIn {
+    from { opacity: 0; transform: translateY(6px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .stage-pane .device { width: 100%; max-width: 276px; }
+  .stage-pane .card-frame {
+    width: 100%;
+    max-width: 440px;
+    padding: 10px;
+    border-radius: 22px;
+    background: var(--glass-strong);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-phone);
+    cursor: zoom-in;
+    transition: transform 0.25s var(--ease);
+  }
+  .stage-pane .card-frame:hover { transform: translateY(-3px); }
+  .stage-pane .card-frame img { width: 100%; border-radius: 14px; }
+  .stage-pane .card-frame .img-dark { display: none; }
+  html[data-theme="dark"] .stage-pane .card-frame .img-light { display: none; }
+  html[data-theme="dark"] .stage-pane .card-frame .img-dark { display: block; }
 
-  /* 3-Step Flow */
+  .stage-footer {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+    border-top: 1px solid var(--border);
+  }
+  .stage-cap {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--hint);
+  }
+
+  /* Synced Global Theme Mini-Switch (always controls full site theme!) */
+  .theme-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--seg-bg);
+    border: 1px solid var(--border);
+  }
+  .theme-mini button {
+    border: 0;
+    background: transparent;
+    color: var(--hint);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .theme-mini button[data-set-theme="light"] { background: var(--seg-active); color: var(--text); box-shadow: var(--seg-shadow); }
+  html[data-theme="dark"] .theme-mini button[data-set-theme="light"] { background: transparent; color: var(--hint); box-shadow: none; }
+  html[data-theme="dark"] .theme-mini button[data-set-theme="dark"] { background: var(--seg-active); color: var(--text); box-shadow: var(--seg-shadow); }
+
+  /* Interactive Feature List (Mini App tabs on Desktop, clean info cards) */
+  .app-tab-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .app-tab-item {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: var(--glass-sub);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.22s var(--ease), border-color 0.22s var(--ease), transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+  }
+  .app-tab-item:hover {
+    border-color: var(--accent-border);
+    transform: translateX(2px);
+  }
+  .app-tab-item.active {
+    background: var(--glass-strong);
+    border-color: var(--accent);
+    box-shadow: 0 10px 26px rgba(37, 99, 235, 0.12), inset 0 1px 0 var(--specular);
+  }
+  .tab-num {
+    flex: 0 0 30px;
+    height: 30px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    transition: background 0.22s, color 0.22s;
+  }
+  .app-tab-item.active .tab-num {
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #ffffff;
+  }
+  .app-tab-item strong { display: block; font-size: 15.5px; margin-bottom: 3px; color: var(--text); }
+  .app-tab-item span { display: block; font-size: 13.5px; color: var(--hint); line-height: 1.48; }
+
+  /* Mobile compact pill tabs for Mini App (hidden on desktop where vertical cards act as tabs) */
+  .app-mobile-pills { display: none; }
+  .app-mobile-caption { display: none; }
+
+  /* Bot Feature List */
+  .bullet-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .bullet-list li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 15px 17px;
+    border-radius: 18px;
+    background: var(--glass-sub);
+    border: 1px solid var(--border);
+  }
+  .b-ico {
+    flex: 0 0 30px;
+    height: 30px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .b-ico.mint { background: var(--mint-soft); color: var(--mint-text); }
+  .bullet-list strong { display: block; font-size: 15px; margin-bottom: 2px; color: var(--text); }
+  .bullet-list span { display: block; font-size: 13.5px; color: var(--hint); line-height: 1.48; }
+
+  /* 3-Step Flow & Categories */
   .steps-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--grid-gap);
-    align-items: stretch;
+    gap: var(--gap);
   }
   .step-card { padding: 24px; display: flex; flex-direction: column; }
   .step-num {
@@ -737,7 +891,7 @@
     border-radius: 12px;
     display: grid;
     place-items: center;
-    font-weight: 800;
+    font-weight: 850;
     font-size: 15px;
     color: #fff;
     background: linear-gradient(135deg, #2563eb, #0ea5e9);
@@ -745,10 +899,10 @@
     margin-bottom: 14px;
   }
   .step-card h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.015em; }
-  .step-card p { margin: 0; font-size: 14.5px; color: var(--body); }
+  .step-card p { margin: 0; font-size: 14.5px; color: var(--body); line-height: 1.56; }
 
   .cats-strip {
-    margin-top: var(--grid-gap);
+    margin-top: var(--gap);
     padding: 18px 22px;
     display: flex;
     flex-wrap: wrap;
@@ -767,60 +921,46 @@
     color: var(--text);
   }
 
-  /* Origin Story section — clean human prose without templated card clutter */
+  /* Story Section */
   .story-panel {
     padding: 36px;
-    background: var(--cta-bg);
+    background: var(--glass-cta);
   }
   .story-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
     gap: 32px;
     align-items: start;
   }
   .story-head h2 {
-    font-size: clamp(24px, 3vw, 34px);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
     margin: 12px 0 14px;
-    font-weight: 800;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    font-weight: 850;
   }
   .story-prose p {
     margin: 0 0 14px;
     font-size: 15.5px;
-    line-height: 1.65;
+    line-height: 1.66;
     color: var(--body);
   }
   .story-prose p:last-child { margin-bottom: 0; }
-  .story-facts {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+  .story-facts { display: flex; flex-direction: column; gap: 12px; }
   .story-fact {
     padding: 16px 18px;
     border-radius: 18px;
     background: var(--glass-sub);
     border: 1px solid var(--border);
   }
-  .story-fact strong {
-    display: block;
-    font-size: 15px;
-    color: var(--text);
-    margin-bottom: 3px;
-  }
-  .story-fact span {
-    display: block;
-    font-size: 13.5px;
-    line-height: 1.48;
-    color: var(--hint);
-  }
+  .story-fact strong { display: block; font-size: 15px; color: var(--text); margin-bottom: 3px; }
+  .story-fact span { display: block; font-size: 13.5px; line-height: 1.48; color: var(--hint); }
 
-  /* Roles & Privacy — equal-height 2-col */
+  /* Roles & Privacy */
   .trust-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--grid-gap);
+    gap: var(--gap);
     align-items: stretch;
   }
   .trust-card {
@@ -828,525 +968,346 @@
     display: flex;
     flex-direction: column;
   }
-  .trust-card h3 { margin: 14px 0 10px; font-size: 22px; letter-spacing: -0.02em; }
-  .trust-card p { margin: 0 0 16px; font-size: 15px; color: var(--body); }
+  .trust-card h3 { margin: 14px 0 10px; font-size: 22px; letter-spacing: -0.02em; font-weight: 800; }
+  .trust-card p { margin: 0 0 18px; font-size: 15px; color: var(--body); line-height: 1.58; }
   .trust-spacer { margin-top: auto; }
 
   .mini-metrics {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
-    margin-top: 8px;
+    margin-bottom: 14px;
   }
   .mini-m {
     padding: 14px 10px;
     border-radius: 16px;
+    text-align: center;
     background: var(--glass-sub);
     border: 1px solid var(--border);
-    text-align: center;
   }
-  .mini-m b { display: block; font-size: 18px; color: var(--stat-blue); line-height: 1.15; }
-  .mini-m span { display: block; font-size: 12px; color: var(--hint); margin-top: 4px; }
+  .mini-m b { display: block; font-size: 18px; font-weight: 850; color: var(--text); }
+  .mini-m span { display: block; font-size: 12px; color: var(--hint); margin-top: 2px; }
 
   .forget-box {
-    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
     padding: 14px 16px;
     border-radius: 16px;
     background: var(--forget-bg);
     border: 1px solid var(--accent-border);
-    display: flex;
-    align-items: center;
-    gap: 14px;
+    font-size: 13.5px;
+    color: var(--body);
+    line-height: 1.48;
   }
   .forget-cmd {
+    flex-shrink: 0;
+    padding: 7px 12px;
+    border-radius: 10px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-weight: 800;
-    font-size: 15px;
-    color: var(--accent-text);
+    font-size: 13.5px;
     background: var(--forget-cmd-bg);
-    padding: 8px 12px;
-    border-radius: 10px;
+    color: var(--accent-text);
     border: 1px solid var(--accent-border);
-    white-space: nowrap;
   }
-  .forget-box span { font-size: 13.5px; color: var(--body); line-height: 1.45; }
 
-  /* Support & Final CTA — 2x2 Raster Icon Cards + Sharp QR */
+  /* Support & Final CTA */
   .cta-panel {
-    padding: 34px;
+    padding: 36px;
+    background: var(--glass-cta);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 256px;
-    gap: 30px;
+    grid-template-columns: minmax(0, 1.35fr) 256px;
+    gap: 32px;
     align-items: center;
-    background: var(--cta-bg);
   }
   .cta-panel h2 {
-    margin: 12px 0 10px;
+    margin: 12px 0 8px;
     font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.14;
     letter-spacing: -0.03em;
-    line-height: 1.15;
+    font-weight: 850;
   }
-  .cta-panel p { margin: 0 0 22px; color: var(--body); font-size: 15.5px; max-width: 580px; }
+  .cta-panel > div > p { margin: 0 0 22px; font-size: 15.5px; color: var(--body); }
 
   .accounts-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    margin-bottom: 22px;
   }
   .account-card {
     display: flex;
     align-items: center;
     gap: 13px;
-    padding: 12px 14px;
+    padding: 13px 15px;
     border-radius: 18px;
     background: var(--glass-strong);
     border: 1px solid var(--border);
-    transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-    min-width: 0;
+    box-shadow: inset 0 1px 0 var(--specular);
+    transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
   }
-  .account-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent-border);
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-  }
-  .account-card img {
-    width: 46px;
-    height: 46px;
-    border-radius: 13px;
-    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
-    flex-shrink: 0;
-  }
-  .account-card strong {
-    display: block;
-    font-size: 14.5px;
-    color: var(--text);
-    line-height: 1.2;
-  }
-  .account-card span {
-    display: block;
-    font-size: 12.5px;
-    color: var(--accent-text);
-    font-weight: 600;
-    margin-top: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .account-card:hover { transform: translateY(-2px); border-color: var(--accent-border); }
+  .account-card img { width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0; }
+  .account-card strong { display: block; font-size: 15px; color: var(--text); line-height: 1.2; }
+  .account-card span { display: block; font-size: 12.5px; color: var(--hint); margin-top: 2px; }
 
+  .qr-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
   .qr-card {
-    padding: 18px;
-    border-radius: 24px;
-    background: #ffffff;
-    border: 1px solid var(--accent-border);
-    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
-    text-align: center;
-    cursor: zoom-in;
-  }
-  .qr-card img {
     width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: 10px;
-    image-rendering: crisp-edges;
-    image-rendering: pixelated;
-  }
-  .qr-handle {
-    display: block;
-    margin-top: 10px;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
+    padding: 18px;
+    border-radius: 22px;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+    text-align: center;
     color: #0f172a;
+    cursor: zoom-in;
+    transition: transform 0.22s var(--ease);
   }
-  .qr-card small {
-    display: block;
-    margin-top: 3px;
-    font-size: 12px;
-    font-weight: 500;
-    color: #526077;
-  }
+  .qr-card:hover { transform: translateY(-3px); }
+  .qr-card img { width: 100%; border-radius: 10px; }
+  .qr-handle { display: block; margin-top: 10px; font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .qr-card small { display: block; margin-top: 2px; font-size: 12px; color: #475569; }
 
-  /* Footer with matching mini raster icons */
-  footer { padding: 24px 0 44px; color: var(--hint); font-size: 13.5px; }
+  /* Footer */
+  footer { padding: 24px 0 46px; }
   .footer-inner {
-    border-top: 1px solid var(--border);
     padding-top: 22px;
+    border-top: 1px solid var(--border);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
+    font-size: 13.5px;
+    color: var(--hint);
   }
-  .footer-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .footer-brand img {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    flex-shrink: 0;
-  }
-  .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-  }
+  .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--text); }
+  .footer-brand img { width: 26px; height: 26px; border-radius: 8px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 8px; }
   .footer-link {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 6px 11px;
+    padding: 6px 12px;
     border-radius: 999px;
-    background: var(--glass-sub);
+    background: var(--glass);
     border: 1px solid var(--border);
     font-size: 13px;
-    font-weight: 550;
     color: var(--body);
-    transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+    transition: border-color 0.2s, color 0.2s;
   }
   .footer-link:hover { border-color: var(--accent-border); color: var(--accent-text); }
-  .footer-link img {
-    width: 18px;
-    height: 18px;
-    border-radius: 5px;
-    flex-shrink: 0;
-  }
+  .footer-link img { width: 18px; height: 18px; border-radius: 5px; }
 
   /* Lightbox */
   .lightbox {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(9, 13, 22, 0.76);
-    backdrop-filter: blur(12px);
     display: none;
     align-items: center;
     justify-content: center;
     padding: 20px;
+    background: rgba(6, 12, 26, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
   .lightbox.open { display: flex; }
   .lightbox-inner {
-    max-width: 92vw;
-    max-height: 90vh;
     position: relative;
+    max-width: min(92vw, 940px);
+    max-height: 90vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 12px;
   }
-  .lightbox img {
+  .lightbox-inner img {
     max-height: 80vh;
-    max-width: 90vw;
-    border-radius: 20px;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
-    background: #0f172a;
+    width: auto;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
   }
-  .lightbox-cap { color: #f8fafc; font-size: 14px; font-weight: 600; text-align: center; }
+  .lightbox-cap { color: #e2e8f0; font-size: 14px; text-align: center; }
   .lightbox-close {
     position: absolute;
     top: -12px;
     right: -12px;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    border: 0;
-    background: #fff;
-    color: #0f172a;
-    font-size: 20px;
-    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 23, 42, 0.90);
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.30);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
-  }
-
-  /* Tablet & Mobile (<= 980px): Expandable Liquid Glass Island Menu */
-  @media (max-width: 980px) {
-    .nav-links { display: none; }
+  /* Tablet & Mobile Navigation (<= 960px) */
+  @media (max-width: 960px) {
     .nav-wrap {
       height: calc(68px + env(safe-area-inset-top, 0px));
       overflow: visible;
     }
-    .nav {
-      border-radius: 28px;
-      overflow: hidden;
-    }
-    .nav.open {
-      border-radius: 26px;
-      box-shadow: var(--shadow-lift);
-      background: var(--glass-strong);
-    }
-    .menu-toggle {
-      display: grid;
-      place-items: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: var(--glass-sub);
-      color: var(--text);
-      cursor: pointer;
-      padding: 0;
-      flex-shrink: 0;
-      box-shadow: inset 0 1px 0 var(--specular);
-      transition: background 0.22s var(--ease), transform 0.22s var(--ease), border-color 0.22s var(--ease);
-    }
-    .menu-toggle:active { transform: scale(0.93); }
-    .nav.open .menu-toggle {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent-text);
-    }
-    .menu-bars {
-      width: 16px;
-      height: 12px;
-      position: relative;
-      display: block;
-    }
-    .menu-bars i {
-      position: absolute;
-      left: 0;
-      width: 16px;
-      height: 2px;
-      border-radius: 999px;
-      background: currentColor;
-      transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease, top 0.3s var(--ease);
-    }
-    .menu-bars i:nth-child(1) { top: 1px; }
-    .menu-bars i:nth-child(2) { top: 5px; }
-    .menu-bars i:nth-child(3) { top: 9px; }
-    .nav.open .menu-bars i:nth-child(1) { top: 5px; transform: rotate(45deg); }
-    .nav.open .menu-bars i:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
-    .nav.open .menu-bars i:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+    .nav-links { display: none; }
+    .menu-toggle { display: inline-flex; }
+    .theme-toggle { padding: 0; width: 40px; justify-content: center; }
+    .theme-toggle .lbl-dark, .theme-toggle .lbl-light { display: none !important; }
 
     .nav-mobile-menu {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
-      transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+      transition: grid-template-rows 0.34s var(--ease), opacity 0.24s var(--ease), margin-top 0.3s var(--ease);
     }
     .nav.open .nav-mobile-menu {
       grid-template-rows: 1fr;
       opacity: 1;
-    }
-    .nav-mobile-inner {
-      overflow: hidden;
-    }
-    .nav-mobile-list {
       margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+    }
+    .nav-mobile-inner { overflow: hidden; }
+    .nav-mobile-list {
       display: flex;
       flex-direction: column;
       gap: 4px;
+      padding: 10px 2px 4px;
+      border-top: 1px solid var(--border);
     }
     .nav-mobile-list a {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 14px;
-      border-radius: 16px;
+      padding: 11px 12px;
+      border-radius: 14px;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
-      background: transparent;
-      transform: translateY(-6px);
-      opacity: 0;
-      transition:
-        background 0.2s var(--ease),
-        color 0.2s var(--ease),
-        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.26s ease;
+      transition: background 0.18s;
     }
-    .nav.open .nav-mobile-list a {
-      transform: translateY(0);
-      opacity: 1;
-    }
-    .nav.open .nav-mobile-list a:nth-child(1) { transition-delay: 0.03s; }
-    .nav.open .nav-mobile-list a:nth-child(2) { transition-delay: 0.06s; }
-    .nav.open .nav-mobile-list a:nth-child(3) { transition-delay: 0.09s; }
-    .nav.open .nav-mobile-list a:nth-child(4) { transition-delay: 0.12s; }
-    .nav.open .nav-mobile-list a:nth-child(5) { transition-delay: 0.15s; }
-    .nav-mobile-list a:hover,
-    .nav-mobile-list a:active {
-      background: var(--accent-soft);
-      color: var(--accent-text);
-    }
-    .nav-m-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .nav-m-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--dot, var(--accent));
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot, var(--accent)) 20%, transparent);
-      flex-shrink: 0;
-    }
-    .nav-m-chev {
-      color: var(--hint);
-      opacity: 0.7;
-      font-size: 16px;
-      line-height: 1;
-    }
+    .nav-mobile-list a:active { background: var(--accent-soft); }
+    .nav-m-left { display: flex; align-items: center; gap: 10px; }
+    .nav-m-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--accent)); }
+    .nav-m-chev { color: var(--hint); font-size: 17px; }
 
-    .hero { padding: 36px 0 48px; }
-    .hero-copy, .hero-visual { grid-column: span 12; }
-    .hero-lead, .hero-stats { max-width: none; }
+    .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+    .hero-stage { margin: 0 auto; }
+    .hero-lead { max-width: none; }
+    .bento-4, .steps-grid, .story-layout, .trust-grid { grid-template-columns: 1fr; }
+    .studio-grid { grid-template-columns: 1fr; gap: 22px; }
+    .studio-grid.reverse .studio-stage { order: 1; }
+    .studio-grid.reverse .studio-side { order: 2; }
 
-    /* Switch Hero visual from absolute overlap -> crisp clean grid! */
-    .hero-stage {
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-top: 8px;
-    }
-    .hero-phones {
-      height: auto;
+    /* On Mobile/Tablet: switch Mini App vertical sidebar to crisp top pill bar directly attached to the phone! */
+    .app-tab-list { display: none; }
+    .app-mobile-pills {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      align-items: start;
-      max-width: 520px;
-      margin: 0 auto;
-    }
-    .hero-phone-main, .hero-phone-bot {
-      position: relative;
-      left: auto;
-      right: auto;
-      top: auto;
+      gap: 5px;
       width: 100%;
+      padding: 5px;
+      border-radius: 18px;
+      background: var(--seg-bg);
+      border: 1px solid var(--border);
     }
-    .hero-card-panel {
-      position: relative;
-      right: auto;
-      bottom: auto;
+    .app-mobile-pills button {
+      border: 0;
+      background: transparent;
+      color: var(--hint);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 8px;
+      border-radius: 13px;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .app-mobile-pills button.active {
+      background: var(--seg-active);
+      color: var(--text);
+      box-shadow: var(--seg-shadow);
+    }
+    .app-mobile-caption {
+      display: block;
       width: 100%;
-      max-width: 520px;
-      margin: 4px auto 0;
-      padding: 10px;
+      text-align: center;
+      padding: 4px 4px 0;
     }
-    .float-tag {
-      position: static;
-      display: inline-flex;
-      margin-bottom: 8px;
-      box-shadow: none;
-    }
+    .app-mobile-caption h4 { margin: 0 0 5px; font-size: 17px; font-weight: 800; color: var(--text); }
+    .app-mobile-caption p { margin: 0; font-size: 14px; color: var(--body); line-height: 1.5; }
 
-    .bento-4, .trust-grid, .steps-grid, .story-layout { grid-template-columns: 1fr; gap: 20px; }
-    .bot-grid { grid-template-columns: 1fr; gap: 20px; }
-    .bot-grid .device { max-width: 260px; }
-    .app-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .app-phones .app-phone-card:last-child { grid-column: span 2; max-width: 380px; width: 100%; margin: 0 auto; }
     .cta-panel { grid-template-columns: 1fr; gap: 24px; }
-    .cta-panel p { max-width: none; }
-    .qr-card { max-width: 240px; margin: 0 auto; }
+    .qr-col { max-width: 240px; margin: 0 auto; width: 100%; }
   }
 
-  /* Mobile Phone (<= 600px — crisp native-app layout on 360px–430px phones!) */
+  /* Mobile Phone (<= 600px) */
   @media (max-width: 600px) {
     :root {
       --gutter: 16px;
-      --grid-gap: 14px;
-      --radius: 20px;
+      --gap: 14px;
+      --radius: 22px;
     }
     .nav-wrap {
-      top: 0;
       padding-top: calc(10px + env(safe-area-inset-top, 0px));
-      height: calc(62px + env(safe-area-inset-top, 0px));
-      margin-top: 0;
+      height: calc(64px + env(safe-area-inset-top, 0px));
     }
-    .nav { padding: 7px 8px 7px 10px; }
-    .nav-bar { gap: 8px; }
+    .nav { padding: 7px 8px 7px 10px; border-radius: 26px; }
     .brand img { width: 34px; height: 34px; }
     .brand-name { font-size: 15.5px; }
     .brand-sub { display: none; }
-    .theme-btn, .menu-toggle { width: 36px; height: 36px; }
+    .theme-toggle, .menu-toggle { width: 36px; height: 36px; }
     .nav-actions { gap: 6px; }
-    .btn-nav { padding: 8px 12px; font-size: 13px; gap: 6px; }
+    .btn-nav { padding: 8px 13px; font-size: 13px; gap: 6px; }
     .btn-nav .nav-cta-extra { display: none; }
 
-    .hero { padding: 24px 0 36px; }
-    .hero h1 { font-size: 31px; line-height: 1.1; margin: 14px 0 12px; }
-    .hero-lead { font-size: 15.5px; line-height: 1.55; margin-bottom: 20px; }
+    .hero { padding: 24px 0 40px; }
+    .hero h1 { font-size: 31px; margin: 14px 0 12px; }
+    .hero-lead { font-size: 15.5px; margin-bottom: 20px; }
     .hero-cta { flex-direction: column; gap: 10px; margin-bottom: 20px; }
-    .hero-cta .btn { width: 100%; padding: 13px 18px; font-size: 15px; }
+    .hero-cta .btn { width: 100%; padding: 13px 18px; }
 
-    .hero-stats { gap: 8px; }
-    .stat-chip { padding: 12px 8px; border-radius: 15px; text-align: center; }
-    .stat-val { font-size: 18px; }
-    .stat-lbl { font-size: 11.5px; }
+    .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metric-cell:nth-child(3)::before { display: none; }
+    .metric-cell:nth-child(3), .metric-cell:nth-child(4) { border-top: 1px solid var(--border); }
+    .metric-val { font-size: 18px; }
 
+    .hero-stage { padding: 12px; border-radius: 24px; }
     .hero-phones { gap: 10px; }
-    .device { border-radius: 22px; padding: 5px; }
+    .device { padding: 5px; border-radius: 22px; }
     .device img { border-radius: 17px; }
-    .hero-card-panel { border-radius: 18px; padding: 8px; }
-    .hero-card-panel img { border-radius: 12px; }
+    .hero-card-wrap { margin-top: 10px; padding: 6px; border-radius: 16px; }
+    .hero-card-wrap img { border-radius: 11px; }
 
-    section { padding: 36px 0; }
-    .sec-head { margin-bottom: 20px; }
+    section { padding: 40px 0; }
+    .sec-head { margin-bottom: 22px; }
     .sec-head h2 { font-size: 25px; }
     .sec-head p { font-size: 14.5px; }
 
-    .feature-card { padding: 20px 18px 20px 24px; }
-    .feature-card::before { left: 8px; top: 18px; bottom: 18px; width: 4px; }
+    .feature-card { padding: 20px 18px 20px 22px; }
     .feature-card h3 { font-size: 18px; }
     .feature-card p { font-size: 14.5px; }
 
-    .showcase-block { padding: 18px; }
-    .showcase-top { margin-bottom: 18px; gap: 12px; }
-    .showcase-top h3 { font-size: 21px; }
-    .showcase-top p { font-size: 14px; }
+    .showcase-panel { padding: 18px; }
+    .panel-header { margin-bottom: 18px; }
+    .panel-header h3 { font-size: 21px; }
+    .panel-header p { font-size: 14px; }
+    .studio-stage { padding: 16px 14px; border-radius: 20px; gap: 14px; }
+    .seg { width: 100%; }
+    .seg button { padding: 9px 10px; font-size: 13px; }
+    .stage-pane .device { max-width: 246px; }
+    .stage-footer { justify-content: center; text-align: center; gap: 8px; }
 
-    .seg { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .seg button { padding: 9px 8px; font-size: 12.5px; }
-
-    .bot-grid .device { max-width: 230px; }
-    .card-frame { padding: 7px; border-radius: 18px; }
-    .card-frame img { border-radius: 12px; }
-
-    .app-phones { grid-template-columns: 1fr; }
-    .app-phones .app-phone-card:last-child { grid-column: auto; max-width: none; }
-    .app-phone-card { padding: 16px; }
-    .app-phone-card .device { max-width: 230px; }
-
-    .step-card { padding: 18px; }
-    .cats-strip { padding: 16px; }
-    .cat-tag { font-size: 12.5px; padding: 6px 12px; }
-
-    .story-panel { padding: 20px; }
-    .story-head h2 { font-size: 23px; }
-    .story-prose p { font-size: 14.5px; }
-    .story-fact { padding: 14px; }
-
-    .trust-card { padding: 20px; }
-    .trust-card h3 { font-size: 20px; }
-    .mini-metrics { gap: 8px; }
-    .mini-m { padding: 11px 6px; border-radius: 14px; }
-    .mini-m b { font-size: 15.5px; }
-    .mini-m span { font-size: 11px; }
+    .step-card, .story-panel, .trust-card, .cta-panel { padding: 20px; }
+    .accounts-row { grid-template-columns: 1fr; gap: 10px; }
+    .account-card img { width: 42px; height: 42px; }
     .forget-box { flex-direction: column; align-items: flex-start; gap: 10px; }
-
-    .cta-panel { padding: 20px; }
-    .cta-panel h2 { font-size: 24px; }
-    .cta-panel p { font-size: 14.5px; margin-bottom: 16px; }
-    .accounts-row { grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
-    .account-card { padding: 11px 12px; }
-    .account-card img { width: 42px; height: 42px; border-radius: 12px; }
-    .qr-card { max-width: 220px; padding: 14px; }
-
-    footer { padding: 18px 0 36px; }
-    .footer-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
-    .footer-links { width: 100%; gap: 8px; }
-    .footer-link { font-size: 12.5px; padding: 6px 10px; }
+    .mini-m b { font-size: 16px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
   }
 </style>
 </head>
@@ -1356,7 +1317,7 @@
 <!-- Floating Liquid Glass Navbar -->
 <div class="nav-wrap">
   <div class="container">
-    <nav class="nav" id="siteNav" aria-label="Головна навігація">
+    <nav class="nav" id="siteNav" aria-label="Навігація">
       <div class="nav-bar">
         <a class="brand" href="#">
           <img src="img/avatar-bot.png" alt="ФранкоБот">
@@ -1365,29 +1326,34 @@
             <span class="brand-sub">Розклад ЖДУ та НЛІФ</span>
           </div>
         </a>
+
         <div class="nav-links">
           <a href="#features">Можливості</a>
-          <a href="#bot-app">Бот і Mini App</a>
+          <a href="#showcase">Інтерфейс</a>
           <a href="#story">Історія</a>
           <a href="#trust">Приватність</a>
           <a href="#support">Контакти</a>
         </div>
+
         <div class="nav-actions">
-          <button type="button" class="theme-btn" id="themeToggle" aria-label="Перемкнути тему" title="Перемкнути світлу / темну тему">
-            <svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему" title="Перемкнути світлу або темну тему">
+            <svg class="ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <span class="lbl-dark">Темна</span>
+            <span class="lbl-light">Світла</span>
           </button>
+
           <a class="btn btn-primary btn-nav" href="https://t.me/NLIF_UA_BOT" target="_blank" rel="noopener">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.3-1.2-.9-2.1-2-1.7L2.8 9.6c-1.2.5-1.1 2.2.1 2.5l4.4 1.3 1.7 5.3c.3 1 1.6 1.2 2.2.4l2.5-3 4.6 3.4c.9.7 2.2.2 2.4-.9l1.2-14zM9.2 13.4l8.3-5.2-6.6 6.6-.4 2.7-1.3-4.1z"/></svg>
             Відкрити<span class="nav-cta-extra"> бота</span>
           </a>
+
           <button type="button" class="menu-toggle" id="menuToggle" aria-label="Меню навігації" aria-expanded="false" aria-controls="mobileNavMenu">
             <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
           </button>
         </div>
       </div>
 
-      <!-- Expandable column inside the same Liquid Glass island (mobile only) -->
       <div class="nav-mobile-menu" id="mobileNavMenu">
         <div class="nav-mobile-inner">
           <div class="nav-mobile-list">
@@ -1407,50 +1373,55 @@
 <header class="hero">
   <div class="container">
     <div class="hero-grid">
-      <div class="hero-copy">
+      <div>
         <span class="pill"><span class="dot"></span>Волонтерський проєкт · ЖДУ та НЛІФ</span>
         <h1>Розклад ЖДУ та НЛІФ <span class="grad-text">у Telegram</span></h1>
         <p class="hero-lead">
-          Бот бере розклад із сайту деканату, надсилає сповіщення про зміни, показує домашні завдання під парами та шукає вільні аудиторії. Усе працює в чаті й у вбудованому Mini App.
+          Бот бере розклад із сайту деканату, повідомляє про зміни, показує домашні завдання під парами та шукає вільні аудиторії. Усе працює в чаті й у вбудованому Mini App.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://t.me/NLIF_UA_BOT" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.3-1.2-.9-2.1-2-1.7L2.8 9.6c-1.2.5-1.1 2.2.1 2.5l4.4 1.3 1.7 5.3c.3 1 1.6 1.2 2.2.4l2.5-3 4.6 3.4c.9.7 2.2.2 2.4-.9l1.2-14zM9.2 13.4l8.3-5.2-6.6 6.6-.4 2.7-1.3-4.1z"/></svg>
             Відкрити @NLIF_UA_BOT
           </a>
-          <a class="btn btn-glass" href="#bot-app">Подивитися інтерфейс</a>
+          <a class="btn btn-glass" href="#showcase">Подивитися інтерфейс</a>
         </div>
-        <div class="hero-stats">
-          <div class="stat-chip">
-            <div class="stat-val blue">~615</div>
-            <div class="stat-lbl">груп у розкладі</div>
+
+        <div class="metrics-strip">
+          <div class="metric-cell">
+            <div class="metric-val c-blue">~615</div>
+            <div class="metric-lbl">груп у розкладі</div>
           </div>
-          <div class="stat-chip">
-            <div class="stat-val mint">30 хв</div>
-            <div class="stat-lbl">перевірка змін</div>
+          <div class="metric-cell">
+            <div class="metric-val c-mint">30 хв</div>
+            <div class="metric-lbl">перевірка змін</div>
           </div>
-          <div class="stat-chip">
-            <div class="stat-val violet">0 ₴</div>
-            <div class="stat-lbl">без реклами</div>
+          <div class="metric-cell">
+            <div class="metric-val">5</div>
+            <div class="metric-lbl">корпусів ЖДУ</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val c-violet">0 ₴</div>
+            <div class="metric-lbl">без реклами</div>
           </div>
         </div>
       </div>
 
-      <div class="hero-visual">
-        <div class="hero-stage">
-          <div class="stage-glow" aria-hidden="true"></div>
-          <div class="hero-phones">
-            <div class="device hero-phone-main" id="heroMainWrap" data-zoom="img/app-rooms-light.png" data-cap="Mini App: пошук і бронювання вільних аудиторій у корпусі 3 (Хім-Біо)">
-              <img id="heroMainImg" src="img/app-rooms-light.png" alt="Скріншот Mini App ФранкоБот">
-            </div>
-            <div class="device hero-phone-bot" id="heroBotWrap" data-zoom="img/bot-chat-light.png" data-cap="Telegram-бот @NLIF_UA_BOT: таблиця розкладу з кнопками в чаті">
-              <img id="heroBotImg" src="img/bot-chat-light.png" alt="Скріншот Telegram-бота ФранкоБот">
-            </div>
+      <div class="hero-stage">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div class="hero-phones">
+          <div class="device" data-zoom-dual data-cap="Mini App: тижневий розклад із домашніми завданнями">
+            <img class="img-light" src="img/app-week-light.png?v=2" alt="Mini App у світлій темі">
+            <img class="img-dark" src="img/app-week.png?v=2" alt="Mini App у темній темі">
           </div>
-          <div class="hero-card-panel" id="heroCardWrap" data-zoom="img/bot-card-light.png" data-cap="Картка розкладу Liquid Glass (бот та inline-режим)">
-            <span class="float-tag" id="heroCardTag">Світла картка</span>
-            <img id="heroCardImg" src="img/bot-card-light.png" alt="Картка розкладу ФранкоБот">
+          <div class="device" data-zoom-dual data-cap="Telegram-бот @NLIF_UA_BOT: розклад таблицею з кнопками днів">
+            <img class="img-light" src="img/bot-chat-light.png?v=2" alt="Telegram-бот у світлій темі">
+            <img class="img-dark" src="img/bot-chat.jpg?v=2" alt="Telegram-бот у темній темі">
           </div>
+        </div>
+        <div class="hero-card-wrap" data-zoom-dual data-cap="Картка розкладу в стилі Liquid Glass (бот та inline-режим)">
+          <img class="img-light" src="img/bot-card-light.png?v=2" alt="Світла картка розкладу">
+          <img class="img-dark" src="img/bot-card-dark.jpg?v=2" alt="Темна картка розкладу">
         </div>
       </div>
     </div>
@@ -1463,30 +1434,50 @@
     <div class="sec-head">
       <span class="pill">Можливості</span>
       <h2>Що вміє ФранкоБот</h2>
-      <p>Один сервіс для студентів, ліцеїстів НЛІФ, старост і викладачів. Дані беруться з офіційного деканату без зайвого навантаження на сайт університету.</p>
+      <p>Один інструмент для студентів, ліцеїстів НЛІФ, старост і викладачів. Дані беруться з офіційного деканату без зайвого навантаження на сайт університету.</p>
     </div>
 
     <div class="bento-4">
-      <article class="glass feature-card" style="--bar: #2563eb;">
-        <div><span class="pill">Розклад</span></div>
+      <article class="glass feature-card" style="--bar:#2563eb; --ico-bg:var(--accent-soft); --ico-fg:var(--accent-text); --ico-bd:var(--accent-border);">
+        <div class="feature-head">
+          <span class="pill">Розклад</span>
+          <span class="feature-ico" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+        </div>
         <h3>Бот, Mini App, inline і календар</h3>
         <p>Сьогодні, завтра, тиждень або наступна пара. Бот працює в групових чатах, надсилає розклад картинкою через <code class="inline">@NLIF_UA_BOT</code> у будь-якій переписці й підключається до Google та Apple Calendar (<code class="inline">.ics</code>).</p>
       </article>
 
-      <article class="glass feature-card" style="--bar: #10b981;">
-        <div><span class="pill pill-mint">Сповіщення</span></div>
+      <article class="glass feature-card" style="--bar:#10b981; --ico-bg:var(--mint-soft); --ico-fg:var(--mint-text); --ico-bd:var(--mint-border);">
+        <div class="feature-head">
+          <span class="pill pill-mint">Сповіщення</span>
+          <span class="feature-ico" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </span>
+        </div>
         <h3>Розсилки, зміни й нагадування</h3>
         <p>Ранкова (06:30–08:30) і вечірня (17:00–21:00) розсилка у вибраний час. Кожні 30 хв бот перевіряє зміни у форматі «Було / Стало» і нагадує про пару за 5–20 хв із посиланням на Zoom.</p>
       </article>
 
-      <article class="glass feature-card" style="--bar: #8b5cf6;">
-        <div><span class="pill pill-violet">Домашні завдання</span></div>
+      <article class="glass feature-card" style="--bar:#8b5cf6; --ico-bg:var(--violet-soft); --ico-fg:var(--violet-text); --ico-bd:var(--violet-border);">
+        <div class="feature-head">
+          <span class="pill pill-violet">Домашні завдання</span>
+          <span class="feature-ico" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="11" x2="13" y2="11"/></svg>
+          </span>
+        </div>
         <h3>Під парою, по підгрупах і потоках</h3>
         <p>Викладачі, старости й заступники додають завдання за два дотики з посиланнями <code class="inline">https://</code>. Завдання підв’язуються до підгрупи, копіюються на збірні групи, додаються на наступну пару й очищуються через 8–14 днів.</p>
       </article>
 
-      <article class="glass feature-card" style="--bar: #f59e0b;">
-        <div><span class="pill pill-amber">Аудиторії</span></div>
+      <article class="glass feature-card" style="--bar:#f59e0b; --ico-bg:var(--amber-soft); --ico-fg:var(--amber-text); --ico-bd:var(--amber-border);">
+        <div class="feature-head">
+          <span class="pill pill-amber">Аудиторії</span>
+          <span class="feature-ico" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+          </span>
+        </div>
         <h3>П’ять корпусів і бронювання</h3>
         <p>Закріплюйте кілька груп чи викладачів у верхніх вкладках і перемикайте світлу чи темну тему. Старостам і викладачам відкритий пошук і бронювання вільних кабінетів у 5 корпусах, включно з корпусом 3 «Хім-Біо».</p>
       </article>
@@ -1494,80 +1485,96 @@
   </div>
 </section>
 
-<!-- LIVE VISUAL SHOWCASE: BOT + MINI APP -->
-<section id="bot-app">
+<!-- INTERACTIVE SHOWCASE -->
+<section id="showcase">
   <div class="container">
     <div class="sec-head">
       <span class="pill pill-mint">Інтерфейс</span>
       <h2>Як це виглядає в чаті та Mini App</h2>
-      <p>Натисніть на будь-який скріншот, щоб роздивитися його ближче.</p>
+      <p>Перемикайте екрани й тему прямо тут. Натисніть на будь-який скріншот, щоб відкрити його на весь екран.</p>
     </div>
 
-    <!-- Block 1: Telegram Bot -->
-    <div class="glass showcase-block">
-      <div class="showcase-top">
+    <!-- Panel 1: Telegram Bot -->
+    <div class="glass showcase-panel" id="bot-panel">
+      <div class="panel-header">
         <div>
           <span class="pill">Telegram-бот · @NLIF_UA_BOT</span>
           <h3>Розклад у чаті таблицею або картинкою</h3>
-          <p>Усі базові функції працюють прямо в чаті без встановлення додатків. У боті та inline-режимі доступні картки у світлій і темній темі.</p>
+          <p>Усі базові функції працюють прямо в чаті без встановлення додатків. Формат обирається в налаштуваннях або через inline-запит.</p>
         </div>
       </div>
 
-      <div class="bot-grid">
-        <div class="shot-col">
-          <div class="device" id="botChatWrap" data-zoom="img/bot-chat-light.png" data-cap="Чат із @NLIF_UA_BOT: таблиця розкладу та кнопки навігації">
-            <img id="botChatImg" src="img/bot-chat-light.png" alt="Telegram-бот у чаті">
+      <div class="studio-grid">
+        <div class="studio-stage">
+          <div class="stage-controls">
+            <div class="seg" role="tablist" aria-label="Формат показу в Telegram-боті">
+              <button type="button" class="active" data-bot-tab="chat">Чат і таблиця</button>
+              <button type="button" data-bot-tab="card">Картка розкладу</button>
+            </div>
           </div>
-          <span class="shot-caption">Чат із ботом · таблиця й кнопки</span>
+
+          <div class="stage-frame">
+            <div class="stage-pane active" data-bot-pane="chat">
+              <div class="device" data-zoom-dual data-cap="Telegram-бот @NLIF_UA_BOT: таблиця розкладу з кнопками навігації">
+                <img class="img-light" src="img/bot-chat-light.png?v=2" alt="Чат із ботом у світлій темі">
+                <img class="img-dark" src="img/bot-chat.jpg?v=2" alt="Чат із ботом у темній темі">
+              </div>
+            </div>
+            <div class="stage-pane" data-bot-pane="card">
+              <div class="card-frame" data-zoom-dual data-cap="Картка розкладу в стилі Liquid Glass (бот та inline-режим)">
+                <img class="img-light" src="img/bot-card-light.png?v=2" alt="Світла картка розкладу">
+                <img class="img-dark" src="img/bot-card-dark.jpg?v=2" alt="Темна картка розкладу">
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-footer">
+            <span class="stage-cap" id="botStageCap">Чат із ботом · таблиця й кнопки</span>
+            <div class="theme-mini" aria-label="Перемкнути тему інтерфейсу">
+              <button type="button" data-set-theme="light">Світла</button>
+              <button type="button" data-set-theme="dark">Темна</button>
+            </div>
+          </div>
         </div>
 
-        <div class="shot-col">
-          <div class="card-frame" id="cardPreviewWrap" data-zoom="img/bot-card-light.png" data-cap="Картка розкладу (світла тема)">
-            <img id="cardPreviewImg" src="img/bot-card-light.png" alt="Картка розкладу ФранкоБот">
-          </div>
-          <span class="shot-caption" id="cardPreviewCap">Картка розкладу · світла тема</span>
-          <div class="seg seg-inline" role="tablist" aria-label="Тема картки розкладу">
-            <button type="button" class="active" data-card-theme="light">Світла</button>
-            <button type="button" data-card-theme="dark">Темна</button>
-          </div>
+        <div class="studio-side">
+          <ul class="bullet-list">
+            <li>
+              <div class="b-ico">1</div>
+              <div>
+                <strong>Запуск у чаті</strong>
+                <span>Відкрийте <code class="inline">@NLIF_UA_BOT</code>, прийміть правила й оберіть групу або викладача.</span>
+              </div>
+            </li>
+            <li>
+              <div class="b-ico mint">2</div>
+              <div>
+                <strong>Таблиця або картинка</strong>
+                <span>Гортайте дні й тижні кнопками під повідомленням у зручному форматі.</span>
+              </div>
+            </li>
+            <li>
+              <div class="b-ico">3</div>
+              <div>
+                <strong>Inline у будь-якому чаті</strong>
+                <span>Введіть <code class="inline">@NLIF_UA_BOT 103філ</code> у переписці, щоб надіслати розклад картинкою.</span>
+              </div>
+            </li>
+            <li>
+              <div class="b-ico mint">4</div>
+              <div>
+                <strong>Усі деталі на картці</strong>
+                <span>Видно поточну пару, скасування, дистанційний формат і домашні завдання.</span>
+              </div>
+            </li>
+          </ul>
         </div>
-
-        <ul class="bullet-list">
-          <li>
-            <div class="b-ico">1</div>
-            <div>
-              <strong>Запуск у чаті</strong>
-              <span>Відкрийте <code class="inline">@NLIF_UA_BOT</code>, прийміть правила й оберіть групу або викладача.</span>
-            </div>
-          </li>
-          <li>
-            <div class="b-ico mint">2</div>
-            <div>
-              <strong>Таблиця або картинка</strong>
-              <span>Гортайте дні й тижні кнопками під повідомленням у зручному форматі.</span>
-            </div>
-          </li>
-          <li>
-            <div class="b-ico">3</div>
-            <div>
-              <strong>Inline у будь-якому чаті</strong>
-              <span>Введіть <code class="inline">@NLIF_UA_BOT 103філ</code> у переписці, щоб надіслати розклад картинкою.</span>
-            </div>
-          </li>
-          <li>
-            <div class="b-ico mint">4</div>
-            <div>
-              <strong>Усі деталі на картці</strong>
-              <span>Видно поточну пару, скасування, дистанційний формат і домашні завдання.</span>
-            </div>
-          </li>
-        </ul>
       </div>
     </div>
 
-    <!-- Block 2: Mini App -->
-    <div class="glass showcase-block" id="mini-app">
-      <div class="showcase-top">
+    <!-- Panel 2: Telegram Mini App -->
+    <div class="glass showcase-panel" id="mini-app">
+      <div class="panel-header">
         <div>
           <span class="pill pill-mint">Mini App</span>
           <h3>Застосунок усередині Telegram</h3>
@@ -1575,38 +1582,89 @@
         </div>
       </div>
 
-      <div class="app-phones">
-        <div class="app-phone-card">
-          <div class="device" id="appWeekWrap" data-zoom="img/app-week-light.png" data-cap="Mini App: тижневий розклад із вкладками та домашніми завданнями">
-            <img id="appWeekImg" src="img/app-week-light.png" alt="Mini App тижневий розклад і ДЗ">
+      <div class="studio-grid reverse">
+        <div class="studio-stage">
+          <!-- Compact 2x2 pills shown on mobile/tablet directly above the phone -->
+          <div class="app-mobile-pills" role="tablist" aria-label="Екрани Mini App">
+            <button type="button" class="active" data-app-tab="week">Тиждень і ДЗ</button>
+            <button type="button" data-app-tab="cancel">Скасування</button>
+            <button type="button" data-app-tab="rooms">Аудиторії</button>
+            <button type="button" data-app-tab="book">Бронювання</button>
           </div>
-          <div>
-            <h4>Тижневий розклад і ДЗ</h4>
-            <p>Закріплюйте кілька груп чи викладачів, дивіться завдання під парами й додавайте нові за два дотики.</p>
+
+          <div class="stage-frame">
+            <div class="stage-pane active" data-app-pane="week">
+              <div class="device" data-zoom-dual data-cap="Mini App: тижневий розклад із вкладками та домашніми завданнями">
+                <img class="img-light" src="img/app-week-light.png?v=2" alt="Mini App тижневий розклад (світла тема)">
+                <img class="img-dark" src="img/app-week.png?v=2" alt="Mini App тижневий розклад (темна тема)">
+              </div>
+            </div>
+            <div class="stage-pane" data-app-pane="cancel">
+              <div class="device" data-zoom-dual data-cap="Mini App: виділення скасованої пари та контрольних робіт">
+                <img class="img-light" src="img/app-cancel-light.png?v=2" alt="Mini App скасування пари (світла тема)">
+                <img class="img-dark" src="img/app-cancel.png?v=2" alt="Mini App скасування пари (темна тема)">
+              </div>
+            </div>
+            <div class="stage-pane" data-app-pane="rooms">
+              <div class="device" data-zoom-dual data-cap="Mini App: пошук вільних аудиторій у 3-му корпусі Хім-Біо">
+                <img class="img-light" src="img/app-rooms-light.png?v=2" alt="Mini App вільні аудиторії (світла тема)">
+                <img class="img-dark" src="img/app-rooms-dark.png?v=2" alt="Mini App вільні аудиторії (темна тема)">
+              </div>
+            </div>
+            <div class="stage-pane" data-app-pane="book">
+              <div class="device" data-zoom-dual data-cap="Mini App: бронювання вільної аудиторії з коментарем">
+                <img class="img-light" src="img/app-book-light.png?v=2" alt="Mini App бронювання аудиторії (світла тема)">
+                <img class="img-dark" src="img/app-book-dark.png?v=2" alt="Mini App бронювання аудиторії (темна тема)">
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic title/description shown on mobile directly below the phone -->
+          <div class="app-mobile-caption">
+            <h4 id="appMobTitle">Тижневий розклад і ДЗ</h4>
+            <p id="appMobText">Закріплюйте кілька груп чи викладачів, дивіться завдання під парами й додавайте нові за два дотики.</p>
+          </div>
+
+          <div class="stage-footer">
+            <span class="stage-cap" id="appStageCap">Екран 1 з 4 · Тижневий розклад і ДЗ</span>
+            <div class="theme-mini" aria-label="Перемкнути тему інтерфейсу">
+              <button type="button" data-set-theme="light">Світла</button>
+              <button type="button" data-set-theme="dark">Темна</button>
+            </div>
           </div>
         </div>
 
-        <div class="app-phone-card">
-          <div class="device" id="appCancelWrap" data-zoom="img/app-cancel-light.png" data-cap="Mini App: виділення скасованої пари та контрольних робіт">
-            <img id="appCancelImg" src="img/app-cancel-light.png" alt="Mini App виділення скасованої пари">
-          </div>
-          <div>
-            <h4>Зміни та скасування</h4>
-            <p>Скасовані заняття виділяються червоним, а дистанційні мають пряму кнопку «Підключитися».</p>
-          </div>
-        </div>
-
-        <div class="app-phone-card">
-          <div class="device" id="roomsPreviewWrap" data-zoom="img/app-rooms-light.png" data-cap="Mini App: пошук вільних аудиторій у 3-му корпусі Хім-Біо">
-            <img id="roomsPreviewImg" src="img/app-rooms-light.png" alt="Mini App вільні аудиторії">
-          </div>
-          <div class="seg seg-inline" role="tablist" aria-label="Вигляд вкладки аудиторій">
-            <button type="button" class="active" data-rooms-view="rooms">Аудиторії</button>
-            <button type="button" data-rooms-view="book">Бронювання</button>
-          </div>
-          <div>
-            <h4 id="roomsPreviewTitle">Вільні аудиторії у 5 корпусах</h4>
-            <p id="roomsPreviewText">Пошук по поверхах із кількістю місць (включно з корпусом 3 «Хім-Біо») та бронювання на пару для ролей.</p>
+        <!-- Desktop vertical interactive cards -->
+        <div class="studio-side">
+          <div class="app-tab-list" role="tablist" aria-label="Розділи Mini App">
+            <button type="button" class="app-tab-item active" data-app-tab="week">
+              <span class="tab-num">1</span>
+              <div>
+                <strong>Тижневий розклад і ДЗ</strong>
+                <span>Закріплюйте кілька груп чи викладачів, дивіться завдання під парами й додавайте нові за два дотики.</span>
+              </div>
+            </button>
+            <button type="button" class="app-tab-item" data-app-tab="cancel">
+              <span class="tab-num">2</span>
+              <div>
+                <strong>Зміни та скасування</strong>
+                <span>Скасовані заняття виділяються червоним, а дистанційні мають пряму кнопку «Підключитися».</span>
+              </div>
+            </button>
+            <button type="button" class="app-tab-item" data-app-tab="rooms">
+              <span class="tab-num">3</span>
+              <div>
+                <strong>Вільні аудиторії у 5 корпусах</strong>
+                <span>Пошук по поверхах із кількістю місць (включно з корпусом 3 «Хім-Біо») для викладачів і старост.</span>
+              </div>
+            </button>
+            <button type="button" class="app-tab-item" data-app-tab="book">
+              <span class="tab-num">4</span>
+              <div>
+                <strong>Бронювання аудиторії</strong>
+                <span>Натисніть «Зайняти» на вільному кабінеті й додайте коментар, щоб інші бачили бронь на цю пару.</span>
+              </div>
+            </button>
           </div>
         </div>
       </div>
@@ -1794,17 +1852,15 @@
             </div>
           </a>
         </div>
-
-        <div class="hero-cta" style="margin-bottom:0;">
-          <a class="btn btn-primary" href="https://t.me/NLIF_UA_BOT" target="_blank" rel="noopener">Відкрити @NLIF_UA_BOT</a>
-          <a class="btn btn-glass" href="https://t.me/frankobot_zt" target="_blank" rel="noopener">Офіційний канал</a>
-        </div>
       </div>
 
-      <div class="qr-card" data-zoom="img/qr.png?v=2" data-cap="QR-код для швидкого запуску @NLIF_UA_BOT">
-        <img src="img/qr.png?v=2" alt="QR-код @NLIF_UA_BOT">
-        <span class="qr-handle">@NLIF_UA_BOT</span>
-        <small>Наведіть камеру, щоб відкрити бот</small>
+      <div class="qr-col">
+        <div class="qr-card" data-zoom="img/qr.png?v=2" data-cap="QR-код для швидкого запуску @NLIF_UA_BOT">
+          <img src="img/qr.png?v=2" alt="QR-код @NLIF_UA_BOT">
+          <span class="qr-handle">@NLIF_UA_BOT</span>
+          <small>Наведіть камеру, щоб відкрити бот</small>
+        </div>
+        <a class="btn btn-primary" style="width:100%;" href="https://t.me/NLIF_UA_BOT" target="_blank" rel="noopener">Відкрити бота</a>
       </div>
     </div>
   </div>
@@ -1845,106 +1901,19 @@
 </div>
 
 <script>
-  const cardBtns = document.querySelectorAll('[data-card-theme]');
-  const cardImg = document.getElementById('cardPreviewImg');
-  const cardWrap = document.getElementById('cardPreviewWrap');
-  const cardCap = document.getElementById('cardPreviewCap');
-
-  const roomBtns = document.querySelectorAll('[data-rooms-view]');
-  const roomImg = document.getElementById('roomsPreviewImg');
-  const roomWrap = document.getElementById('roomsPreviewWrap');
-  const roomTitle = document.getElementById('roomsPreviewTitle');
-  const roomText = document.getElementById('roomsPreviewText');
-  const appWeekImg = document.getElementById('appWeekImg');
-  const appWeekWrap = document.getElementById('appWeekWrap');
-  const appCancelImg = document.getElementById('appCancelImg');
-  const appCancelWrap = document.getElementById('appCancelWrap');
-  let currentRoomsView = 'rooms';
-
-  const heroBotImg = document.getElementById('heroBotImg');
-  const heroBotWrap = document.getElementById('heroBotWrap');
-  const botChatImg = document.getElementById('botChatImg');
-  const botChatWrap = document.getElementById('botChatWrap');
-  const heroMainImg = document.getElementById('heroMainImg');
-  const heroMainWrap = document.getElementById('heroMainWrap');
-  const heroCardImg = document.getElementById('heroCardImg');
-  const heroCardWrap = document.getElementById('heroCardWrap');
-  const heroCardTag = document.getElementById('heroCardTag');
-
-  function setCardTheme(theme) {
-    const dark = theme === 'dark';
-    cardBtns.forEach(b => b.classList.toggle('active', b.dataset.cardTheme === theme));
-    const src = dark ? 'img/bot-card-dark.jpg' : 'img/bot-card-light.png';
-    const cap = dark
-      ? 'Картка розкладу · темна тема'
-      : 'Картка розкладу · світла тема';
-    cardImg.src = src;
-    cardWrap.dataset.zoom = src;
-    cardWrap.dataset.cap = cap + ' (бот та inline)';
-    cardCap.textContent = cap;
-  }
-
-  function setRoomsView(view) {
-    currentRoomsView = view === 'book' ? 'book' : 'rooms';
-    const book = currentRoomsView === 'book';
-    const dark = document.documentElement.dataset.theme === 'dark';
-    roomBtns.forEach(b => b.classList.toggle('active', b.dataset.roomsView === currentRoomsView));
-    const src = book
-      ? (dark ? 'img/app-book-dark.png' : 'img/app-book-light.png')
-      : (dark ? 'img/app-rooms-dark.png' : 'img/app-rooms-light.png');
-    roomImg.src = src;
-    roomWrap.dataset.zoom = src;
-    roomWrap.dataset.cap = book
-      ? 'Mini App: бронювання вільної аудиторії з коментарем'
-      : 'Mini App: пошук вільних аудиторій у 3-му корпусі Хім-Біо';
-    roomTitle.textContent = book ? 'Бронювання аудиторії' : 'Вільні аудиторії у 5 корпусах';
-    roomText.textContent = book
-      ? 'Натисніть «Зайняти» на вільній аудиторії й додайте коментар, щоб інші бачили зайнятий кабінет.'
-      : 'Пошук по поверхах із кількістю місць (включно з корпусом 3 «Хім-Біо») та бронювання на пару для ролей.';
-  }
-
+  /* 1. Single source of truth for Light / Dark theme (all photos swap via CSS instantaneously) */
   function applyTheme(theme, persist = false) {
-    const dark = theme === 'dark';
-    document.documentElement.dataset.theme = theme;
-    const bg = dark ? '#081022' : '#e9f0fb';
+    const next = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    const bg = next === 'dark' ? '#070f21' : '#eaf1fc';
     document.documentElement.style.backgroundColor = bg;
     if (persist) {
       document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
         m.removeAttribute('media');
         m.content = bg;
       });
+      try { localStorage.setItem('frankobot_site_theme', next); } catch {}
     }
-    if (persist) {
-      try { localStorage.setItem('frankobot_site_theme', theme); } catch {}
-    }
-    const botChatSrc = dark ? 'img/bot-chat.jpg' : 'img/bot-chat-light.png';
-    heroBotImg.src = botChatSrc;
-    heroBotWrap.dataset.zoom = botChatSrc;
-    botChatImg.src = botChatSrc;
-    botChatWrap.dataset.zoom = botChatSrc;
-
-    const heroPhoneSrc = dark ? 'img/app-rooms-dark.png' : 'img/app-rooms-light.png';
-    heroMainImg.src = heroPhoneSrc;
-    heroMainWrap.dataset.zoom = heroPhoneSrc;
-    heroMainWrap.dataset.cap = dark
-      ? 'Mini App у темній темі Liquid Glass: пошук і бронювання вільних аудиторій (корпус 3 Хім-Біо)'
-      : 'Mini App у світлій темі Liquid Glass: пошук і бронювання вільних аудиторій (корпус 3 Хім-Біо)';
-
-    const heroCardSrc = dark ? 'img/bot-card-dark.jpg' : 'img/bot-card-light.png';
-    heroCardImg.src = heroCardSrc;
-    heroCardWrap.dataset.zoom = heroCardSrc;
-    heroCardTag.textContent = dark ? 'Темна картка' : 'Світла картка';
-
-    const appWeekSrc = dark ? 'img/app-week.png' : 'img/app-week-light.png';
-    appWeekImg.src = appWeekSrc;
-    appWeekWrap.dataset.zoom = appWeekSrc;
-
-    const appCancelSrc = dark ? 'img/app-cancel.png' : 'img/app-cancel-light.png';
-    appCancelImg.src = appCancelSrc;
-    appCancelWrap.dataset.zoom = appCancelSrc;
-
-    setCardTheme(dark ? 'dark' : 'light');
-    setRoomsView(currentRoomsView);
   }
 
   applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', false);
@@ -1952,6 +1921,10 @@
   document.getElementById('themeToggle').addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     applyTheme(next, true);
+  });
+
+  document.querySelectorAll('[data-set-theme]').forEach(btn => {
+    btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme, true));
   });
 
   if (window.matchMedia) {
@@ -1963,10 +1936,61 @@
     if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
   }
 
-  cardBtns.forEach(btn => btn.addEventListener('click', () => setCardTheme(btn.dataset.cardTheme)));
-  roomBtns.forEach(btn => btn.addEventListener('click', () => setRoomsView(btn.dataset.roomsView)));
+  /* 2. Bot Showcase tabs: Chat vs Schedule Card */
+  const botStageCap = document.getElementById('botStageCap');
+  const BOT_CAPS = {
+    chat: 'Чат із ботом · таблиця й кнопки',
+    card: 'Картка розкладу · бот та inline'
+  };
+  document.querySelectorAll('[data-bot-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.botTab;
+      document.querySelectorAll('[data-bot-tab]').forEach(b => b.classList.toggle('active', b.dataset.botTab === key));
+      document.querySelectorAll('[data-bot-pane]').forEach(p => p.classList.toggle('active', p.dataset.botPane === key));
+      botStageCap.textContent = BOT_CAPS[key] || '';
+    });
+  });
 
-  // Mobile Liquid Glass Island Menu toggle
+  /* 3. Mini App Showcase tabs (synchronized between Desktop vertical list & Mobile pill bar) */
+  const APP_META = {
+    week: {
+      cap: 'Екран 1 з 4 · Тижневий розклад і ДЗ',
+      title: 'Тижневий розклад і ДЗ',
+      text: 'Закріплюйте кілька груп чи викладачів, дивіться завдання під парами й додавайте нові за два дотики.'
+    },
+    cancel: {
+      cap: 'Екран 2 з 4 · Зміни та скасування',
+      title: 'Зміни та скасування',
+      text: 'Скасовані заняття виділяються червоним, а дистанційні мають пряму кнопку «Підключитися».'
+    },
+    rooms: {
+      cap: 'Екран 3 з 4 · Вільні аудиторії',
+      title: 'Вільні аудиторії у 5 корпусах',
+      text: 'Пошук по поверхах із кількістю місць (включно з корпусом 3 «Хім-Біо») для викладачів і старост.'
+    },
+    book: {
+      cap: 'Екран 4 з 4 · Бронювання аудиторії',
+      title: 'Бронювання аудиторії',
+      text: 'Натисніть «Зайняти» на вільному кабінеті й додайте коментар, щоб інші бачили бронь на цю пару.'
+    }
+  };
+  const appStageCap = document.getElementById('appStageCap');
+  const appMobTitle = document.getElementById('appMobTitle');
+  const appMobText = document.getElementById('appMobText');
+
+  function setAppTab(key) {
+    const meta = APP_META[key] || APP_META.week;
+    document.querySelectorAll('[data-app-tab]').forEach(b => b.classList.toggle('active', b.dataset.appTab === key));
+    document.querySelectorAll('[data-app-pane]').forEach(p => p.classList.toggle('active', p.dataset.appPane === key));
+    appStageCap.textContent = meta.cap;
+    appMobTitle.textContent = meta.title;
+    appMobText.textContent = meta.text;
+  }
+  document.querySelectorAll('[data-app-tab]').forEach(btn => {
+    btn.addEventListener('click', () => setAppTab(btn.dataset.appTab));
+  });
+
+  /* 4. Mobile Liquid Glass Island Menu */
   const siteNav = document.getElementById('siteNav');
   const menuToggle = document.getElementById('menuToggle');
   function setMenuOpen(open) {
@@ -1996,14 +2020,25 @@
     if (siteNav.classList.contains('open') && !siteNav.contains(e.target)) setMenuOpen(false);
   });
 
+  /* 5. Lightbox (always opens the currently active light/dark screenshot!) */
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lbImg');
   const lbCap = document.getElementById('lbCap');
-  document.querySelectorAll('[data-zoom]').forEach(el => el.addEventListener('click', () => {
-    lbImg.src = el.dataset.zoom;
-    lbCap.textContent = el.dataset.cap || '';
+  function openLightbox(src, cap) {
+    lbImg.src = src;
+    lbCap.textContent = cap || '';
     lb.classList.add('open');
-  }));
+  }
+  document.querySelectorAll('[data-zoom-dual]').forEach(el => {
+    el.addEventListener('click', () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      const img = el.querySelector(dark ? '.img-dark' : '.img-light') || el.querySelector('img');
+      if (img) openLightbox(img.src, el.dataset.cap);
+    });
+  });
+  document.querySelectorAll('[data-zoom]').forEach(el => {
+    el.addEventListener('click', () => openLightbox(el.dataset.zoom, el.dataset.cap));
+  });
   const closeLb = () => lb.classList.remove('open');
   document.getElementById('lbClose').addEventListener('click', closeLb);
   lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
