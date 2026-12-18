@@ -978,27 +978,29 @@
   .qr-card small { display: block; margin-top: 2px; font-size: 12px; color: #475569; }
 
   /* Clean Balanced Liquid Glass Footer */
-  footer { padding: 12px 0 calc(36px + env(safe-area-inset-bottom, 0px)); }
+  footer { padding: 10px 0 calc(32px + env(safe-area-inset-bottom, 0px)); }
   .footer-card {
-    padding: 20px 24px;
+    padding: 16px 22px;
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
   }
   .footer-brand {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
   }
   .footer-brand img {
     width: 34px;
     height: 34px;
-    border-radius: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--nav-border);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
     flex-shrink: 0;
   }
-  .footer-brand strong { display: block; font-size: 15px; line-height: 1.15; color: var(--text); }
-  .footer-brand span { display: block; font-size: 12px; color: var(--hint); margin-top: 1px; }
+  .footer-brand strong { display: block; font-size: 14.5px; line-height: 1.15; color: var(--text); }
+  .footer-brand span { display: block; font-size: 11.5px; color: var(--hint); margin-top: 1px; }
 
   .footer-nav {
     display: flex;
@@ -1010,35 +1012,44 @@
   .footer-chip {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 13px;
+    gap: 9px;
+    padding: 7px 12px 7px 8px;
     border-radius: 14px;
     background: var(--glass-sub);
     border: 1px solid var(--border);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--body);
-    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    transition: border-color 0.2s, transform 0.2s;
   }
-  .footer-chip:hover { border-color: var(--accent-border); color: var(--accent-text); transform: translateY(-1px); }
-  .footer-chip img { width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0; }
-  .footer-chip small { display: block; font-size: 11px; font-weight: 600; color: var(--hint); line-height: 1.1; }
+  .footer-chip:hover { border-color: var(--accent-border); transform: translateY(-1px); }
+  .f-ico {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: var(--f-bg, var(--accent-soft));
+    color: var(--f-fg, var(--accent-text));
+    border: 1px solid var(--f-bd, var(--accent-border));
+  }
+  .footer-chip small { display: block; font-size: 10.5px; font-weight: 600; color: var(--hint); line-height: 1.1; }
   .footer-chip b { display: block; font-size: 12.5px; font-weight: 700; color: var(--text); line-height: 1.2; }
 
   .footer-credit {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 14px;
+    padding: 7px 13px 7px 8px;
     border-radius: 999px;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-border);
+    background: var(--violet-soft);
+    border: 1px solid var(--violet-border);
     font-size: 12.5px;
     font-weight: 600;
-    color: var(--accent-text);
+    color: var(--violet-text);
     white-space: nowrap;
+    transition: transform 0.2s;
   }
-  .footer-credit img { width: 20px; height: 20px; border-radius: 6px; }
+  .footer-credit:hover { transform: translateY(-1px); }
+  .footer-credit .f-ico { width: 24px; height: 24px; border-radius: 50%; }
 
   /* Lightbox */
   .lightbox {
@@ -1164,77 +1175,123 @@
     .footer-chip { justify-content: center; text-align: left; }
   }
 
-  /* Mobile Phone (<= 600px) */
+  /* Mobile Phone (<= 600px) — tighter proportions, crisp readable text */
   @media (max-width: 600px) {
-    :root { --gutter: 16px; --gap: 14px; --radius: 22px; }
-    .nav-wrap { padding-top: calc(10px + env(safe-area-inset-top, 0px)); height: calc(64px + env(safe-area-inset-top, 0px)); }
-    .nav { padding: 7px 8px 7px 10px; border-radius: 26px; }
-    .brand img { width: 34px; height: 34px; }
-    .brand-name { font-size: 15.5px; }
+    :root { --gutter: 14px; --gap: 12px; --radius: 20px; }
+    .nav-wrap { padding-top: calc(8px + env(safe-area-inset-top, 0px)); height: calc(58px + env(safe-area-inset-top, 0px)); }
+    .nav { padding: 6px 7px 6px 9px; border-radius: 24px; }
+    .brand img { width: 31px; height: 31px; }
+    .brand-name { font-size: 14.5px; }
     .brand-sub { display: none; }
-    .theme-toggle, .menu-toggle { width: 36px; height: 36px; }
-    .nav-actions { gap: 6px; }
-    .btn-nav { padding: 8px 13px; font-size: 13px; gap: 6px; }
+    .theme-toggle, .menu-toggle { width: 34px; height: 34px; }
+    .nav-actions { gap: 5px; }
+    .btn-nav { padding: 7px 12px; font-size: 12.5px; gap: 5px; }
     .btn-nav .nav-cta-extra { display: none; }
+    .nav-mobile-list a { padding: 9px 10px; font-size: 14px; }
 
-    .hero { padding: 22px 0 38px; }
-    .hero h1 { font-size: 31px; margin: 14px 0 12px; }
-    .hero-lead { font-size: 15.5px; margin-bottom: 18px; }
-    .hero-cta { flex-direction: column; gap: 10px; margin-bottom: 18px; }
-    .hero-cta .btn { width: 100%; padding: 13px 18px; }
+    .hero { padding: 18px 0 30px; }
+    .pill { font-size: 11.5px; padding: 5px 11px; }
+    .hero h1 { font-size: 27px; line-height: 1.09; margin: 11px 0 9px; }
+    .hero-lead { font-size: 14.5px; line-height: 1.52; margin-bottom: 15px; }
+    .hero-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
+    .hero-cta .btn { width: 100%; padding: 11px 10px; font-size: 13px; gap: 6px; }
 
-    .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .metric-cell:nth-child(3)::before { display: none; }
-    .metric-cell:nth-child(3), .metric-cell:nth-child(4) { border-top: 1px solid var(--border); }
-    .metric-val { font-size: 18px; }
+    .metrics-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 16px; }
+    .metric-cell { padding: 10px 4px; }
+    .metric-val { font-size: 15.5px; }
+    .metric-lbl { font-size: 10px; }
 
-    .hero-stage { padding: 12px; border-radius: 24px; }
-    .hero-phones { gap: 10px; }
-    .device { padding: 5px; border-radius: 22px; }
-    .device-screen { border-radius: 17px; }
+    .hero-stage { padding: 10px; border-radius: 22px; max-width: 340px; }
+    .hero-phones { gap: 8px; }
+    .hero-phone-col { gap: 6px; }
+    .hero-phone-lbl { font-size: 11.5px; }
+    .device { padding: 4px; border-radius: 20px; }
+    .device-screen { border-radius: 16px; }
 
-    section { padding: 38px 0; }
-    .sec-head { margin-bottom: 20px; }
-    .sec-head h2 { font-size: 25px; }
-    .sec-head p { font-size: 14.5px; }
+    section { padding: 28px 0; }
+    .sec-head { margin-bottom: 16px; }
+    .sec-head h2 { font-size: 22px; margin: 9px 0 7px; }
+    .sec-head p { font-size: 13.8px; line-height: 1.5; }
 
-    .feature-card { padding: 20px 18px 20px 22px; }
-    .feature-card h3 { font-size: 18px; }
-    .feature-card p { font-size: 14.5px; }
+    .feature-card { padding: 16px 15px 16px 18px; gap: 8px; }
+    .feature-ico { width: 32px; height: 32px; border-radius: 10px; }
+    .feature-card h3 { font-size: 16.5px; }
+    .feature-card p { font-size: 13.8px; line-height: 1.5; }
 
-    .carousel-panel { padding: 18px; }
-    .carousel-top { margin-bottom: 16px; gap: 12px; }
-    .carousel-top h3 { font-size: 21px; }
-    .carousel-top p { font-size: 14px; }
-    .theme-mini { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); }
+    .carousel-panel { padding: 15px; margin-bottom: 16px; }
+    .carousel-top { margin-bottom: 12px; gap: 10px; }
+    .carousel-top h3 { font-size: 19px; margin: 8px 0 4px; }
+    .carousel-top p { font-size: 13.5px; }
+    .theme-mini { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); padding: 3px; }
+    .theme-mini button { padding: 6px 8px; font-size: 12.5px; }
 
     .topic-pills {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .topic-pill { padding: 8px 10px; font-size: 12.5px; text-align: center; }
+    .topic-pill { padding: 7px 8px; font-size: 12px; text-align: center; }
 
-    .c-slide { padding: 16px 14px; gap: 16px; border-radius: 20px; }
-    .c-phone-col .device { max-width: 224px; }
-    .c-arrow { top: 182px; width: 34px; height: 34px; }
-    .c-arrow.prev { left: 6px; }
-    .c-arrow.next { right: 6px; }
-    .info-square { padding: 18px 16px; border-radius: 18px; gap: 10px; }
-    .info-square h4 { font-size: 18px; }
-    .info-square > p, .info-points li { font-size: 14px; }
+    .c-slide { padding: 14px 12px; gap: 13px; border-radius: 18px; }
+    .c-phone-col .device { max-width: 196px; }
+    .c-arrow { top: 156px; width: 32px; height: 32px; }
+    .c-arrow.prev { left: 4px; }
+    .c-arrow.next { right: 4px; }
+    .info-square { padding: 15px 14px; border-radius: 16px; gap: 8px; }
+    .info-square h4 { font-size: 16.5px; }
+    .info-square > p { font-size: 13.5px; line-height: 1.48; }
+    .info-points { gap: 7px; }
+    .info-points li { font-size: 13px; line-height: 1.44; }
+    .c-bar { margin-top: 12px; }
+    .c-count { font-size: 12px; }
 
-    .step-card, .story-panel, .trust-card, .cta-panel { padding: 20px; }
-    .accounts-row { grid-template-columns: 1fr; gap: 10px; }
-    .account-card img { width: 42px; height: 42px; }
-    .forget-box { flex-direction: column; align-items: flex-start; gap: 10px; }
-    .mini-m b { font-size: 16px; }
+    .step-card, .story-panel, .trust-card, .cta-panel { padding: 16px; }
+    .step-num { width: 32px; height: 32px; font-size: 13.5px; margin-bottom: 10px; }
+    .step-card h3 { font-size: 16px; }
+    .step-card p { font-size: 13.5px; }
+    .cats-strip { padding: 14px; gap: 9px; font-size: 13.5px; }
+    .cat-tag { padding: 5px 11px; font-size: 12px; }
 
-    .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .footer-chip { padding: 8px 10px; justify-content: flex-start; }
+    .story-head h2 { font-size: 21px; margin: 9px 0 10px; }
+    .story-prose p { font-size: 13.8px; line-height: 1.56; margin-bottom: 10px; }
+    .story-fact { padding: 12px 14px; }
+    .story-fact strong { font-size: 14px; }
+    .story-fact span { font-size: 12.8px; }
+
+    .trust-card h3 { font-size: 18.5px; margin: 10px 0 8px; }
+    .trust-card p { font-size: 13.8px; margin-bottom: 14px; }
+    .bullet-list { gap: 9px; }
+    .bullet-list li { padding: 11px 12px; gap: 10px; }
+    .b-ico { flex: 0 0 26px; height: 26px; font-size: 12px; }
+    .bullet-list strong { font-size: 14px; }
+    .bullet-list span { font-size: 12.8px; }
+    .mini-m { padding: 10px 6px; }
+    .mini-m b { font-size: 15px; }
+    .mini-m span { font-size: 11px; }
+    .forget-box { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; font-size: 12.8px; }
+
+    .cta-panel h2 { font-size: 21px; }
+    .cta-panel > div > p { font-size: 13.8px; margin-bottom: 14px; }
+    .accounts-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .account-card { padding: 10px; gap: 9px; border-radius: 15px; }
+    .account-card img { width: 34px; height: 34px; border-radius: 10px; }
+    .account-card strong { font-size: 13px; }
+    .account-card span { font-size: 11px; }
+    .qr-col { max-width: 204px; }
+    .qr-card { padding: 13px; border-radius: 18px; }
+
+    .footer-card { padding: 14px; gap: 12px; }
+    .footer-brand img { width: 28px; height: 28px; }
+    .footer-brand strong { font-size: 13.5px; }
+    .footer-brand span { font-size: 11px; }
+    .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .footer-chip { padding: 7px 9px 7px 7px; gap: 7px; border-radius: 12px; justify-content: flex-start; }
+    .footer-chip .f-ico { width: 24px; height: 24px; border-radius: 8px; }
+    .footer-chip small { font-size: 10px; }
+    .footer-chip b { font-size: 11.5px; }
     .footer-nav .footer-chip:nth-child(3) { grid-column: span 2; justify-content: center; }
-    .footer-credit { width: 100%; justify-content: center; }
+    .footer-credit { width: 100%; justify-content: center; padding: 7px 12px; font-size: 12px; }
   }
 </style>
 </head>
@@ -1304,14 +1361,14 @@
         <span class="pill"><span class="dot"></span>Волонтерський проєкт · ЖДУ та НЛІФ</span>
         <h1>Розклад ЖДУ та НЛІФ <span class="grad-text">у Telegram</span></h1>
         <p class="hero-lead">
-          Бот бере розклад із сайту деканату, повідомляє про зміни, показує домашні завдання під парами та шукає вільні аудиторії. Усе працює в чаті й у вбудованому Mini App.
+          Розклад із сайту деканату, сповіщення про зміни, домашні завдання під парами та вільні аудиторії у чаті й Mini App.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://t.me/NLIF_UA_BOT" target="_blank" rel="noopener">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.3-1.2-.9-2.1-2-1.7L2.8 9.6c-1.2.5-1.1 2.2.1 2.5l4.4 1.3 1.7 5.3c.3 1 1.6 1.2 2.2.4l2.5-3 4.6 3.4c.9.7 2.2.2 2.4-.9l1.2-14zM9.2 13.4l8.3-5.2-6.6 6.6-.4 2.7-1.3-4.1z"/></svg>
-            Відкрити @NLIF_UA_BOT
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.3-1.2-.9-2.1-2-1.7L2.8 9.6c-1.2.5-1.1 2.2.1 2.5l4.4 1.3 1.7 5.3c.3 1 1.6 1.2 2.2.4l2.5-3 4.6 3.4c.9.7 2.2.2 2.4-.9l1.2-14zM9.2 13.4l8.3-5.2-6.6 6.6-.4 2.7-1.3-4.1z"/></svg>
+            Відкрити бота
           </a>
-          <a class="btn btn-glass" href="#showcase">Подивитися інтерфейс</a>
+          <a class="btn btn-glass" href="#showcase">Інтерфейс</a>
         </div>
 
         <div class="metrics-strip">
@@ -1377,44 +1434,44 @@
         <div class="feature-head">
           <span class="pill">Розклад</span>
           <span class="feature-ico" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           </span>
         </div>
         <h3>Бот, Mini App, inline і календар</h3>
-        <p>Сьогодні, завтра, тиждень або наступна пара. Бот працює в групових чатах, надсилає розклад картинкою через <code class="inline">@NLIF_UA_BOT</code> у будь-якій переписці й підключається до Google та Apple Calendar (<code class="inline">.ics</code>).</p>
+        <p>Сьогодні, завтра, тиждень і наступна пара. Надсилає картки через <code class="inline">@NLIF_UA_BOT</code> у будь-якому чаті та підключається до Google і Apple Calendar (<code class="inline">.ics</code>).</p>
       </article>
 
       <article class="glass feature-card" style="--bar:#10b981; --ico-bg:var(--mint-soft); --ico-fg:var(--mint-text); --ico-bd:var(--mint-border);">
         <div class="feature-head">
           <span class="pill pill-mint">Сповіщення</span>
           <span class="feature-ico" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           </span>
         </div>
         <h3>Розсилки, зміни й нагадування</h3>
-        <p>Ранкова (06:30–08:30) і вечірня (17:00–21:00) розсилка у вибраний час. Кожні 30 хв бот перевіряє зміни у форматі «Було / Стало» і нагадує про пару за 5–20 хв із посиланням на Zoom.</p>
+        <p>Ранкова (06:30–08:30) і вечірня (17:00–21:00) розсилка. Перевірка змін кожні 30 хв («Було / Стало») і нагадування за 5–20 хв із Zoom.</p>
       </article>
 
       <article class="glass feature-card" style="--bar:#8b5cf6; --ico-bg:var(--violet-soft); --ico-fg:var(--violet-text); --ico-bd:var(--violet-border);">
         <div class="feature-head">
           <span class="pill pill-violet">Домашні завдання</span>
           <span class="feature-ico" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="11" x2="13" y2="11"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="11" x2="13" y2="11"/></svg>
           </span>
         </div>
         <h3>Під парою, по підгрупах і потоках</h3>
-        <p>Викладачі, старости й заступники додають завдання за два дотики з посиланнями <code class="inline">https://</code>. Завдання підв’язуються до підгрупи, копіюються на збірні групи, додаються на наступну пару й очищуються через 8–14 днів.</p>
+        <p>Викладачі й старости додають ДЗ за два дотики з <code class="inline">https://</code>. Завдання підв’язуються до підгрупи, збірних груп, наступної пари й зникають за 8–14 днів.</p>
       </article>
 
       <article class="glass feature-card" style="--bar:#f59e0b; --ico-bg:var(--amber-soft); --ico-fg:var(--amber-text); --ico-bd:var(--amber-border);">
         <div class="feature-head">
           <span class="pill pill-amber">Аудиторії</span>
           <span class="feature-ico" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
           </span>
         </div>
         <h3>П’ять корпусів і бронювання</h3>
-        <p>Закріплюйте кілька груп чи викладачів у верхніх вкладках і перемикайте світлу чи темну тему. Старостам і викладачам відкритий пошук і бронювання вільних кабінетів у 5 корпусах, включно з корпусом 3 «Хім-Біо».</p>
+        <p>Закріплюйте кілька груп чи викладачів у вкладках. Для старост і викладачів відкрито пошук і бронювання кабінетів у 5 корпусах, включно з корпусом 3 «Хім-Біо».</p>
       </article>
     </div>
   </div>
@@ -1423,10 +1480,10 @@
 <!-- CAROUSEL SHOWCASE -->
 <section id="showcase">
   <div class="container">
-    <div class="sec-head">
+      <div class="sec-head">
       <span class="pill pill-mint">Інтерфейс</span>
       <h2>Як це виглядає в чаті та Mini App</h2>
-      <p>Гортайте слайди свайпом або стрілками. Кожен екран має власну картку з описом, а тема перемикає одразу всі фото.</p>
+      <p>Гортайте слайди стрілками або свайпом. Кожен екран має власну картку з описом.</p>
     </div>
 
     <!-- Carousel 1: Telegram Bot (Table in Chat + Schedule Card in Chat) -->
@@ -1470,12 +1527,12 @@
               </div>
               <div class="info-square">
                 <div><span class="pill">Чат і таблиця</span></div>
-                <h4>Таблиця розкладу прямо в повідомленні</h4>
-                <p>Працює навіть за слабкого інтернету. Кожна пара показана з часом, аудиторією, викладачем і домашнім завданням.</p>
+                <h4>Таблиця розкладу в повідомленні</h4>
+                <p>Відкривається миттєво навіть за слабкого зв’язку: час, аудиторія, викладач і ДЗ.</p>
                 <ul class="info-points">
-                  <li style="--dot:#2563eb;">Швидкий старт: відкрийте <code class="inline">@NLIF_UA_BOT</code> і оберіть групу чи викладача.</li>
-                  <li style="--dot:#10b981;">Кнопки під повідомленням миттєво перемикають дні й тижні.</li>
-                  <li style="--dot:#8b5cf6;">Скасовані заняття та посилання на Zoom видно одразу в рядку пари.</li>
+                  <li style="--dot:#2563eb;">Оберіть групу чи викладача у <code class="inline">@NLIF_UA_BOT</code>.</li>
+                  <li style="--dot:#10b981;">Кнопки під текстом гортають дні й тижні.</li>
+                  <li style="--dot:#8b5cf6;">Скасування та Zoom видно прямо в рядку пари.</li>
                 </ul>
               </div>
             </div>
@@ -1492,12 +1549,12 @@
               </div>
               <div class="info-square">
                 <div><span class="pill pill-violet">Картка та inline</span></div>
-                <h4>Картка розкладу у світлій і темній темі</h4>
-                <p>Зручний візуальний формат у стилі Mini App. Можна увімкнути для щоденних повідомлень або викликати в будь-якому чаті.</p>
+                <h4>Картка розкладу у двох темах</h4>
+                <p>Візуальний формат у стилі Mini App для чату з ботом та будь-якої переписки.</p>
                 <ul class="info-points">
-                  <li style="--dot:#2563eb;">Введіть <code class="inline">@NLIF_UA_BOT 103філ</code> у груповій чи особистій переписці.</li>
-                  <li style="--dot:#10b981;">Підсвічує поточну пару, залишок часу, дистанційний формат і ДЗ.</li>
-                  <li style="--dot:#f59e0b;">Ті самі кнопки днів під фото для швидкого гортання тижня.</li>
+                  <li style="--dot:#2563eb;">Наберіть <code class="inline">@NLIF_UA_BOT 103філ</code> у будь-якому чаті.</li>
+                  <li style="--dot:#10b981;">Показує поточну пару, скасування, онлайн і ДЗ.</li>
+                  <li style="--dot:#f59e0b;">Ті самі кнопки днів під фото для навігації.</li>
                 </ul>
               </div>
             </div>
@@ -1557,12 +1614,12 @@
               </div>
               <div class="info-square">
                 <div><span class="pill">Розклад і ДЗ</span></div>
-                <h4>Тижневий розклад і домашні завдання</h4>
-                <p>Усі пари дня й тижня зібрані в картках із закріпленими вкладками для швидкого перемикання між групами чи викладачами.</p>
+                <h4>Тижневий розклад і завдання</h4>
+                <p>Закріплені вкладки груп чи викладачів і домашні завдання прямо під парами.</p>
                 <ul class="info-points">
-                  <li style="--dot:#2563eb;">Домашні завдання видно прямо під конкретною парою без пошуку в чатах.</li>
-                  <li style="--dot:#8b5cf6;">Викладачі й старости додають ДЗ за два дотики з тегом і посиланням <code class="inline">https://</code>.</li>
-                  <li style="--dot:#10b981;">Можна додати ярлик Mini App на робочий стіл телефона.</li>
+                  <li style="--dot:#2563eb;">Усі ДЗ видно під своєю парою без пошуку в чатах.</li>
+                  <li style="--dot:#8b5cf6;">Додавання за два дотики з тегом і посиланням <code class="inline">https://</code>.</li>
+                  <li style="--dot:#10b981;">Ярлик Mini App виноситься на робочий стіл телефона.</li>
                 </ul>
               </div>
             </div>
@@ -1579,12 +1636,12 @@
               </div>
               <div class="info-square">
                 <div><span class="pill pill-violet">Зміни та контрольні</span></div>
-                <h4>Скасовані заняття та важливі події</h4>
-                <p>Зміни з деканату одразу підсвічуються в розкладі, щоб ніхто не прийшов на скасовану пару чи не пропустив контрольну.</p>
+                <h4>Скасування, контрольні й онлайн</h4>
+                <p>Зміни з деканату одразу підсвічуються, щоб не пропустити важливе.</p>
                 <ul class="info-points">
-                  <li style="--dot:#ef4444;">Скасовані пари позначені червоною міткою й перекресленою назвою.</li>
-                  <li style="--dot:#2563eb;">Контрольні, заліки та екзамени виділяються окремим акцентом.</li>
-                  <li style="--dot:#10b981;">На дистанційних парах працює пряма кнопка «Підключитися».</li>
+                  <li style="--dot:#ef4444;">Скасовані пари виділені червоним і перекреслені.</li>
+                  <li style="--dot:#2563eb;">Контрольні, заліки й екзамени мають окрему мітку.</li>
+                  <li style="--dot:#10b981;">На онлайн-парах працює кнопка «Підключитися».</li>
                 </ul>
               </div>
             </div>
@@ -1601,12 +1658,12 @@
               </div>
               <div class="info-square">
                 <div><span class="pill pill-amber">Аудиторії</span></div>
-                <h4>Пошук вільних аудиторій у 5 корпусах</h4>
-                <p>Окрема вкладка для викладачів, старост і заступників. Дані звіряються з розкладом деканату щоночі й під час запитів.</p>
+                <h4>Вільні кабінети у 5 корпусах</h4>
+                <p>Вкладка для викладачів і старост із щоденною звіркою по деканату.</p>
                 <ul class="info-points">
-                  <li style="--dot:#f59e0b;">Усі 5 корпусів ЖДУ, включно з корпусом 3 «Хім-Біо» по поверхах.</li>
-                  <li style="--dot:#2563eb;">Біля кожного кабінету вказано призначення та кількість місць.</li>
-                  <li style="--dot:#10b981;">Фільтр за корпусом, днем тижня та конкретною парою (1–6).</li>
+                  <li style="--dot:#f59e0b;">Усі 5 корпусів, включно з корпусом 3 «Хім-Біо».</li>
+                  <li style="--dot:#2563eb;">Поверхи, призначення кабінету й кількість місць.</li>
+                  <li style="--dot:#10b981;">Фільтр за корпусом, днем і номером пари (1–6).</li>
                 </ul>
               </div>
             </div>
@@ -1623,12 +1680,12 @@
               </div>
               <div class="info-square">
                 <div><span class="pill pill-mint">Бронювання</span></div>
-                <h4>Зайняти вільну аудиторію на пару</h4>
-                <p>Потрібен кабінет для консультації, перенесення чи групової роботи? Забронюйте його прямо зі списку вільних.</p>
+                <h4>Зайняти аудиторію на пару</h4>
+                <p>Бронювання кабінету для консультації, перенесення чи зустрічі в один дотик.</p>
                 <ul class="info-points">
-                  <li style="--dot:#2563eb;">Натисніть «Зайняти» біля аудиторії й за бажанням додайте коментар.</li>
-                  <li style="--dot:#10b981;">Кабінет одразу переходить у список зайнятих, щоб його не бронювали двічі.</li>
-                  <li style="--dot:#8b5cf6;">Бронь можна зняти в один дотик, а всі дії фіксуються в журналі.</li>
+                  <li style="--dot:#2563eb;">Натисніть «Зайняти» і за бажанням додайте коментар.</li>
+                  <li style="--dot:#10b981;">Кабінет одразу стає зайнятим для інших користувачів.</li>
+                  <li style="--dot:#8b5cf6;">Зняття броні в один дотик, усе пишеться в журнал.</li>
                 </ul>
               </div>
             </div>
@@ -1848,30 +1905,40 @@
   <div class="container">
     <div class="glass footer-card">
       <a class="footer-brand" href="#">
-        <img src="img/icon-bot.png" alt="ФранкоБот">
+        <img src="img/avatar-bot.png" alt="ФранкоБот">
         <div>
           <strong>ФранкоБот</strong>
-          <span>ЖДУ ім. Івана Франка та НЛІФ</span>
+          <span>ЖДУ · НЛІФ</span>
         </div>
       </a>
 
       <div class="footer-nav">
         <a class="footer-chip" href="https://t.me/frankobot_zt" target="_blank" rel="noopener">
-          <img src="img/icon-channel.png" alt="">
+          <span class="f-ico" style="--f-bg:var(--accent-soft); --f-fg:var(--accent-text); --f-bd:var(--accent-border);" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          </span>
           <div><small>Канал</small><b>@frankobot_zt</b></div>
         </a>
+
         <a class="footer-chip" href="https://t.me/NLIF_Support" target="_blank" rel="noopener">
-          <img src="img/icon-support.png" alt="">
+          <span class="f-ico" style="--f-bg:var(--mint-soft); --f-fg:var(--mint-text); --f-bd:var(--mint-border);" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </span>
           <div><small>Підтримка</small><b>@NLIF_Support</b></div>
         </a>
+
         <a class="footer-chip" href="https://t.me/infochek_zt_admin" target="_blank" rel="noopener">
-          <img src="img/icon-community.png" alt="">
+          <span class="f-ico" style="--f-bg:var(--amber-soft); --f-fg:var(--amber-text); --f-bd:var(--amber-border);" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
           <div><small>Адмін</small><b>@infochek_zt_admin</b></div>
         </a>
       </div>
 
       <a class="footer-credit" href="https://t.me/infochek_zt" target="_blank" rel="noopener">
-        <img src="img/icon-community.png" alt="">
+        <span class="f-ico" style="--f-bg:var(--glass-strong); --f-fg:var(--violet-text); --f-bd:var(--violet-border);" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </span>
         За підтримки <strong>ІнфоЧек</strong>
       </a>
     </div>
