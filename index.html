@@ -636,6 +636,17 @@
     color: var(--hint);
     text-align: center;
   }
+  .seg.seg-inline {
+    width: 100%;
+    max-width: 248px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 2px;
+  }
+  .seg.seg-inline button {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
   .card-frame {
     width: 100%;
     padding: 10px;
@@ -1381,7 +1392,7 @@
         <div class="nav-mobile-inner">
           <div class="nav-mobile-list">
             <a href="#features"><span class="nav-m-left"><span class="nav-m-dot" style="--dot:#2563eb;"></span>Можливості</span><span class="nav-m-chev">›</span></a>
-            <a href="#bot-app"><span class="nav-m-left"><span class="nav-m-dot" style="--dot:#10b981;"></span>МініАПП</span><span class="nav-m-chev">›</span></a>
+            <a href="#mini-app"><span class="nav-m-left"><span class="nav-m-dot" style="--dot:#10b981;"></span>МініАПП</span><span class="nav-m-chev">›</span></a>
             <a href="#story"><span class="nav-m-left"><span class="nav-m-dot" style="--dot:#8b5cf6;"></span>Історія</span><span class="nav-m-chev">›</span></a>
             <a href="#trust"><span class="nav-m-left"><span class="nav-m-dot" style="--dot:#0ea5e9;"></span>Приватність</span><span class="nav-m-chev">›</span></a>
             <a href="#support"><span class="nav-m-left"><span class="nav-m-dot" style="--dot:#f59e0b;"></span>Контакти</span><span class="nav-m-chev">›</span></a>
@@ -1500,10 +1511,6 @@
           <h3>Розклад у чаті таблицею або картинкою</h3>
           <p>Усі базові функції працюють прямо в чаті без встановлення додатків. У боті та inline-режимі доступні картки у світлій і темній темі.</p>
         </div>
-        <div class="seg" role="tablist" aria-label="Тема картки розкладу">
-          <button type="button" class="active" data-card-theme="light">Світла</button>
-          <button type="button" data-card-theme="dark">Темна</button>
-        </div>
       </div>
 
       <div class="bot-grid">
@@ -1519,6 +1526,10 @@
             <img id="cardPreviewImg" src="img/bot-card-light.png" alt="Картка розкладу ФранкоБот">
           </div>
           <span class="shot-caption" id="cardPreviewCap">Картка розкладу · світла тема</span>
+          <div class="seg seg-inline" role="tablist" aria-label="Тема картки розкладу">
+            <button type="button" class="active" data-card-theme="light">Світла</button>
+            <button type="button" data-card-theme="dark">Темна</button>
+          </div>
         </div>
 
         <ul class="bullet-list">
@@ -1555,16 +1566,12 @@
     </div>
 
     <!-- Block 2: Mini App -->
-    <div class="glass showcase-block">
+    <div class="glass showcase-block" id="mini-app">
       <div class="showcase-top">
         <div>
           <span class="pill pill-mint">Mini App</span>
           <h3>Застосунок усередині Telegram</h3>
           <p>Відкривається кнопкою «Розклад» без App Store і Google Play, підлаштовується під тему Telegram і додається ярликом на робочий стіл.</p>
-        </div>
-        <div class="seg" role="tablist" aria-label="Вигляд вкладки аудиторій">
-          <button type="button" class="active" data-rooms-view="rooms">Аудиторії</button>
-          <button type="button" data-rooms-view="book">Бронювання</button>
         </div>
       </div>
 
@@ -1592,6 +1599,10 @@
         <div class="app-phone-card">
           <div class="device" id="roomsPreviewWrap" data-zoom="img/app-rooms-light.png" data-cap="Mini App: пошук вільних аудиторій у 3-му корпусі Хім-Біо">
             <img id="roomsPreviewImg" src="img/app-rooms-light.png" alt="Mini App вільні аудиторії">
+          </div>
+          <div class="seg seg-inline" role="tablist" aria-label="Вигляд вкладки аудиторій">
+            <button type="button" class="active" data-rooms-view="rooms">Аудиторії</button>
+            <button type="button" data-rooms-view="book">Бронювання</button>
           </div>
           <div>
             <h4 id="roomsPreviewTitle">Вільні аудиторії у 5 корпусах</h4>
