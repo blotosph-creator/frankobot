@@ -42,11 +42,10 @@
 </script>
 <style>
   :root {
-    --max: 1180px;
+    --max: 1160px;
     --gutter: 24px;
     --gap: 20px;
     --radius: 26px;
-    --radius-sm: 18px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
     /* Light Liquid Glass palette */
@@ -58,12 +57,12 @@
     --orb-4: rgba(14, 165, 233, 0.25);
     --orb-5: rgba(30, 58, 138, 0.14);
 
-    --glass: rgba(255, 255, 255, 0.72);
-    --glass-sub: rgba(255, 255, 255, 0.62);
-    --glass-strong: rgba(255, 255, 255, 0.90);
-    --glass-nav: rgba(244, 248, 255, 0.80);
+    --glass: rgba(255, 255, 255, 0.74);
+    --glass-sub: rgba(255, 255, 255, 0.64);
+    --glass-strong: rgba(255, 255, 255, 0.92);
+    --glass-nav: rgba(244, 248, 255, 0.82);
     --glass-cta: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(235, 247, 255, 0.84) 100%);
-    --specular: rgba(255, 255, 255, 0.95);
+    --specular: rgba(255, 255, 255, 0.96);
     --border: rgba(15, 23, 42, 0.08);
     --border-strong: rgba(15, 23, 42, 0.14);
     --nav-border: rgba(255, 255, 255, 0.92);
@@ -73,7 +72,6 @@
     --hint: #55637a;
 
     --accent: #2563eb;
-    --accent-2: #0ea5e9;
     --accent-soft: rgba(37, 99, 235, 0.10);
     --accent-border: rgba(37, 99, 235, 0.20);
     --accent-text: #1d4ed8;
@@ -92,6 +90,7 @@
 
     --device-bg: linear-gradient(145deg, #ffffff 0%, #dbe4f3 100%);
     --device-border: rgba(255, 255, 255, 0.98);
+    --screen-bg: #eef3fa;
     --seg-bg: rgba(15, 23, 42, 0.065);
     --seg-active: #ffffff;
     --seg-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
@@ -100,7 +99,7 @@
 
     --shadow-glass: 0 14px 36px rgba(15, 23, 42, 0.06), inset 0 1px 0 var(--specular);
     --shadow-lift: 0 22px 52px rgba(15, 23, 42, 0.10), inset 0 1px 0 var(--specular);
-    --shadow-phone: 0 24px 58px rgba(15, 23, 42, 0.16), 0 4px 14px rgba(15, 23, 42, 0.06);
+    --shadow-phone: 0 22px 54px rgba(15, 23, 42, 0.15), 0 4px 12px rgba(15, 23, 42, 0.06);
   }
 
   html[data-theme="dark"] {
@@ -114,8 +113,8 @@
 
     --glass: rgba(18, 28, 48, 0.68);
     --glass-sub: rgba(12, 20, 38, 0.62);
-    --glass-strong: rgba(26, 38, 62, 0.88);
-    --glass-nav: rgba(11, 18, 34, 0.82);
+    --glass-strong: rgba(26, 38, 62, 0.90);
+    --glass-nav: rgba(11, 18, 34, 0.84);
     --glass-cta: linear-gradient(135deg, rgba(20, 32, 56, 0.86) 0%, rgba(12, 34, 52, 0.82) 100%);
     --specular: rgba(255, 255, 255, 0.14);
     --border: rgba(255, 255, 255, 0.10);
@@ -127,7 +126,6 @@
     --hint: #94a3b8;
 
     --accent: #38bdf8;
-    --accent-2: #2563eb;
     --accent-soft: rgba(56, 189, 248, 0.14);
     --accent-border: rgba(56, 189, 248, 0.30);
     --accent-text: #7dd3fc;
@@ -146,21 +144,22 @@
 
     --device-bg: linear-gradient(145deg, #1e2d48 0%, #0d1629 100%);
     --device-border: rgba(255, 255, 255, 0.18);
+    --screen-bg: #0c1322;
     --seg-bg: rgba(255, 255, 255, 0.08);
-    --seg-active: rgba(255, 255, 255, 0.17);
+    --seg-active: rgba(255, 255, 255, 0.18);
     --seg-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
     --forget-bg: rgba(56, 189, 248, 0.10);
     --forget-cmd-bg: rgba(15, 23, 42, 0.88);
 
     --shadow-glass: 0 16px 38px rgba(0, 0, 0, 0.36), inset 0 1px 0 var(--specular);
     --shadow-lift: 0 26px 56px rgba(0, 0, 0, 0.48), inset 0 1px 0 var(--specular);
-    --shadow-phone: 0 28px 64px rgba(0, 0, 0, 0.52), 0 6px 18px rgba(0, 0, 0, 0.28);
+    --shadow-phone: 0 26px 60px rgba(0, 0, 0, 0.52), 0 6px 18px rgba(0, 0, 0, 0.28);
   }
 
-  /* Pure-CSS instant dual-theme image switching (0ms, zero flicker, always in sync) */
-  .img-dark { display: none; }
-  html[data-theme="dark"] .img-light { display: none; }
-  html[data-theme="dark"] .img-dark { display: block; }
+  /* Pure-CSS instant dual-theme image switching (0ms, zero flicker, always synced) */
+  .img-dark { display: none !important; }
+  html[data-theme="dark"] .img-light { display: none !important; }
+  html[data-theme="dark"] .img-dark { display: block !important; }
 
   * { box-sizing: border-box; }
   html {
@@ -205,7 +204,6 @@
       radial-gradient(78vw 52vh at 10% 88%, var(--orb-4) 0%, transparent 64%),
       var(--bg-sheen);
     background-repeat: no-repeat;
-    transition: background-color 0.32s var(--ease);
   }
 
   .container {
@@ -264,7 +262,7 @@
     border: 1px solid transparent;
     cursor: pointer;
     white-space: nowrap;
-    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
   }
   .btn:active { transform: scale(0.97); }
   .btn-primary {
@@ -301,7 +299,6 @@
     backdrop-filter: blur(26px) saturate(185%);
     -webkit-backdrop-filter: blur(26px) saturate(185%);
     box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08), inset 0 1px 0 var(--specular);
-    transition: background 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
   }
   .nav-bar {
     display: flex;
@@ -310,12 +307,7 @@
     gap: 14px;
     width: 100%;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-width: 0;
-  }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
   .brand img {
     width: 38px;
     height: 38px;
@@ -327,11 +319,7 @@
   .brand-name { display: block; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; line-height: 1.15; }
   .brand-sub { display: block; font-size: 11.5px; font-weight: 600; color: var(--hint); line-height: 1.2; }
 
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
   .nav-links a {
     padding: 8px 13px;
     border-radius: 999px;
@@ -342,13 +330,7 @@
   }
   .nav-links a:hover { background: var(--accent-soft); color: var(--accent-text); }
 
-  .nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
+  .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .theme-toggle {
     display: inline-flex;
     align-items: center;
@@ -363,15 +345,13 @@
     font-weight: 700;
     cursor: pointer;
     box-shadow: inset 0 1px 0 var(--specular);
-    transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+    transition: transform 0.2s var(--ease);
   }
   .theme-toggle:hover { transform: translateY(-1px); }
   .theme-toggle:active { transform: scale(0.95); }
-  .theme-toggle .ico-sun { display: none; }
-  html[data-theme="dark"] .theme-toggle .ico-moon { display: none; }
+  .theme-toggle .ico-sun, .theme-toggle .lbl-light { display: none; }
+  html[data-theme="dark"] .theme-toggle .ico-moon, html[data-theme="dark"] .theme-toggle .lbl-dark { display: none; }
   html[data-theme="dark"] .theme-toggle .ico-sun { display: block; }
-  .theme-toggle .lbl-light { display: none; }
-  html[data-theme="dark"] .theme-toggle .lbl-dark { display: none; }
   html[data-theme="dark"] .theme-toggle .lbl-light { display: inline; }
 
   .btn-nav { padding: 10px 18px; font-size: 14px; }
@@ -408,17 +388,17 @@
   .nav-mobile-menu { display: none; }
 
   /* HERO */
-  .hero { padding: 34px 0 56px; }
+  .hero { padding: 42px 0 56px; }
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-    gap: 32px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 36px;
     align-items: center;
   }
   .hero h1 {
-    margin: 18px 0 16px;
-    font-size: clamp(34px, 4.6vw, 56px);
-    line-height: 1.05;
+    margin: 16px 0 14px;
+    font-size: clamp(34px, 4.5vw, 54px);
+    line-height: 1.06;
     letter-spacing: -0.036em;
     font-weight: 850;
   }
@@ -435,18 +415,13 @@
     color: transparent;
   }
   .hero-lead {
-    margin: 0 0 26px;
-    font-size: 17.5px;
+    margin: 0 0 24px;
+    font-size: 17px;
     line-height: 1.62;
     color: var(--body);
     max-width: 520px;
   }
-  .hero-cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 28px;
-  }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
 
   /* Unified Glass Metrics Strip */
   .metrics-strip {
@@ -460,55 +435,39 @@
     -webkit-backdrop-filter: blur(18px);
     overflow: hidden;
   }
-  .metric-cell {
-    padding: 14px 12px;
-    text-align: center;
-    position: relative;
-  }
+  .metric-cell { padding: 14px 10px; text-align: center; position: relative; }
   .metric-cell + .metric-cell::before {
     content: "";
     position: absolute;
     left: 0;
-    top: 18%;
-    bottom: 18%;
+    top: 20%;
+    bottom: 20%;
     width: 1px;
     background: var(--border);
   }
-  .metric-val {
-    font-size: 20px;
-    font-weight: 850;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-    color: var(--text);
-  }
+  .metric-val { font-size: 20px; font-weight: 850; letter-spacing: -0.025em; line-height: 1.15; }
   .metric-val.c-blue { color: var(--accent-text); }
   .metric-val.c-mint { color: var(--mint-text); }
   .metric-val.c-violet { color: var(--violet-text); }
-  .metric-lbl {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--hint);
-    margin-top: 3px;
-    line-height: 1.25;
-  }
+  .metric-lbl { font-size: 11.5px; font-weight: 600; color: var(--hint); margin-top: 3px; }
 
-  /* Hero Visual Stage */
+  /* Hero Visual: 2 mathematically pixel-identical phone frames */
   .hero-stage {
     position: relative;
-    padding: 16px;
+    padding: 18px;
     border-radius: 30px;
     background: var(--glass-sub);
     border: 1px solid var(--border);
     box-shadow: var(--shadow-lift);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    max-width: 472px;
+    max-width: 500px;
     width: 100%;
     margin-left: auto;
   }
   .stage-glow {
     position: absolute;
-    inset: 14% 12%;
+    inset: 14% 10%;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(37, 99, 235, 0.24), rgba(16, 185, 129, 0.16) 55%, transparent 72%);
     filter: blur(36px);
@@ -520,52 +479,55 @@
     z-index: 1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    align-items: start;
+    gap: 14px;
+    align-items: stretch;
   }
+  .hero-phone-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+  }
+  .hero-phone-lbl {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--hint);
+  }
+
+  /* Locked identical phone frame (9:19.44 exact ratio across ALL phones on the site!) */
   .device {
+    width: 100%;
     padding: 6px;
     border-radius: 26px;
     background: var(--device-bg);
     border: 1.5px solid var(--device-border);
     box-shadow: var(--shadow-phone);
     cursor: zoom-in;
-    transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+    transition: transform 0.26s var(--ease), box-shadow 0.26s var(--ease);
   }
   .device:hover { transform: translateY(-4px); }
-  .device img {
+  .device-screen {
     width: 100%;
+    aspect-ratio: 600 / 1296;
     border-radius: 20px;
-    display: block;
-  }
-  .device .img-dark { display: none; }
-  html[data-theme="dark"] .device .img-light { display: none; }
-  html[data-theme="dark"] .device .img-dark { display: block; }
-
-  .hero-card-wrap {
+    overflow: hidden;
+    background: var(--screen-bg);
     position: relative;
-    z-index: 2;
-    margin-top: 14px;
-    padding: 8px;
-    border-radius: 20px;
-    background: var(--glass-strong);
-    border: 1px solid var(--border-strong);
-    box-shadow: var(--shadow-lift);
-    cursor: zoom-in;
-    transition: transform 0.28s var(--ease);
   }
-  .hero-card-wrap:hover { transform: translateY(-3px); }
-  .hero-card-wrap img { width: 100%; border-radius: 13px; }
-  .hero-card-wrap .img-dark { display: none; }
-  html[data-theme="dark"] .hero-card-wrap .img-light { display: none; }
-  html[data-theme="dark"] .hero-card-wrap .img-dark { display: block; }
+  .device-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+  .c-phone-col .device-screen img {
+    object-fit: contain;
+    object-position: top center;
+  }
 
   /* Sections */
-  section {
-    padding: 64px 0;
-    scroll-margin-top: 84px;
-  }
-  .sec-head { margin-bottom: 30px; max-width: 680px; }
+  section { padding: 60px 0; scroll-margin-top: 84px; }
+  .sec-head { margin-bottom: 28px; max-width: 680px; }
   .sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
   .sec-head h2 {
     margin: 12px 0 10px;
@@ -600,12 +562,7 @@
     border-radius: 0 4px 4px 0;
     background: var(--bar, var(--accent));
   }
-  .feature-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
+  .feature-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .feature-ico {
     width: 38px;
     height: 38px;
@@ -617,13 +574,7 @@
     border: 1px solid var(--ico-bd, var(--accent-border));
     flex-shrink: 0;
   }
-  .feature-card h3 {
-    margin: 2px 0 0;
-    font-size: 20px;
-    line-height: 1.24;
-    letter-spacing: -0.02em;
-    font-weight: 800;
-  }
+  .feature-card h3 { margin: 2px 0 0; font-size: 20px; line-height: 1.24; letter-spacing: -0.02em; font-weight: 800; }
   .feature-card p { margin: 0; font-size: 15px; color: var(--body); line-height: 1.58; }
 
   code.inline {
@@ -635,146 +586,37 @@
     color: var(--accent-text);
   }
 
-  /* Interactive Showcase Panels */
-  .showcase-panel {
+  /* CAROUSEL SHOWCASE («Гортайка» + окремий квадратик з інформацією) */
+  .carousel-panel {
     padding: 32px;
     margin-bottom: 24px;
     scroll-margin-top: 86px;
   }
-  .showcase-panel:last-child { margin-bottom: 0; }
+  .carousel-panel:last-child { margin-bottom: 0; }
 
-  .panel-header {
+  .carousel-top {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 20px;
+    gap: 18px;
     flex-wrap: wrap;
-    margin-bottom: 26px;
+    margin-bottom: 24px;
   }
-  .panel-header h3 {
+  .carousel-top h3 {
     margin: 10px 0 6px;
-    font-size: clamp(22px, 2.4vw, 29px);
+    font-size: clamp(22px, 2.4vw, 28px);
     line-height: 1.16;
     letter-spacing: -0.025em;
     font-weight: 850;
   }
-  .panel-header p { margin: 0; font-size: 15px; color: var(--body); max-width: 600px; }
+  .carousel-top p { margin: 0; font-size: 15px; color: var(--body); max-width: 560px; }
 
-  /* Segmented Control (Crisp Apple-style Pill) */
-  .seg {
-    display: inline-grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
-    gap: 4px;
-    padding: 4px;
-    border-radius: 999px;
-    background: var(--seg-bg);
-    border: 1px solid var(--border);
-  }
-  .seg button {
-    border: 0;
-    background: transparent;
-    color: var(--hint);
-    font-size: 13.5px;
-    font-weight: 700;
-    padding: 9px 16px;
-    border-radius: 999px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.22s var(--ease), color 0.22s var(--ease), box-shadow 0.22s var(--ease);
-  }
-  .seg button.active {
-    background: var(--seg-active);
-    color: var(--text);
-    box-shadow: var(--seg-shadow);
-  }
-
-  /* Showcase Split Grid */
-  .studio-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 32px;
-    align-items: center;
-  }
-  .studio-grid.reverse .studio-stage { order: 2; }
-  .studio-grid.reverse .studio-side { order: 1; }
-
-  .studio-stage {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    padding: 24px;
-    border-radius: 24px;
-    background: var(--glass-sub);
-    border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 var(--specular);
-  }
-  .stage-controls {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .stage-frame {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  .stage-pane {
-    display: none;
-    width: 100%;
-    justify-content: center;
-    animation: paneIn 0.26s var(--ease);
-  }
-  .stage-pane.active { display: flex; }
-  @keyframes paneIn {
-    from { opacity: 0; transform: translateY(6px) scale(0.985); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  .stage-pane .device { width: 100%; max-width: 276px; }
-  .stage-pane .card-frame {
-    width: 100%;
-    max-width: 440px;
-    padding: 10px;
-    border-radius: 22px;
-    background: var(--glass-strong);
-    border: 1px solid var(--border-strong);
-    box-shadow: var(--shadow-phone);
-    cursor: zoom-in;
-    transition: transform 0.25s var(--ease);
-  }
-  .stage-pane .card-frame:hover { transform: translateY(-3px); }
-  .stage-pane .card-frame img { width: 100%; border-radius: 14px; }
-  .stage-pane .card-frame .img-dark { display: none; }
-  html[data-theme="dark"] .stage-pane .card-frame .img-light { display: none; }
-  html[data-theme="dark"] .stage-pane .card-frame .img-dark { display: block; }
-
-  .stage-footer {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding-top: 4px;
-    border-top: 1px solid var(--border);
-  }
-  .stage-cap {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--hint);
-  }
-
-  /* Synced Global Theme Mini-Switch (always controls full site theme!) */
+  /* Synced Global Theme Mini-Switch (always toggles the whole site + ALL photos!) */
   .theme-mini {
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    padding: 3px;
+    padding: 4px;
     border-radius: 999px;
     background: var(--seg-bg);
     border: 1px solid var(--border);
@@ -783,9 +625,9 @@
     border: 0;
     background: transparent;
     color: var(--hint);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
-    padding: 5px 11px;
+    padding: 7px 14px;
     border-radius: 999px;
     cursor: pointer;
     transition: background 0.2s, color 0.2s;
@@ -794,96 +636,163 @@
   html[data-theme="dark"] .theme-mini button[data-set-theme="light"] { background: transparent; color: var(--hint); box-shadow: none; }
   html[data-theme="dark"] .theme-mini button[data-set-theme="dark"] { background: var(--seg-active); color: var(--text); box-shadow: var(--seg-shadow); }
 
-  /* Interactive Feature List (Mini App tabs on Desktop, clean info cards) */
-  .app-tab-list {
+  /* Topic quick-jump pills above carousel */
+  .topic-pills {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
   }
-  .app-tab-item {
-    width: 100%;
-    text-align: left;
+  .topic-pill {
+    border: 1px solid var(--border);
+    background: var(--glass-sub);
+    color: var(--body);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 8px 15px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .topic-pill:hover { border-color: var(--accent-border); color: var(--text); }
+  .topic-pill.active {
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+  }
+
+  /* Carousel Viewport (Horizontal Track + Slide Cards) */
+  .c-shell {
+    position: relative;
+  }
+  .c-viewport {
+    overflow: hidden;
+    border-radius: 24px;
+    touch-action: pan-y;
+  }
+  .c-track {
     display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 16px 18px;
-    border-radius: 18px;
+    transition: transform 0.42s var(--ease);
+    will-change: transform;
+  }
+  .c-slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    padding: 24px 60px;
+    border-radius: 24px;
     background: var(--glass-sub);
     border: 1px solid var(--border);
-    cursor: pointer;
-    transition: background 0.22s var(--ease), border-color 0.22s var(--ease), transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    box-shadow: inset 0 1px 0 var(--specular);
   }
-  .app-tab-item:hover {
-    border-color: var(--accent-border);
-    transform: translateX(2px);
+  .c-phone-col {
+    display: flex;
+    justify-content: center;
   }
-  .app-tab-item.active {
+  .c-phone-col .device { max-width: 266px; }
+
+  /* Dedicated Topic Info Card («Окремий квадратик з інформацією») */
+  .info-square {
+    padding: 28px;
+    border-radius: 22px;
     background: var(--glass-strong);
-    border-color: var(--accent);
-    box-shadow: 0 10px 26px rgba(37, 99, 235, 0.12), inset 0 1px 0 var(--specular);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-glass);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
   }
-  .tab-num {
-    flex: 0 0 30px;
-    height: 30px;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    font-size: 13px;
-    font-weight: 800;
-    background: var(--accent-soft);
-    color: var(--accent-text);
-    transition: background 0.22s, color 0.22s;
-  }
-  .app-tab-item.active .tab-num {
-    background: linear-gradient(135deg, #2563eb, #0ea5e9);
-    color: #ffffff;
-  }
-  .app-tab-item strong { display: block; font-size: 15.5px; margin-bottom: 3px; color: var(--text); }
-  .app-tab-item span { display: block; font-size: 13.5px; color: var(--hint); line-height: 1.48; }
-
-  /* Mobile compact pill tabs for Mini App (hidden on desktop where vertical cards act as tabs) */
-  .app-mobile-pills { display: none; }
-  .app-mobile-caption { display: none; }
-
-  /* Bot Feature List */
-  .bullet-list {
-    list-style: none;
+  .info-square h4 {
     margin: 0;
+    font-size: clamp(20px, 2.1vw, 25px);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    font-weight: 850;
+    color: var(--text);
+  }
+  .info-square > p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--body);
+  }
+  .info-points {
+    list-style: none;
+    margin: 4px 0 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
-  .bullet-list li {
+  .info-points li {
     display: flex;
-    gap: 14px;
     align-items: flex-start;
-    padding: 15px 17px;
-    border-radius: 18px;
-    background: var(--glass-sub);
-    border: 1px solid var(--border);
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--body);
   }
-  .b-ico {
-    flex: 0 0 30px;
-    height: 30px;
-    border-radius: 10px;
+  .info-points li::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--dot, var(--accent));
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  /* Carousel Prev / Next Arrows */
+  .c-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--glass-strong);
+    color: var(--text);
     display: grid;
     place-items: center;
-    font-size: 13px;
-    font-weight: 800;
-    background: var(--accent-soft);
-    color: var(--accent-text);
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14), inset 0 1px 0 var(--specular);
+    transition: transform 0.2s var(--ease), background 0.2s var(--ease);
   }
-  .b-ico.mint { background: var(--mint-soft); color: var(--mint-text); }
-  .bullet-list strong { display: block; font-size: 15px; margin-bottom: 2px; color: var(--text); }
-  .bullet-list span { display: block; font-size: 13.5px; color: var(--hint); line-height: 1.48; }
+  .c-arrow:hover { transform: translateY(-50%) scale(1.06); }
+  .c-arrow:active { transform: translateY(-50%) scale(0.94); }
+  .c-arrow.prev { left: 12px; }
+  .c-arrow.next { right: 12px; }
+
+  /* Carousel Bottom Bar (Dots + Swipe Hint + Counter) */
+  .c-bar {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .c-dots { display: flex; align-items: center; gap: 7px; }
+  .c-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--border-strong);
+    cursor: pointer;
+    transition: width 0.26s var(--ease), background 0.26s var(--ease);
+  }
+  .c-dot.active { width: 26px; background: var(--accent); }
+  .c-count { font-size: 13px; font-weight: 700; color: var(--hint); }
 
   /* 3-Step Flow & Categories */
-  .steps-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--gap);
-  }
+  .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
   .step-card { padding: 24px; display: flex; flex-direction: column; }
   .step-num {
     width: 38px;
@@ -922,10 +831,7 @@
   }
 
   /* Story Section */
-  .story-panel {
-    padding: 36px;
-    background: var(--glass-cta);
-  }
+  .story-panel { padding: 36px; background: var(--glass-cta); }
   .story-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
@@ -939,12 +845,7 @@
     letter-spacing: -0.03em;
     font-weight: 850;
   }
-  .story-prose p {
-    margin: 0 0 14px;
-    font-size: 15.5px;
-    line-height: 1.66;
-    color: var(--body);
-  }
+  .story-prose p { margin: 0 0 14px; font-size: 15.5px; line-height: 1.66; color: var(--body); }
   .story-prose p:last-child { margin-bottom: 0; }
   .story-facts { display: flex; flex-direction: column; gap: 12px; }
   .story-fact {
@@ -957,27 +858,38 @@
   .story-fact span { display: block; font-size: 13.5px; line-height: 1.48; color: var(--hint); }
 
   /* Roles & Privacy */
-  .trust-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gap);
-    align-items: stretch;
-  }
-  .trust-card {
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-  }
+  .trust-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
+  .trust-card { padding: 28px; display: flex; flex-direction: column; }
   .trust-card h3 { margin: 14px 0 10px; font-size: 22px; letter-spacing: -0.02em; font-weight: 800; }
   .trust-card p { margin: 0 0 18px; font-size: 15px; color: var(--body); line-height: 1.58; }
   .trust-spacer { margin-top: auto; }
 
-  .mini-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 14px;
+  .bullet-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .bullet-list li {
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--glass-sub);
+    border: 1px solid var(--border);
   }
+  .b-ico {
+    flex: 0 0 30px;
+    height: 30px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .b-ico.mint { background: var(--mint-soft); color: var(--mint-text); }
+  .bullet-list strong { display: block; font-size: 15px; margin-bottom: 2px; color: var(--text); }
+  .bullet-list span { display: block; font-size: 13.5px; color: var(--hint); line-height: 1.48; }
+
+  .mini-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
   .mini-m {
     padding: 14px 10px;
     border-radius: 16px;
@@ -1017,7 +929,7 @@
     padding: 36px;
     background: var(--glass-cta);
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) 256px;
+    grid-template-columns: minmax(0, 1.35fr) 252px;
     gap: 32px;
     align-items: center;
   }
@@ -1030,11 +942,7 @@
   }
   .cta-panel > div > p { margin: 0 0 22px; font-size: 15.5px; color: var(--body); }
 
-  .accounts-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
+  .accounts-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .account-card {
     display: flex;
     align-items: center;
@@ -1051,12 +959,7 @@
   .account-card strong { display: block; font-size: 15px; color: var(--text); line-height: 1.2; }
   .account-card span { display: block; font-size: 12.5px; color: var(--hint); margin-top: 2px; }
 
-  .qr-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
+  .qr-col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .qr-card {
     width: 100%;
     padding: 18px;
@@ -1074,36 +977,68 @@
   .qr-handle { display: block; margin-top: 10px; font-weight: 800; font-size: 14.5px; color: #0f172a; }
   .qr-card small { display: block; margin-top: 2px; font-size: 12px; color: #475569; }
 
-  /* Footer */
-  footer { padding: 24px 0 46px; }
-  .footer-inner {
-    padding-top: 22px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    flex-wrap: wrap;
+  /* Clean Balanced Liquid Glass Footer */
+  footer { padding: 12px 0 calc(36px + env(safe-area-inset-bottom, 0px)); }
+  .footer-card {
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    font-size: 13.5px;
-    color: var(--hint);
+    gap: 20px;
   }
-  .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--text); }
-  .footer-brand img { width: 26px; height: 26px; border-radius: 8px; }
-  .footer-links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .footer-link {
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .footer-brand img {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .footer-brand strong { display: block; font-size: 15px; line-height: 1.15; color: var(--text); }
+  .footer-brand span { display: block; font-size: 12px; color: var(--hint); margin-top: 1px; }
+
+  .footer-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer-chip {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: var(--glass);
+    gap: 8px;
+    padding: 8px 13px;
+    border-radius: 14px;
+    background: var(--glass-sub);
     border: 1px solid var(--border);
     font-size: 13px;
+    font-weight: 600;
     color: var(--body);
-    transition: border-color 0.2s, color 0.2s;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
   }
-  .footer-link:hover { border-color: var(--accent-border); color: var(--accent-text); }
-  .footer-link img { width: 18px; height: 18px; border-radius: 5px; }
+  .footer-chip:hover { border-color: var(--accent-border); color: var(--accent-text); transform: translateY(-1px); }
+  .footer-chip img { width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0; }
+  .footer-chip small { display: block; font-size: 11px; font-weight: 600; color: var(--hint); line-height: 1.1; }
+  .footer-chip b { display: block; font-size: 12.5px; font-weight: 700; color: var(--text); line-height: 1.2; }
+
+  .footer-credit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent-text);
+    white-space: nowrap;
+  }
+  .footer-credit img { width: 20px; height: 20px; border-radius: 6px; }
 
   /* Lightbox */
   .lightbox {
@@ -1114,7 +1049,7 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(6, 12, 26, 0.84);
+    background: rgba(6, 12, 26, 0.86);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
   }
@@ -1150,12 +1085,9 @@
     cursor: pointer;
   }
 
-  /* Tablet & Mobile Navigation (<= 960px) */
+  /* Tablet & Mobile (<= 960px) */
   @media (max-width: 960px) {
-    .nav-wrap {
-      height: calc(68px + env(safe-area-inset-top, 0px));
-      overflow: visible;
-    }
+    .nav-wrap { height: calc(68px + env(safe-area-inset-top, 0px)); overflow: visible; }
     .nav-links { display: none; }
     .menu-toggle { display: inline-flex; }
     .theme-toggle { padding: 0; width: 40px; justify-content: center; }
@@ -1167,11 +1099,7 @@
       opacity: 0;
       transition: grid-template-rows 0.34s var(--ease), opacity 0.24s var(--ease), margin-top 0.3s var(--ease);
     }
-    .nav.open .nav-mobile-menu {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      margin-top: 10px;
-    }
+    .nav.open .nav-mobile-menu { grid-template-rows: 1fr; opacity: 1; margin-top: 10px; }
     .nav-mobile-inner { overflow: hidden; }
     .nav-mobile-list {
       display: flex;
@@ -1189,73 +1117,57 @@
       font-size: 15px;
       font-weight: 700;
       color: var(--text);
-      transition: background 0.18s;
     }
     .nav-mobile-list a:active { background: var(--accent-soft); }
     .nav-m-left { display: flex; align-items: center; gap: 10px; }
     .nav-m-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--accent)); }
     .nav-m-chev { color: var(--hint); font-size: 17px; }
 
-    .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 26px; }
     .hero-stage { margin: 0 auto; }
     .hero-lead { max-width: none; }
     .bento-4, .steps-grid, .story-layout, .trust-grid { grid-template-columns: 1fr; }
-    .studio-grid { grid-template-columns: 1fr; gap: 22px; }
-    .studio-grid.reverse .studio-stage { order: 1; }
-    .studio-grid.reverse .studio-side { order: 2; }
 
-    /* On Mobile/Tablet: switch Mini App vertical sidebar to crisp top pill bar directly attached to the phone! */
-    .app-tab-list { display: none; }
-    .app-mobile-pills {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 5px;
-      width: 100%;
-      padding: 5px;
-      border-radius: 18px;
-      background: var(--seg-bg);
-      border: 1px solid var(--border);
+    .c-slide {
+      grid-template-columns: 1fr;
+      padding: 20px 18px;
+      gap: 18px;
     }
-    .app-mobile-pills button {
-      border: 0;
-      background: transparent;
-      color: var(--hint);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 8px;
-      border-radius: 13px;
-      cursor: pointer;
-      transition: background 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    .c-phone-col .device { max-width: 244px; }
+    .c-arrow {
+      top: 196px;
+      transform: none;
+      width: 38px;
+      height: 38px;
     }
-    .app-mobile-pills button.active {
-      background: var(--seg-active);
-      color: var(--text);
-      box-shadow: var(--seg-shadow);
-    }
-    .app-mobile-caption {
-      display: block;
-      width: 100%;
-      text-align: center;
-      padding: 4px 4px 0;
-    }
-    .app-mobile-caption h4 { margin: 0 0 5px; font-size: 17px; font-weight: 800; color: var(--text); }
-    .app-mobile-caption p { margin: 0; font-size: 14px; color: var(--body); line-height: 1.5; }
+    .c-arrow:hover { transform: scale(1.06); }
+    .c-arrow:active { transform: scale(0.94); }
+    .c-arrow.prev { left: 8px; }
+    .c-arrow.next { right: 8px; }
 
     .cta-panel { grid-template-columns: 1fr; gap: 24px; }
     .qr-col { max-width: 240px; margin: 0 auto; width: 100%; }
+
+    .footer-card {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+      gap: 16px;
+      padding: 20px 18px;
+    }
+    .footer-nav {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .footer-chip { justify-content: center; text-align: left; }
   }
 
   /* Mobile Phone (<= 600px) */
   @media (max-width: 600px) {
-    :root {
-      --gutter: 16px;
-      --gap: 14px;
-      --radius: 22px;
-    }
-    .nav-wrap {
-      padding-top: calc(10px + env(safe-area-inset-top, 0px));
-      height: calc(64px + env(safe-area-inset-top, 0px));
-    }
+    :root { --gutter: 16px; --gap: 14px; --radius: 22px; }
+    .nav-wrap { padding-top: calc(10px + env(safe-area-inset-top, 0px)); height: calc(64px + env(safe-area-inset-top, 0px)); }
     .nav { padding: 7px 8px 7px 10px; border-radius: 26px; }
     .brand img { width: 34px; height: 34px; }
     .brand-name { font-size: 15.5px; }
@@ -1265,10 +1177,10 @@
     .btn-nav { padding: 8px 13px; font-size: 13px; gap: 6px; }
     .btn-nav .nav-cta-extra { display: none; }
 
-    .hero { padding: 24px 0 40px; }
+    .hero { padding: 22px 0 38px; }
     .hero h1 { font-size: 31px; margin: 14px 0 12px; }
-    .hero-lead { font-size: 15.5px; margin-bottom: 20px; }
-    .hero-cta { flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .hero-lead { font-size: 15.5px; margin-bottom: 18px; }
+    .hero-cta { flex-direction: column; gap: 10px; margin-bottom: 18px; }
     .hero-cta .btn { width: 100%; padding: 13px 18px; }
 
     .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1279,12 +1191,10 @@
     .hero-stage { padding: 12px; border-radius: 24px; }
     .hero-phones { gap: 10px; }
     .device { padding: 5px; border-radius: 22px; }
-    .device img { border-radius: 17px; }
-    .hero-card-wrap { margin-top: 10px; padding: 6px; border-radius: 16px; }
-    .hero-card-wrap img { border-radius: 11px; }
+    .device-screen { border-radius: 17px; }
 
-    section { padding: 40px 0; }
-    .sec-head { margin-bottom: 22px; }
+    section { padding: 38px 0; }
+    .sec-head { margin-bottom: 20px; }
     .sec-head h2 { font-size: 25px; }
     .sec-head p { font-size: 14.5px; }
 
@@ -1292,22 +1202,39 @@
     .feature-card h3 { font-size: 18px; }
     .feature-card p { font-size: 14.5px; }
 
-    .showcase-panel { padding: 18px; }
-    .panel-header { margin-bottom: 18px; }
-    .panel-header h3 { font-size: 21px; }
-    .panel-header p { font-size: 14px; }
-    .studio-stage { padding: 16px 14px; border-radius: 20px; gap: 14px; }
-    .seg { width: 100%; }
-    .seg button { padding: 9px 10px; font-size: 13px; }
-    .stage-pane .device { max-width: 246px; }
-    .stage-footer { justify-content: center; text-align: center; gap: 8px; }
+    .carousel-panel { padding: 18px; }
+    .carousel-top { margin-bottom: 16px; gap: 12px; }
+    .carousel-top h3 { font-size: 21px; }
+    .carousel-top p { font-size: 14px; }
+    .theme-mini { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); }
+
+    .topic-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .topic-pill { padding: 8px 10px; font-size: 12.5px; text-align: center; }
+
+    .c-slide { padding: 16px 14px; gap: 16px; border-radius: 20px; }
+    .c-phone-col .device { max-width: 224px; }
+    .c-arrow { top: 182px; width: 34px; height: 34px; }
+    .c-arrow.prev { left: 6px; }
+    .c-arrow.next { right: 6px; }
+    .info-square { padding: 18px 16px; border-radius: 18px; gap: 10px; }
+    .info-square h4 { font-size: 18px; }
+    .info-square > p, .info-points li { font-size: 14px; }
 
     .step-card, .story-panel, .trust-card, .cta-panel { padding: 20px; }
     .accounts-row { grid-template-columns: 1fr; gap: 10px; }
     .account-card img { width: 42px; height: 42px; }
     .forget-box { flex-direction: column; align-items: flex-start; gap: 10px; }
     .mini-m b { font-size: 16px; }
-    .footer-inner { flex-direction: column; align-items: flex-start; }
+
+    .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-chip { padding: 8px 10px; justify-content: flex-start; }
+    .footer-nav .footer-chip:nth-child(3) { grid-column: span 2; justify-content: center; }
+    .footer-credit { width: 100%; justify-content: center; }
   }
 </style>
 </head>
@@ -1407,21 +1334,29 @@
         </div>
       </div>
 
+      <!-- Two strictly equal-height, equal-width phone frames -->
       <div class="hero-stage">
         <div class="stage-glow" aria-hidden="true"></div>
         <div class="hero-phones">
-          <div class="device" data-zoom-dual data-cap="Mini App: тижневий розклад із домашніми завданнями">
-            <img class="img-light" src="img/app-week-light.png?v=2" alt="Mini App у світлій темі">
-            <img class="img-dark" src="img/app-week.png?v=2" alt="Mini App у темній темі">
+          <div class="hero-phone-col">
+            <div class="device" data-zoom-dual data-cap="Mini App: тижневий розклад із домашніми завданнями">
+              <div class="device-screen">
+                <img class="img-light" src="img/app-week-light.png?v=4" alt="Mini App у світлій темі">
+                <img class="img-dark" src="img/app-week.png?v=4" alt="Mini App у темній темі">
+              </div>
+            </div>
+            <span class="hero-phone-lbl">Mini App</span>
           </div>
-          <div class="device" data-zoom-dual data-cap="Telegram-бот @NLIF_UA_BOT: розклад таблицею з кнопками днів">
-            <img class="img-light" src="img/bot-chat-light.png?v=2" alt="Telegram-бот у світлій темі">
-            <img class="img-dark" src="img/bot-chat.jpg?v=2" alt="Telegram-бот у темній темі">
+
+          <div class="hero-phone-col">
+            <div class="device" data-zoom-dual data-cap="Telegram-бот @NLIF_UA_BOT: розклад таблицею з кнопками днів">
+              <div class="device-screen">
+                <img class="img-light" src="img/bot-chat-light.png?v=4" alt="Telegram-бот у світлій темі">
+                <img class="img-dark" src="img/bot-chat.jpg?v=4" alt="Telegram-бот у темній темі">
+              </div>
+            </div>
+            <span class="hero-phone-lbl">Чат із ботом</span>
           </div>
-        </div>
-        <div class="hero-card-wrap" data-zoom-dual data-cap="Картка розкладу в стилі Liquid Glass (бот та inline-режим)">
-          <img class="img-light" src="img/bot-card-light.png?v=2" alt="Світла картка розкладу">
-          <img class="img-dark" src="img/bot-card-dark.jpg?v=2" alt="Темна картка розкладу">
         </div>
       </div>
     </div>
@@ -1485,188 +1420,230 @@
   </div>
 </section>
 
-<!-- INTERACTIVE SHOWCASE -->
+<!-- CAROUSEL SHOWCASE -->
 <section id="showcase">
   <div class="container">
     <div class="sec-head">
       <span class="pill pill-mint">Інтерфейс</span>
       <h2>Як це виглядає в чаті та Mini App</h2>
-      <p>Перемикайте екрани й тему прямо тут. Натисніть на будь-який скріншот, щоб відкрити його на весь екран.</p>
+      <p>Гортайте слайди свайпом або стрілками. Кожен екран має власну картку з описом, а тема перемикає одразу всі фото.</p>
     </div>
 
-    <!-- Panel 1: Telegram Bot -->
-    <div class="glass showcase-panel" id="bot-panel">
-      <div class="panel-header">
+    <!-- Carousel 1: Telegram Bot (Table in Chat + Schedule Card in Chat) -->
+    <div class="glass carousel-panel" id="bot-panel" data-carousel="bot">
+      <div class="carousel-top">
         <div>
           <span class="pill">Telegram-бот · @NLIF_UA_BOT</span>
           <h3>Розклад у чаті таблицею або картинкою</h3>
-          <p>Усі базові функції працюють прямо в чаті без встановлення додатків. Формат обирається в налаштуваннях або через inline-запит.</p>
+          <p>Обирайте формат у налаштуваннях бота або надсилайте розклад картинкою в будь-яку переписку.</p>
+        </div>
+        <div class="theme-mini" aria-label="Перемкнути світлу або темну тему">
+          <button type="button" data-set-theme="light">Світла тема</button>
+          <button type="button" data-set-theme="dark">Темна тема</button>
         </div>
       </div>
 
-      <div class="studio-grid">
-        <div class="studio-stage">
-          <div class="stage-controls">
-            <div class="seg" role="tablist" aria-label="Формат показу в Telegram-боті">
-              <button type="button" class="active" data-bot-tab="chat">Чат і таблиця</button>
-              <button type="button" data-bot-tab="card">Картка розкладу</button>
-            </div>
-          </div>
+      <div class="topic-pills" role="tablist" aria-label="Слайди Telegram-бота">
+        <button type="button" class="topic-pill active" data-goto="0">Таблиця в чаті</button>
+        <button type="button" class="topic-pill" data-goto="1">Картка розкладу</button>
+      </div>
 
-          <div class="stage-frame">
-            <div class="stage-pane active" data-bot-pane="chat">
-              <div class="device" data-zoom-dual data-cap="Telegram-бот @NLIF_UA_BOT: таблиця розкладу з кнопками навігації">
-                <img class="img-light" src="img/bot-chat-light.png?v=2" alt="Чат із ботом у світлій темі">
-                <img class="img-dark" src="img/bot-chat.jpg?v=2" alt="Чат із ботом у темній темі">
+      <div class="c-shell">
+        <button type="button" class="c-arrow prev" data-dir="-1" aria-label="Попередній слайд">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="c-arrow next" data-dir="1" aria-label="Наступний слайд">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <div class="c-viewport">
+          <div class="c-track">
+            <!-- Bot Slide 1: Table in Chat -->
+            <div class="c-slide">
+              <div class="c-phone-col">
+                <div class="device" data-zoom-dual data-cap="Чат із @NLIF_UA_BOT: таблиця розкладу з кнопками навігації">
+                  <div class="device-screen">
+                    <img class="img-light" src="img/bot-chat-light.png?v=4" alt="Чат із ботом, таблиця (світла тема)">
+                    <img class="img-dark" src="img/bot-chat.jpg?v=4" alt="Чат із ботом, таблиця (темна тема)">
+                  </div>
+                </div>
+              </div>
+              <div class="info-square">
+                <div><span class="pill">Чат і таблиця</span></div>
+                <h4>Таблиця розкладу прямо в повідомленні</h4>
+                <p>Працює навіть за слабкого інтернету. Кожна пара показана з часом, аудиторією, викладачем і домашнім завданням.</p>
+                <ul class="info-points">
+                  <li style="--dot:#2563eb;">Швидкий старт: відкрийте <code class="inline">@NLIF_UA_BOT</code> і оберіть групу чи викладача.</li>
+                  <li style="--dot:#10b981;">Кнопки під повідомленням миттєво перемикають дні й тижні.</li>
+                  <li style="--dot:#8b5cf6;">Скасовані заняття та посилання на Zoom видно одразу в рядку пари.</li>
+                </ul>
               </div>
             </div>
-            <div class="stage-pane" data-bot-pane="card">
-              <div class="card-frame" data-zoom-dual data-cap="Картка розкладу в стилі Liquid Glass (бот та inline-режим)">
-                <img class="img-light" src="img/bot-card-light.png?v=2" alt="Світла картка розкладу">
-                <img class="img-dark" src="img/bot-card-dark.jpg?v=2" alt="Темна картка розкладу">
-              </div>
-            </div>
-          </div>
 
-          <div class="stage-footer">
-            <span class="stage-cap" id="botStageCap">Чат із ботом · таблиця й кнопки</span>
-            <div class="theme-mini" aria-label="Перемкнути тему інтерфейсу">
-              <button type="button" data-set-theme="light">Світла</button>
-              <button type="button" data-set-theme="dark">Темна</button>
+            <!-- Bot Slide 2: Schedule Card in matching Telegram Chat frame -->
+            <div class="c-slide">
+              <div class="c-phone-col">
+                <div class="device" data-zoom-dual data-cap="Картка розкладу Liquid Glass у чаті @NLIF_UA_BOT та inline-режимі">
+                  <div class="device-screen">
+                    <img class="img-light" src="img/bot-card-chat-light.png?v=4" alt="Картка розкладу в чаті (світла тема)">
+                    <img class="img-dark" src="img/bot-card-chat-dark.png?v=4" alt="Картка розкладу в чаті (темна тема)">
+                  </div>
+                </div>
+              </div>
+              <div class="info-square">
+                <div><span class="pill pill-violet">Картка та inline</span></div>
+                <h4>Картка розкладу у світлій і темній темі</h4>
+                <p>Зручний візуальний формат у стилі Mini App. Можна увімкнути для щоденних повідомлень або викликати в будь-якому чаті.</p>
+                <ul class="info-points">
+                  <li style="--dot:#2563eb;">Введіть <code class="inline">@NLIF_UA_BOT 103філ</code> у груповій чи особистій переписці.</li>
+                  <li style="--dot:#10b981;">Підсвічує поточну пару, залишок часу, дистанційний формат і ДЗ.</li>
+                  <li style="--dot:#f59e0b;">Ті самі кнопки днів під фото для швидкого гортання тижня.</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="studio-side">
-          <ul class="bullet-list">
-            <li>
-              <div class="b-ico">1</div>
-              <div>
-                <strong>Запуск у чаті</strong>
-                <span>Відкрийте <code class="inline">@NLIF_UA_BOT</code>, прийміть правила й оберіть групу або викладача.</span>
-              </div>
-            </li>
-            <li>
-              <div class="b-ico mint">2</div>
-              <div>
-                <strong>Таблиця або картинка</strong>
-                <span>Гортайте дні й тижні кнопками під повідомленням у зручному форматі.</span>
-              </div>
-            </li>
-            <li>
-              <div class="b-ico">3</div>
-              <div>
-                <strong>Inline у будь-якому чаті</strong>
-                <span>Введіть <code class="inline">@NLIF_UA_BOT 103філ</code> у переписці, щоб надіслати розклад картинкою.</span>
-              </div>
-            </li>
-            <li>
-              <div class="b-ico mint">4</div>
-              <div>
-                <strong>Усі деталі на картці</strong>
-                <span>Видно поточну пару, скасування, дистанційний формат і домашні завдання.</span>
-              </div>
-            </li>
-          </ul>
+      <div class="c-bar">
+        <div class="c-dots">
+          <button type="button" class="c-dot active" data-goto="0" aria-label="Слайд 1"></button>
+          <button type="button" class="c-dot" data-goto="1" aria-label="Слайд 2"></button>
         </div>
+        <span class="c-count" data-count>1 / 2 · Гортайте стрілками або свайпом</span>
       </div>
     </div>
 
-    <!-- Panel 2: Telegram Mini App -->
-    <div class="glass showcase-panel" id="mini-app">
-      <div class="panel-header">
+    <!-- Carousel 2: Telegram Mini App (4 dedicated topic slides) -->
+    <div class="glass carousel-panel" id="mini-app" data-carousel="app">
+      <div class="carousel-top">
         <div>
           <span class="pill pill-mint">Mini App</span>
           <h3>Застосунок усередині Telegram</h3>
-          <p>Відкривається кнопкою «Розклад» без App Store і Google Play, підлаштовується під тему Telegram і додається ярликом на робочий стіл.</p>
+          <p>Відкривається кнопкою «Розклад» без App Store і Google Play та підлаштовується під тему Telegram.</p>
+        </div>
+        <div class="theme-mini" aria-label="Перемкнути світлу або темну тему">
+          <button type="button" data-set-theme="light">Світла тема</button>
+          <button type="button" data-set-theme="dark">Темна тема</button>
         </div>
       </div>
 
-      <div class="studio-grid reverse">
-        <div class="studio-stage">
-          <!-- Compact 2x2 pills shown on mobile/tablet directly above the phone -->
-          <div class="app-mobile-pills" role="tablist" aria-label="Екрани Mini App">
-            <button type="button" class="active" data-app-tab="week">Тиждень і ДЗ</button>
-            <button type="button" data-app-tab="cancel">Скасування</button>
-            <button type="button" data-app-tab="rooms">Аудиторії</button>
-            <button type="button" data-app-tab="book">Бронювання</button>
-          </div>
+      <div class="topic-pills" role="tablist" aria-label="Слайди Mini App">
+        <button type="button" class="topic-pill active" data-goto="0">Тиждень і ДЗ</button>
+        <button type="button" class="topic-pill" data-goto="1">Зміни й скасування</button>
+        <button type="button" class="topic-pill" data-goto="2">Вільні аудиторії</button>
+        <button type="button" class="topic-pill" data-goto="3">Бронювання</button>
+      </div>
 
-          <div class="stage-frame">
-            <div class="stage-pane active" data-app-pane="week">
-              <div class="device" data-zoom-dual data-cap="Mini App: тижневий розклад із вкладками та домашніми завданнями">
-                <img class="img-light" src="img/app-week-light.png?v=2" alt="Mini App тижневий розклад (світла тема)">
-                <img class="img-dark" src="img/app-week.png?v=2" alt="Mini App тижневий розклад (темна тема)">
-              </div>
-            </div>
-            <div class="stage-pane" data-app-pane="cancel">
-              <div class="device" data-zoom-dual data-cap="Mini App: виділення скасованої пари та контрольних робіт">
-                <img class="img-light" src="img/app-cancel-light.png?v=2" alt="Mini App скасування пари (світла тема)">
-                <img class="img-dark" src="img/app-cancel.png?v=2" alt="Mini App скасування пари (темна тема)">
-              </div>
-            </div>
-            <div class="stage-pane" data-app-pane="rooms">
-              <div class="device" data-zoom-dual data-cap="Mini App: пошук вільних аудиторій у 3-му корпусі Хім-Біо">
-                <img class="img-light" src="img/app-rooms-light.png?v=2" alt="Mini App вільні аудиторії (світла тема)">
-                <img class="img-dark" src="img/app-rooms-dark.png?v=2" alt="Mini App вільні аудиторії (темна тема)">
-              </div>
-            </div>
-            <div class="stage-pane" data-app-pane="book">
-              <div class="device" data-zoom-dual data-cap="Mini App: бронювання вільної аудиторії з коментарем">
-                <img class="img-light" src="img/app-book-light.png?v=2" alt="Mini App бронювання аудиторії (світла тема)">
-                <img class="img-dark" src="img/app-book-dark.png?v=2" alt="Mini App бронювання аудиторії (темна тема)">
-              </div>
-            </div>
-          </div>
+      <div class="c-shell">
+        <button type="button" class="c-arrow prev" data-dir="-1" aria-label="Попередній слайд">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="c-arrow next" data-dir="1" aria-label="Наступний слайд">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
 
-          <!-- Dynamic title/description shown on mobile directly below the phone -->
-          <div class="app-mobile-caption">
-            <h4 id="appMobTitle">Тижневий розклад і ДЗ</h4>
-            <p id="appMobText">Закріплюйте кілька груп чи викладачів, дивіться завдання під парами й додавайте нові за два дотики.</p>
-          </div>
+        <div class="c-viewport">
+          <div class="c-track">
+            <!-- Mini App Slide 1: Week & HW -->
+            <div class="c-slide">
+              <div class="c-phone-col">
+                <div class="device" data-zoom-dual data-cap="Mini App: тижневий розклад із вкладками та домашніми завданнями">
+                  <div class="device-screen">
+                    <img class="img-light" src="img/app-week-light.png?v=4" alt="Mini App тижневий розклад (світла тема)">
+                    <img class="img-dark" src="img/app-week.png?v=4" alt="Mini App тижневий розклад (темна тема)">
+                  </div>
+                </div>
+              </div>
+              <div class="info-square">
+                <div><span class="pill">Розклад і ДЗ</span></div>
+                <h4>Тижневий розклад і домашні завдання</h4>
+                <p>Усі пари дня й тижня зібрані в картках із закріпленими вкладками для швидкого перемикання між групами чи викладачами.</p>
+                <ul class="info-points">
+                  <li style="--dot:#2563eb;">Домашні завдання видно прямо під конкретною парою без пошуку в чатах.</li>
+                  <li style="--dot:#8b5cf6;">Викладачі й старости додають ДЗ за два дотики з тегом і посиланням <code class="inline">https://</code>.</li>
+                  <li style="--dot:#10b981;">Можна додати ярлик Mini App на робочий стіл телефона.</li>
+                </ul>
+              </div>
+            </div>
 
-          <div class="stage-footer">
-            <span class="stage-cap" id="appStageCap">Екран 1 з 4 · Тижневий розклад і ДЗ</span>
-            <div class="theme-mini" aria-label="Перемкнути тему інтерфейсу">
-              <button type="button" data-set-theme="light">Світла</button>
-              <button type="button" data-set-theme="dark">Темна</button>
+            <!-- Mini App Slide 2: Cancellations & Controls -->
+            <div class="c-slide">
+              <div class="c-phone-col">
+                <div class="device" data-zoom-dual data-cap="Mini App: виділення скасованої пари та контрольних робіт">
+                  <div class="device-screen">
+                    <img class="img-light" src="img/app-cancel-light.png?v=4" alt="Mini App скасування пари (світла тема)">
+                    <img class="img-dark" src="img/app-cancel.png?v=4" alt="Mini App скасування пари (темна тема)">
+                  </div>
+                </div>
+              </div>
+              <div class="info-square">
+                <div><span class="pill pill-violet">Зміни та контрольні</span></div>
+                <h4>Скасовані заняття та важливі події</h4>
+                <p>Зміни з деканату одразу підсвічуються в розкладі, щоб ніхто не прийшов на скасовану пару чи не пропустив контрольну.</p>
+                <ul class="info-points">
+                  <li style="--dot:#ef4444;">Скасовані пари позначені червоною міткою й перекресленою назвою.</li>
+                  <li style="--dot:#2563eb;">Контрольні, заліки та екзамени виділяються окремим акцентом.</li>
+                  <li style="--dot:#10b981;">На дистанційних парах працює пряма кнопка «Підключитися».</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Mini App Slide 3: Free Rooms (Dedicated Info Square!) -->
+            <div class="c-slide">
+              <div class="c-phone-col">
+                <div class="device" data-zoom-dual data-cap="Mini App: пошук вільних аудиторій у 3-му корпусі Хім-Біо">
+                  <div class="device-screen">
+                    <img class="img-light" src="img/app-rooms-light.png?v=4" alt="Mini App вільні аудиторії (світла тема)">
+                    <img class="img-dark" src="img/app-rooms-dark.png?v=4" alt="Mini App вільні аудиторії (темна тема)">
+                  </div>
+                </div>
+              </div>
+              <div class="info-square">
+                <div><span class="pill pill-amber">Аудиторії</span></div>
+                <h4>Пошук вільних аудиторій у 5 корпусах</h4>
+                <p>Окрема вкладка для викладачів, старост і заступників. Дані звіряються з розкладом деканату щоночі й під час запитів.</p>
+                <ul class="info-points">
+                  <li style="--dot:#f59e0b;">Усі 5 корпусів ЖДУ, включно з корпусом 3 «Хім-Біо» по поверхах.</li>
+                  <li style="--dot:#2563eb;">Біля кожного кабінету вказано призначення та кількість місць.</li>
+                  <li style="--dot:#10b981;">Фільтр за корпусом, днем тижня та конкретною парою (1–6).</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Mini App Slide 4: Room Booking (Dedicated Info Square!) -->
+            <div class="c-slide">
+              <div class="c-phone-col">
+                <div class="device" data-zoom-dual data-cap="Mini App: бронювання вільної аудиторії з коментарем">
+                  <div class="device-screen">
+                    <img class="img-light" src="img/app-book-light.png?v=4" alt="Mini App бронювання аудиторії (світла тема)">
+                    <img class="img-dark" src="img/app-book-dark.png?v=4" alt="Mini App бронювання аудиторії (темна тема)">
+                  </div>
+                </div>
+              </div>
+              <div class="info-square">
+                <div><span class="pill pill-mint">Бронювання</span></div>
+                <h4>Зайняти вільну аудиторію на пару</h4>
+                <p>Потрібен кабінет для консультації, перенесення чи групової роботи? Забронюйте його прямо зі списку вільних.</p>
+                <ul class="info-points">
+                  <li style="--dot:#2563eb;">Натисніть «Зайняти» біля аудиторії й за бажанням додайте коментар.</li>
+                  <li style="--dot:#10b981;">Кабінет одразу переходить у список зайнятих, щоб його не бронювали двічі.</li>
+                  <li style="--dot:#8b5cf6;">Бронь можна зняти в один дотик, а всі дії фіксуються в журналі.</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Desktop vertical interactive cards -->
-        <div class="studio-side">
-          <div class="app-tab-list" role="tablist" aria-label="Розділи Mini App">
-            <button type="button" class="app-tab-item active" data-app-tab="week">
-              <span class="tab-num">1</span>
-              <div>
-                <strong>Тижневий розклад і ДЗ</strong>
-                <span>Закріплюйте кілька груп чи викладачів, дивіться завдання під парами й додавайте нові за два дотики.</span>
-              </div>
-            </button>
-            <button type="button" class="app-tab-item" data-app-tab="cancel">
-              <span class="tab-num">2</span>
-              <div>
-                <strong>Зміни та скасування</strong>
-                <span>Скасовані заняття виділяються червоним, а дистанційні мають пряму кнопку «Підключитися».</span>
-              </div>
-            </button>
-            <button type="button" class="app-tab-item" data-app-tab="rooms">
-              <span class="tab-num">3</span>
-              <div>
-                <strong>Вільні аудиторії у 5 корпусах</strong>
-                <span>Пошук по поверхах із кількістю місць (включно з корпусом 3 «Хім-Біо») для викладачів і старост.</span>
-              </div>
-            </button>
-            <button type="button" class="app-tab-item" data-app-tab="book">
-              <span class="tab-num">4</span>
-              <div>
-                <strong>Бронювання аудиторії</strong>
-                <span>Натисніть «Зайняти» на вільному кабінеті й додайте коментар, щоб інші бачили бронь на цю пару.</span>
-              </div>
-            </button>
-          </div>
+      <div class="c-bar">
+        <div class="c-dots">
+          <button type="button" class="c-dot active" data-goto="0" aria-label="Слайд 1"></button>
+          <button type="button" class="c-dot" data-goto="1" aria-label="Слайд 2"></button>
+          <button type="button" class="c-dot" data-goto="2" aria-label="Слайд 3"></button>
+          <button type="button" class="c-dot" data-goto="3" aria-label="Слайд 4"></button>
         </div>
+        <span class="c-count" data-count>1 / 4 · Гортайте стрілками або свайпом</span>
       </div>
     </div>
   </div>
@@ -1866,27 +1843,37 @@
   </div>
 </section>
 
+<!-- CLEAN BALANCED FOOTER -->
 <footer>
   <div class="container">
-    <div class="footer-inner">
-      <div class="footer-brand">
+    <div class="glass footer-card">
+      <a class="footer-brand" href="#">
         <img src="img/icon-bot.png" alt="ФранкоБот">
-        <span><strong>ФранкоБот</strong> · ЖДУ та НЛІФ</span>
+        <div>
+          <strong>ФранкоБот</strong>
+          <span>ЖДУ ім. Івана Франка та НЛІФ</span>
+        </div>
+      </a>
+
+      <div class="footer-nav">
+        <a class="footer-chip" href="https://t.me/frankobot_zt" target="_blank" rel="noopener">
+          <img src="img/icon-channel.png" alt="">
+          <div><small>Канал</small><b>@frankobot_zt</b></div>
+        </a>
+        <a class="footer-chip" href="https://t.me/NLIF_Support" target="_blank" rel="noopener">
+          <img src="img/icon-support.png" alt="">
+          <div><small>Підтримка</small><b>@NLIF_Support</b></div>
+        </a>
+        <a class="footer-chip" href="https://t.me/infochek_zt_admin" target="_blank" rel="noopener">
+          <img src="img/icon-community.png" alt="">
+          <div><small>Адмін</small><b>@infochek_zt_admin</b></div>
+        </a>
       </div>
-      <div class="footer-links">
-        <a class="footer-link" href="https://t.me/frankobot_zt" target="_blank" rel="noopener">
-          <img src="img/icon-channel.png" alt="">Канал: @frankobot_zt
-        </a>
-        <a class="footer-link" href="https://t.me/NLIF_Support" target="_blank" rel="noopener">
-          <img src="img/icon-support.png" alt="">Підтримка: @NLIF_Support
-        </a>
-        <a class="footer-link" href="https://t.me/infochek_zt_admin" target="_blank" rel="noopener">
-          <img src="img/icon-community.png" alt="">Адмін: @infochek_zt_admin
-        </a>
-        <a class="footer-link" href="https://t.me/infochek_zt" target="_blank" rel="noopener">
-          <img src="img/icon-community.png" alt="">За підтримки <strong>ІнфоЧек</strong>
-        </a>
-      </div>
+
+      <a class="footer-credit" href="https://t.me/infochek_zt" target="_blank" rel="noopener">
+        <img src="img/icon-community.png" alt="">
+        За підтримки <strong>ІнфоЧек</strong>
+      </a>
     </div>
   </div>
 </footer>
@@ -1901,7 +1888,7 @@
 </div>
 
 <script>
-  /* 1. Single source of truth for Light / Dark theme (all photos swap via CSS instantaneously) */
+  /* 1. Single source of truth for Light / Dark theme (all photos swap instantaneously via CSS) */
   function applyTheme(theme, persist = false) {
     const next = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.dataset.theme = next;
@@ -1936,61 +1923,55 @@
     if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
   }
 
-  /* 2. Bot Showcase tabs: Chat vs Schedule Card */
-  const botStageCap = document.getElementById('botStageCap');
-  const BOT_CAPS = {
-    chat: 'Чат із ботом · таблиця й кнопки',
-    card: 'Картка розкладу · бот та inline'
-  };
-  document.querySelectorAll('[data-bot-tab]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.botTab;
-      document.querySelectorAll('[data-bot-tab]').forEach(b => b.classList.toggle('active', b.dataset.botTab === key));
-      document.querySelectorAll('[data-bot-pane]').forEach(p => p.classList.toggle('active', p.dataset.botPane === key));
-      botStageCap.textContent = BOT_CAPS[key] || '';
-    });
-  });
+  /* 2. Reusable Swipe + Click Carousels («Гортайка») */
+  document.querySelectorAll('[data-carousel]').forEach(root => {
+    const track = root.querySelector('.c-track');
+    const slides = root.querySelectorAll('.c-slide');
+    const pills = root.querySelectorAll('.topic-pill');
+    const dots = root.querySelectorAll('.c-dot');
+    const countEl = root.querySelector('[data-count]');
+    const viewport = root.querySelector('.c-viewport');
+    const total = slides.length;
+    let idx = 0;
 
-  /* 3. Mini App Showcase tabs (synchronized between Desktop vertical list & Mobile pill bar) */
-  const APP_META = {
-    week: {
-      cap: 'Екран 1 з 4 · Тижневий розклад і ДЗ',
-      title: 'Тижневий розклад і ДЗ',
-      text: 'Закріплюйте кілька груп чи викладачів, дивіться завдання під парами й додавайте нові за два дотики.'
-    },
-    cancel: {
-      cap: 'Екран 2 з 4 · Зміни та скасування',
-      title: 'Зміни та скасування',
-      text: 'Скасовані заняття виділяються червоним, а дистанційні мають пряму кнопку «Підключитися».'
-    },
-    rooms: {
-      cap: 'Екран 3 з 4 · Вільні аудиторії',
-      title: 'Вільні аудиторії у 5 корпусах',
-      text: 'Пошук по поверхах із кількістю місць (включно з корпусом 3 «Хім-Біо») для викладачів і старост.'
-    },
-    book: {
-      cap: 'Екран 4 з 4 · Бронювання аудиторії',
-      title: 'Бронювання аудиторії',
-      text: 'Натисніть «Зайняти» на вільному кабінеті й додайте коментар, щоб інші бачили бронь на цю пару.'
+    function go(next) {
+      idx = ((next % total) + total) % total;
+      track.style.transform = `translate3d(-${idx * 100}%, 0, 0)`;
+      pills.forEach((p, i) => p.classList.toggle('active', i === idx));
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      if (countEl) countEl.textContent = `${idx + 1} / ${total} · Гортайте стрілками або свайпом`;
     }
-  };
-  const appStageCap = document.getElementById('appStageCap');
-  const appMobTitle = document.getElementById('appMobTitle');
-  const appMobText = document.getElementById('appMobText');
 
-  function setAppTab(key) {
-    const meta = APP_META[key] || APP_META.week;
-    document.querySelectorAll('[data-app-tab]').forEach(b => b.classList.toggle('active', b.dataset.appTab === key));
-    document.querySelectorAll('[data-app-pane]').forEach(p => p.classList.toggle('active', p.dataset.appPane === key));
-    appStageCap.textContent = meta.cap;
-    appMobTitle.textContent = meta.title;
-    appMobText.textContent = meta.text;
-  }
-  document.querySelectorAll('[data-app-tab]').forEach(btn => {
-    btn.addEventListener('click', () => setAppTab(btn.dataset.appTab));
+    root.querySelectorAll('[data-dir]').forEach(btn => {
+      btn.addEventListener('click', () => go(idx + Number(btn.dataset.dir)));
+    });
+    root.querySelectorAll('[data-goto]').forEach(btn => {
+      btn.addEventListener('click', () => go(Number(btn.dataset.goto)));
+    });
+
+    /* Touch swipe support for mobile */
+    let startX = 0, startY = 0, swiping = false;
+    viewport.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      swiping = true;
+    }, { passive: true });
+    viewport.addEventListener('touchend', e => {
+      if (!swiping || !e.changedTouches.length) return;
+      swiping = false;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        go(idx + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+
+    root.__go = go;
+    go(0);
   });
 
-  /* 4. Mobile Liquid Glass Island Menu */
+  /* 3. Mobile Liquid Glass Island Menu */
   const siteNav = document.getElementById('siteNav');
   const menuToggle = document.getElementById('menuToggle');
   function setMenuOpen(open) {
@@ -2020,7 +2001,7 @@
     if (siteNav.classList.contains('open') && !siteNav.contains(e.target)) setMenuOpen(false);
   });
 
-  /* 5. Lightbox (always opens the currently active light/dark screenshot!) */
+  /* 4. Lightbox (always opens active light/dark screenshot) */
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lbImg');
   const lbCap = document.getElementById('lbCap');
