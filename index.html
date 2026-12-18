@@ -1563,15 +1563,15 @@
           <p>Відкривається кнопкою «Розклад» без App Store і Google Play, підлаштовується під тему Telegram і додається ярликом на робочий стіл.</p>
         </div>
         <div class="seg" role="tablist" aria-label="Вигляд вкладки аудиторій">
-          <button type="button" class="active" data-rooms-view="light">Аудиторії</button>
+          <button type="button" class="active" data-rooms-view="rooms">Аудиторії</button>
           <button type="button" data-rooms-view="book">Бронювання</button>
         </div>
       </div>
 
       <div class="app-phones">
         <div class="app-phone-card">
-          <div class="device" data-zoom="img/app-week.png" data-cap="Mini App: тижневий розклад із вкладками та домашніми завданнями">
-            <img src="img/app-week.png" alt="Mini App тижневий розклад і ДЗ">
+          <div class="device" id="appWeekWrap" data-zoom="img/app-week-light.png" data-cap="Mini App: тижневий розклад із вкладками та домашніми завданнями">
+            <img id="appWeekImg" src="img/app-week-light.png" alt="Mini App тижневий розклад і ДЗ">
           </div>
           <div>
             <h4>Тижневий розклад і ДЗ</h4>
@@ -1580,8 +1580,8 @@
         </div>
 
         <div class="app-phone-card">
-          <div class="device" data-zoom="img/app-cancel.png" data-cap="Mini App: виділення скасованої пари та контрольних робіт">
-            <img src="img/app-cancel.png" alt="Mini App виділення скасованої пари">
+          <div class="device" id="appCancelWrap" data-zoom="img/app-cancel-light.png" data-cap="Mini App: виділення скасованої пари та контрольних робіт">
+            <img id="appCancelImg" src="img/app-cancel-light.png" alt="Mini App виділення скасованої пари">
           </div>
           <div>
             <h4>Зміни та скасування</h4>
@@ -1844,6 +1844,11 @@
   const roomWrap = document.getElementById('roomsPreviewWrap');
   const roomTitle = document.getElementById('roomsPreviewTitle');
   const roomText = document.getElementById('roomsPreviewText');
+  const appWeekImg = document.getElementById('appWeekImg');
+  const appWeekWrap = document.getElementById('appWeekWrap');
+  const appCancelImg = document.getElementById('appCancelImg');
+  const appCancelWrap = document.getElementById('appCancelWrap');
+  let currentRoomsView = 'rooms';
 
   const heroBotImg = document.getElementById('heroBotImg');
   const heroBotWrap = document.getElementById('heroBotWrap');
@@ -1869,9 +1874,13 @@
   }
 
   function setRoomsView(view) {
-    const book = view === 'book';
-    roomBtns.forEach(b => b.classList.toggle('active', b.dataset.roomsView === view));
-    const src = book ? 'img/app-book-dark.png' : 'img/app-rooms-light.png';
+    currentRoomsView = view === 'book' ? 'book' : 'rooms';
+    const book = currentRoomsView === 'book';
+    const dark = document.documentElement.dataset.theme === 'dark';
+    roomBtns.forEach(b => b.classList.toggle('active', b.dataset.roomsView === currentRoomsView));
+    const src = book
+      ? (dark ? 'img/app-book-dark.png' : 'img/app-book-light.png')
+      : (dark ? 'img/app-rooms-dark.png' : 'img/app-rooms-light.png');
     roomImg.src = src;
     roomWrap.dataset.zoom = src;
     roomWrap.dataset.cap = book
@@ -1915,8 +1924,16 @@
     heroCardWrap.dataset.zoom = heroCardSrc;
     heroCardTag.textContent = dark ? 'Темна картка' : 'Світла картка';
 
+    const appWeekSrc = dark ? 'img/app-week.png' : 'img/app-week-light.png';
+    appWeekImg.src = appWeekSrc;
+    appWeekWrap.dataset.zoom = appWeekSrc;
+
+    const appCancelSrc = dark ? 'img/app-cancel.png' : 'img/app-cancel-light.png';
+    appCancelImg.src = appCancelSrc;
+    appCancelWrap.dataset.zoom = appCancelSrc;
+
     setCardTheme(dark ? 'dark' : 'light');
-    setRoomsView(dark ? 'book' : 'light');
+    setRoomsView(currentRoomsView);
   }
 
   applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', false);
