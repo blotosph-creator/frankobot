@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#081022" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>ФранкоБот — Розклад ЖДУ та НЛІФ у Telegram</title>
-<meta name="description" content="Офіційний розклад занять ЖДУ ім. Івана Франка та НЛІФ, сповіщення про зміни, домашні завдання та пошук вільних аудиторій у Telegram-боті та Mini App.">
+<title>ФранкоБот: розклад ЖДУ та НЛІФ у Telegram</title>
+<meta name="description" content="Розклад занять ЖДУ ім. Івана Франка та НЛІФ, сповіщення про зміни, домашні завдання і пошук вільних аудиторій у Telegram-боті та Mini App.">
 <link rel="canonical" href="https://frankobot.pp.ua/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:url" content="https://frankobot.pp.ua/">
-<meta property="og:title" content="ФранкоБот — Розклад ЖДУ та НЛІФ у Telegram">
-<meta property="og:description" content="Офіційний розклад занять, сповіщення про зміни «Було / Стало», домашні завдання та вільні аудиторії у Telegram-боті та Mini App.">
+<meta property="og:title" content="ФранкоБот: розклад ЖДУ та НЛІФ у Telegram">
+<meta property="og:description" content="Офіційний розклад із сайту деканату, сповіщення про зміни, домашні завдання під парами та вільні аудиторії в Telegram.">
 <meta property="og:image" content="https://frankobot.pp.ua/img/avatar-bot.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="img/avatar-bot.png">
@@ -756,69 +756,52 @@
     color: var(--text);
   }
 
-  /* Origin Story section */
+  /* Origin Story section — clean human prose without templated card clutter */
   .story-panel {
-    padding: 32px;
+    padding: 36px;
     background: var(--cta-bg);
   }
-  .story-head {
-    max-width: 760px;
-    margin-bottom: 24px;
+  .story-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 32px;
+    align-items: start;
   }
   .story-head h2 {
     font-size: clamp(24px, 3vw, 34px);
     line-height: 1.15;
     letter-spacing: -0.03em;
-    margin: 12px 0 10px;
+    margin: 12px 0 14px;
     font-weight: 800;
   }
-  .story-head p {
-    margin: 0;
+  .story-prose p {
+    margin: 0 0 14px;
     font-size: 15.5px;
-    line-height: 1.6;
+    line-height: 1.65;
     color: var(--body);
   }
-  .story-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    align-items: stretch;
+  .story-prose p:last-child { margin-bottom: 0; }
+  .story-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
-  .story-card {
-    position: relative;
-    padding: 20px 20px 20px 24px;
+  .story-fact {
+    padding: 16px 18px;
     border-radius: 18px;
     background: var(--glass-sub);
     border: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
   }
-  .story-card::before {
-    content: "";
-    position: absolute;
-    left: 8px;
-    top: 18px;
-    bottom: 18px;
-    width: 3.5px;
-    border-radius: 999px;
-    background: var(--bar, var(--accent));
+  .story-fact strong {
+    display: block;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 3px;
   }
-  .story-tag {
-    font-size: 12px;
-    font-weight: 750;
-    letter-spacing: 0.02em;
-    color: var(--tag-col, var(--accent-text));
-    margin-bottom: 6px;
-  }
-  .story-card h3 {
-    margin: 0 0 6px;
-    font-size: 16.5px;
-    letter-spacing: -0.015em;
-  }
-  .story-card p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.5;
+  .story-fact span {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.48;
     color: var(--hint);
   }
 
@@ -1247,7 +1230,7 @@
       box-shadow: none;
     }
 
-    .bento-4, .trust-grid, .steps-grid, .story-grid { grid-template-columns: 1fr; }
+    .bento-4, .trust-grid, .steps-grid, .story-layout { grid-template-columns: 1fr; gap: 20px; }
     .bot-grid { grid-template-columns: 1fr; gap: 20px; }
     .bot-grid .device { max-width: 260px; }
     .app-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1329,10 +1312,9 @@
     .cat-tag { font-size: 12.5px; padding: 6px 12px; }
 
     .story-panel { padding: 20px; }
-    .story-head { margin-bottom: 18px; }
     .story-head h2 { font-size: 23px; }
-    .story-head p { font-size: 14.5px; }
-    .story-card { padding: 16px 16px 16px 20px; }
+    .story-prose p { font-size: 14.5px; }
+    .story-fact { padding: 14px; }
 
     .trust-card { padding: 20px; }
     .trust-card h3 { font-size: 20px; }
@@ -1415,22 +1397,22 @@
   <div class="container">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="pill"><span class="dot"></span>Волонтерський проєкт · 5 категорій · ~615 груп</span>
-        <h1>Розклад ЖДУ та НЛІФ — <span class="grad-text">в один клік</span> у Telegram</h1>
+        <span class="pill"><span class="dot"></span>Волонтерський проєкт · ЖДУ та НЛІФ</span>
+        <h1>Розклад ЖДУ та НЛІФ <span class="grad-text">у Telegram</span></h1>
         <p class="hero-lead">
-          Офіційний розклад занять із сайту деканату, оперативні сповіщення про зміни «Було / Стало», домашні завдання поруч із парою та пошук вільних аудиторій — у чаті та вбудованому Mini App.
+          Бот бере розклад із сайту деканату, надсилає сповіщення про зміни, показує домашні завдання під парами та шукає вільні аудиторії. Усе працює в чаті й у вбудованому Mini App.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://t.me/NLIF_UA_BOT" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.3-1.2-.9-2.1-2-1.7L2.8 9.6c-1.2.5-1.1 2.2.1 2.5l4.4 1.3 1.7 5.3c.3 1 1.6 1.2 2.2.4l2.5-3 4.6 3.4c.9.7 2.2.2 2.4-.9l1.2-14zM9.2 13.4l8.3-5.2-6.6 6.6-.4 2.7-1.3-4.1z"/></svg>
-            Запустити @NLIF_UA_BOT
+            Відкрити @NLIF_UA_BOT
           </a>
-          <a class="btn btn-glass" href="#bot-app">Подивитися інтерфейс ↓</a>
+          <a class="btn btn-glass" href="#bot-app">Подивитися інтерфейс</a>
         </div>
         <div class="hero-stats">
           <div class="stat-chip">
             <div class="stat-val blue">~615</div>
-            <div class="stat-lbl">груп у системі</div>
+            <div class="stat-lbl">груп у розкладі</div>
           </div>
           <div class="stat-chip">
             <div class="stat-val mint">30 хв</div>
@@ -1447,16 +1429,16 @@
         <div class="hero-stage">
           <div class="stage-glow" aria-hidden="true"></div>
           <div class="hero-phones">
-            <div class="device hero-phone-main" id="heroMainWrap" data-zoom="img/app-rooms-light.png" data-cap="Mini App у стилі Liquid Glass: пошук і бронювання вільних аудиторій (корпус 3 Хім-Біо)">
+            <div class="device hero-phone-main" id="heroMainWrap" data-zoom="img/app-rooms-light.png" data-cap="Mini App: пошук і бронювання вільних аудиторій у корпусі 3 (Хім-Біо)">
               <img id="heroMainImg" src="img/app-rooms-light.png" alt="Скріншот Mini App ФранкоБот">
             </div>
-            <div class="device hero-phone-bot" id="heroBotWrap" data-zoom="img/bot-chat-light.png" data-cap="Telegram-бот @NLIF_UA_BOT: таблиця розкладу з кнопками прямо в чаті">
+            <div class="device hero-phone-bot" id="heroBotWrap" data-zoom="img/bot-chat-light.png" data-cap="Telegram-бот @NLIF_UA_BOT: таблиця розкладу з кнопками в чаті">
               <img id="heroBotImg" src="img/bot-chat-light.png" alt="Скріншот Telegram-бота ФранкоБот">
             </div>
           </div>
-          <div class="hero-card-panel" id="heroCardWrap" data-zoom="img/bot-card-light.png" data-cap="Нова Liquid Glass картка розкладу (бот та inline-режим)">
-            <span class="float-tag" id="heroCardTag">Liquid Glass · світла тема</span>
-            <img id="heroCardImg" src="img/bot-card-light.png" alt="Liquid Glass картка розкладу">
+          <div class="hero-card-panel" id="heroCardWrap" data-zoom="img/bot-card-light.png" data-cap="Картка розкладу Liquid Glass (бот та inline-режим)">
+            <span class="float-tag" id="heroCardTag">Світла картка</span>
+            <img id="heroCardImg" src="img/bot-card-light.png" alt="Картка розкладу ФранкоБот">
           </div>
         </div>
       </div>
@@ -1468,34 +1450,34 @@
 <section id="features">
   <div class="container">
     <div class="sec-head">
-      <span class="pill">Можливості сервісу</span>
-      <h2>Усе для навчання — в одному місці</h2>
-      <p>Створено однаково зручно для студентів, ліцеїстів НЛІФ, старост і викладачів. Офіційне джерело даних без зайвого навантаження на сайт деканату.</p>
+      <span class="pill">Можливості</span>
+      <h2>Що вміє ФранкоБот</h2>
+      <p>Один сервіс для студентів, ліцеїстів НЛІФ, старост і викладачів. Дані беруться з офіційного деканату без зайвого навантаження на сайт університету.</p>
     </div>
 
     <div class="bento-4">
       <article class="glass feature-card" style="--bar: #2563eb;">
-        <div><span class="pill">01 · Розклад занять</span></div>
-        <h3>Бот, Mini App, Inline і Календар</h3>
-        <p>Сьогодні, завтра, тиждень або «наступна пара». Працює в групових чатах, миттєво надсилає картинки через <code class="inline">@NLIF_UA_BOT</code> у будь-якій переписці та синхронізується з Google і Apple Calendar (<code class="inline">.ics</code>).</p>
+        <div><span class="pill">Розклад</span></div>
+        <h3>Бот, Mini App, inline і календар</h3>
+        <p>Сьогодні, завтра, тиждень або наступна пара. Бот працює в групових чатах, надсилає розклад картинкою через <code class="inline">@NLIF_UA_BOT</code> у будь-якій переписці й підключається до Google та Apple Calendar (<code class="inline">.ics</code>).</p>
       </article>
 
       <article class="glass feature-card" style="--bar: #10b981;">
-        <div><span class="pill pill-mint">02 · Сповіщення</span></div>
-        <h3>Гнучкі розсилки та зміни одразу</h3>
-        <p>Ранкова (06:30–08:30) і вечірня (17:00–21:00) розсилка у зручний час, автоматична перевірка змін кожні 30 хв у форматі «Було → Стало» та нагадування за 5–20 хв до пари з посиланням на Zoom.</p>
+        <div><span class="pill pill-mint">Сповіщення</span></div>
+        <h3>Розсилки, зміни й нагадування</h3>
+        <p>Ранкова (06:30–08:30) і вечірня (17:00–21:00) розсилка у вибраний час. Кожні 30 хв бот перевіряє зміни у форматі «Було / Стало» і нагадує про пару за 5–20 хв із посиланням на Zoom.</p>
       </article>
 
       <article class="glass feature-card" style="--bar: #8b5cf6;">
-        <div><span class="pill pill-violet">03 · Домашні завдання</span></div>
+        <div><span class="pill pill-violet">Домашні завдання</span></div>
         <h3>Під парою, по підгрупах і потоках</h3>
-        <p>Викладачі, старости та заступники додають ДЗ у 2 дотики з безпечними посиланнями <code class="inline">https://</code>. Підтримка підгруп, автосинхронізація для збірних груп, «на наступну пару» й очищення за 8–14 днів.</p>
+        <p>Викладачі, старости й заступники додають завдання за два дотики з посиланнями <code class="inline">https://</code>. Завдання підв’язуються до підгрупи, копіюються на збірні групи, додаються на наступну пару й очищуються через 8–14 днів.</p>
       </article>
 
       <article class="glass feature-card" style="--bar: #f59e0b;">
-        <div><span class="pill pill-amber">04 · Аудиторії та персоналізація</span></div>
-        <h3>Усі 5 корпусів і бронювання</h3>
-        <p>Закріплюйте кілька груп чи викладачів у швидкому перемикачі та обирайте світлу чи темну тему. Для старост і викладачів — пошук і бронювання вільних аудиторій (включно з 3-м корпусом «Хім-Біо»).</p>
+        <div><span class="pill pill-amber">Аудиторії</span></div>
+        <h3>П’ять корпусів і бронювання</h3>
+        <p>Закріплюйте кілька груп чи викладачів у верхніх вкладках і перемикайте світлу чи темну тему. Старостам і викладачам відкритий пошук і бронювання вільних кабінетів у 5 корпусах, включно з корпусом 3 «Хім-Біо».</p>
       </article>
     </div>
   </div>
@@ -1505,9 +1487,9 @@
 <section id="bot-app">
   <div class="container">
     <div class="sec-head">
-      <span class="pill pill-mint">Інтерфейс наживо</span>
-      <h2>Telegram-бот і вбудований Mini App</h2>
-      <p>Натисніть на будь-який скріншот, щоб роздивитися деталі ближче. Підтримуються адаптивна світла й темна теми оформлення.</p>
+      <span class="pill pill-mint">Інтерфейс</span>
+      <h2>Як це виглядає в чаті та Mini App</h2>
+      <p>Натисніть на будь-який скріншот, щоб роздивитися його ближче.</p>
     </div>
 
     <!-- Block 1: Telegram Bot -->
@@ -1515,57 +1497,57 @@
       <div class="showcase-top">
         <div>
           <span class="pill">Telegram-бот · @NLIF_UA_BOT</span>
-          <h3>Розклад прямо в чаті — таблицею або картинкою</h3>
-          <p>Весь базовий функціонал працює одразу після запуску без жодних встановлень — включно з новим форматом Liquid Glass карток у боті та inline-режимі.</p>
+          <h3>Розклад у чаті таблицею або картинкою</h3>
+          <p>Усі базові функції працюють прямо в чаті без встановлення додатків. У боті та inline-режимі доступні картки у світлій і темній темі.</p>
         </div>
         <div class="seg" role="tablist" aria-label="Тема картки розкладу">
-          <button type="button" class="active" data-card-theme="light">☀️ Світла</button>
-          <button type="button" data-card-theme="dark">🌙 Темна</button>
+          <button type="button" class="active" data-card-theme="light">Світла</button>
+          <button type="button" data-card-theme="dark">Темна</button>
         </div>
       </div>
 
       <div class="bot-grid">
         <div class="shot-col">
-          <div class="device" id="botChatWrap" data-zoom="img/bot-chat-light.png" data-cap="Чат із Telegram-ботом @NLIF_UA_BOT: розклад таблицею та кнопки навігації">
+          <div class="device" id="botChatWrap" data-zoom="img/bot-chat-light.png" data-cap="Чат із @NLIF_UA_BOT: таблиця розкладу та кнопки навігації">
             <img id="botChatImg" src="img/bot-chat-light.png" alt="Telegram-бот у чаті">
           </div>
           <span class="shot-caption">Чат із ботом · таблиця й кнопки</span>
         </div>
 
         <div class="shot-col">
-          <div class="card-frame" id="cardPreviewWrap" data-zoom="img/bot-card-light.png" data-cap="Liquid Glass картка розкладу (світла тема)">
-            <img id="cardPreviewImg" src="img/bot-card-light.png" alt="Liquid Glass картка розкладу">
+          <div class="card-frame" id="cardPreviewWrap" data-zoom="img/bot-card-light.png" data-cap="Картка розкладу (світла тема)">
+            <img id="cardPreviewImg" src="img/bot-card-light.png" alt="Картка розкладу ФранкоБот">
           </div>
-          <span class="shot-caption" id="cardPreviewCap">Liquid Glass картка · світла тема</span>
+          <span class="shot-caption" id="cardPreviewCap">Картка розкладу · світла тема</span>
         </div>
 
         <ul class="bullet-list">
           <li>
             <div class="b-ico">1</div>
             <div>
-              <strong>Миттєвий старт у чаті</strong>
-              <span>Відкрийте <code class="inline">@NLIF_UA_BOT</code>, підтвердьте правила та оберіть групу чи викладача.</span>
+              <strong>Запуск у чаті</strong>
+              <span>Відкрийте <code class="inline">@NLIF_UA_BOT</code>, прийміть правила й оберіть групу або викладача.</span>
             </div>
           </li>
           <li>
             <div class="b-ico mint">2</div>
             <div>
-              <strong>Таблиця або Liquid Glass фото</strong>
-              <span>Перемикайте дні й тижні кнопками під повідомленням у зручному для вас форматі.</span>
+              <strong>Таблиця або картинка</strong>
+              <span>Гортайте дні й тижні кнопками під повідомленням у зручному форматі.</span>
             </div>
           </li>
           <li>
             <div class="b-ico">3</div>
             <div>
               <strong>Inline у будь-якому чаті</strong>
-              <span>Введіть <code class="inline">@NLIF_UA_BOT 103філ</code> у переписці, щоб за секунду надіслати розклад картинкою.</span>
+              <span>Введіть <code class="inline">@NLIF_UA_BOT 103філ</code> у переписці, щоб надіслати розклад картинкою.</span>
             </div>
           </li>
           <li>
             <div class="b-ico mint">4</div>
             <div>
-              <strong>Скасовані пари, Zoom і ДЗ</strong>
-              <span>Картка одразу підсвічує активну пару, відміни, дистанційний формат і завдання.</span>
+              <strong>Усі деталі на картці</strong>
+              <span>Видно поточну пару, скасування, дистанційний формат і домашні завдання.</span>
             </div>
           </li>
         </ul>
@@ -1576,43 +1558,43 @@
     <div class="glass showcase-block">
       <div class="showcase-top">
         <div>
-          <span class="pill pill-mint">Вбудований Mini App</span>
-          <h3>Повноцінний застосунок усередині Telegram</h3>
-          <p>Відкривається кнопкою «Розклад» в один дотик без App Store чи Google Play, адаптується під тему Telegram і додається на робочий стіл.</p>
+          <span class="pill pill-mint">Mini App</span>
+          <h3>Застосунок усередині Telegram</h3>
+          <p>Відкривається кнопкою «Розклад» без App Store і Google Play, підлаштовується під тему Telegram і додається ярликом на робочий стіл.</p>
         </div>
         <div class="seg" role="tablist" aria-label="Вигляд вкладки аудиторій">
-          <button type="button" class="active" data-rooms-view="light">☀️ Аудиторії</button>
-          <button type="button" data-rooms-view="book">📌 Бронювання</button>
+          <button type="button" class="active" data-rooms-view="light">Аудиторії</button>
+          <button type="button" data-rooms-view="book">Бронювання</button>
         </div>
       </div>
 
       <div class="app-phones">
         <div class="app-phone-card">
-          <div class="device" data-zoom="img/app-week.png" data-cap="Mini App: тижневий розклад із закріпленими вкладками та домашніми завданнями">
+          <div class="device" data-zoom="img/app-week.png" data-cap="Mini App: тижневий розклад із вкладками та домашніми завданнями">
             <img src="img/app-week.png" alt="Mini App тижневий розклад і ДЗ">
           </div>
           <div>
             <h4>Тижневий розклад і ДЗ</h4>
-            <p>Закріплюйте кілька груп чи викладачів, переглядайте ДЗ під кожною парою та додавайте завдання у 2 дотики.</p>
+            <p>Закріплюйте кілька груп чи викладачів, дивіться завдання під парами й додавайте нові за два дотики.</p>
           </div>
         </div>
 
         <div class="app-phone-card">
-          <div class="device" data-zoom="img/app-cancel.png" data-cap="Mini App: наочне виділення скасованої пари та контрольних робіт">
+          <div class="device" data-zoom="img/app-cancel.png" data-cap="Mini App: виділення скасованої пари та контрольних робіт">
             <img src="img/app-cancel.png" alt="Mini App виділення скасованої пари">
           </div>
           <div>
-            <h4>Наочні зміни та скасування</h4>
-            <p>Скасовані заняття одразу підсвічуються червоним, а дистанційні мають пряму кнопку «Підключитися».</p>
+            <h4>Зміни та скасування</h4>
+            <p>Скасовані заняття виділяються червоним, а дистанційні мають пряму кнопку «Підключитися».</p>
           </div>
         </div>
 
         <div class="app-phone-card">
-          <div class="device" id="roomsPreviewWrap" data-zoom="img/app-rooms-light.png" data-cap="Mini App у світлій темі: пошук вільних аудиторій у 3-му корпусі Хім-Біо">
+          <div class="device" id="roomsPreviewWrap" data-zoom="img/app-rooms-light.png" data-cap="Mini App: пошук вільних аудиторій у 3-му корпусі Хім-Біо">
             <img id="roomsPreviewImg" src="img/app-rooms-light.png" alt="Mini App вільні аудиторії">
           </div>
           <div>
-            <h4 id="roomsPreviewTitle">Вільні аудиторії · 5 корпусів</h4>
+            <h4 id="roomsPreviewTitle">Вільні аудиторії у 5 корпусах</h4>
             <p id="roomsPreviewText">Пошук по поверхах із кількістю місць (включно з корпусом 3 «Хім-Біо») та бронювання на пару для ролей.</p>
           </div>
         </div>
@@ -1625,21 +1607,21 @@
 <section id="how">
   <div class="container">
     <div class="sec-head center">
-      <span class="pill">Архітектура та охоплення</span>
-      <h2>Як це працює за 3 прості кроки</h2>
-      <p>Офіційний сайт деканату залишається єдиним джерелом даних — кешування на 10 хв і перевірка змін виконуються на нашому хостингу без зайвого навантаження на сервер ЖДУ.</p>
+      <span class="pill">Як це працює</span>
+      <h2>Три кроки для старту</h2>
+      <p>Бот бере дані напряму з <code class="inline">dekanat.zu.edu.ua</code>, кешує розклад на 10 хв на власному сервері й не перевантажує сайт університету.</p>
     </div>
 
     <div class="steps-grid">
       <div class="glass step-card">
         <div class="step-num">1</div>
         <h3>Відкрий бота і прийми правила</h3>
-        <p>Запусти <code class="inline">@NLIF_UA_BOT</code>, ознайомся з Правилами спільноти та Політикою конфіденційності й натисни «Погоджуюсь».</p>
+        <p>Запусти <code class="inline">@NLIF_UA_BOT</code>, прочитай Правила спільноти й Політику конфіденційності та натисни «Погоджуюсь».</p>
       </div>
       <div class="glass step-card">
         <div class="step-num">2</div>
         <h3>Обери групу або викладача</h3>
-        <p>Зручний вибір зі списку категорій або швидкий пошук за назвою групи чи прізвищем викладача — збережеться автоматично.</p>
+        <p>Знайди свою групу у списку категорій або введи назву чи прізвище викладача в пошуку. Вибір збережеться автоматично.</p>
       </div>
       <div class="glass step-card">
         <div class="step-num">3</div>
@@ -1665,32 +1647,34 @@
 <section id="story">
   <div class="container">
     <div class="glass story-panel">
-      <div class="story-head">
-        <span class="pill pill-violet">Історія ініціативи</span>
-        <h2>Створено для університету — за власною ініціативою</h2>
-        <p>
-          ФранкоБот започатковано як добровільну ініціативу задля покращення освітнього процесу в ЖДУ імені Івана Франка та Науковому ліцеї (НЛІФ). Наша мета — забезпечити викладачам і студентам швидкий, стабільний і зручний доступ до розкладу, змін у заняттях та навчальних завдань, зокрема в умовах слабкого зв’язку під час і після повітряних тривог.
-        </p>
-      </div>
+      <div class="story-layout">
+        <div class="story-head">
+          <span class="pill pill-violet">Історія</span>
+          <h2>Навіщо ми зробили ФранкоБот</h2>
+          <div class="story-prose">
+            <p>
+              Ми створили ФранкоБот для ЖДУ ім. Івана Франка та НЛІФ за власною ініціативою, щоб покращити освітній процес і спростити щоденну роботу з розкладом як викладачам, так і студентам. Коли під час або після повітряної тривоги мобільний зв’язок ледь ловить, щоразу заходити на сайт деканату й шукати свою групу довго. Потрібен був легкий інструмент, який відкриває пари за секунду.
+            </p>
+            <p>
+              Спочатку ми спроєктували базову структуру й написали початковий код бота. Згодом до проєкту долучилася команда ІнфоЧек: разом розширили функціонал, створили вбудований Mini App, винесли сервіс на окремий сервер у ЄС і налагодили захист даних. Сьогодні бот працює для всіх 5 категорій університету та ліцею на волонтерській основі й оновлюється за відгуками викладачів і студентів.
+            </p>
+          </div>
+        </div>
 
-      <div class="story-grid">
-        <article class="story-card" style="--bar: #2563eb; --tag-col: var(--accent-text);">
-          <span class="story-tag">01 · Ідея та фундамент</span>
-          <h3>Власна ініціатива для спільноти ЖДУ</h3>
-          <p>Проєкт розпочався з практичної потреби спростити щоденну навігацію в навчальному процесі: було спроєктовано базову архітектуру та розроблено початковий робочий код сервісу.</p>
-        </article>
-
-        <article class="story-card" style="--bar: #10b981; --tag-col: var(--mint-text);">
-          <span class="story-tag">02 · Партнерство з «ІнфоЧек»</span>
-          <h3>Технічне підсилення й масштабування</h3>
-          <p>Ключовим етапом стало об’єднання зусиль із командою «ІнфоЧек» — спільна робота дозволила розширити функціонал, створити вбудований Mini App, налагодити інфраструктуру та захист даних.</p>
-        </article>
-
-        <article class="story-card" style="--bar: #8b5cf6; --tag-col: var(--violet-text);">
-          <span class="story-tag">03 · Розвиток освіти</span>
-          <h3>Надійний інструмент на щодень</h3>
-          <p>Сьогодні сервіс охоплює всі 5 освітніх категорій і ~615 груп університету та ліцею, працює на некомерційній основі й постійно вдосконалюється за відгуками викладачів і студентів.</p>
-        </article>
+        <div class="story-facts">
+          <div class="story-fact">
+            <strong>Власна ініціатива для ЖДУ та НЛІФ</strong>
+            <span>Некомерційний проєкт без реклами, створений для реальної щоденної зручності в навчанні.</span>
+          </div>
+          <div class="story-fact">
+            <strong>Разом із командою ІнфоЧек</strong>
+            <span>Спільна розробка коду, Mini App, хостингу та системного журналу модерації.</span>
+          </div>
+          <div class="story-fact">
+            <strong>Живий розвиток за відгуками</strong>
+            <span>Збираємо пропозиції викладачів, старост і студентів та регулярно додаємо потрібні функції.</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1701,44 +1685,44 @@
   <div class="container">
     <div class="trust-grid">
       <div class="glass trust-card">
-        <div><span class="pill pill-violet">Ролі та модерація</span></div>
-        <h3>Верифікація викладачів і старост</h3>
-        <p>Перегляд розкладу відкритий для кожного, а публікація домашніх завдань і доступ до вкладки аудиторій — лише після підтвердження ролі.</p>
+        <div><span class="pill pill-violet">Ролі та контроль</span></div>
+        <h3>Перевірка викладачів і старост</h3>
+        <p>Переглядати розклад може кожен. Додавати домашні завдання й бронювати аудиторії можуть лише підтверджені ролі.</p>
         <ul class="bullet-list trust-spacer">
           <li>
             <div class="b-ico">В</div>
             <div>
-              <strong>Викладачі — 1 акаунт = 1 викладач</strong>
-              <span>Одноразове 7-денне посилання від адміністрації або заявка <code class="inline">/vykladach</code> / у Mini App.</span>
+              <strong>Викладачі (1 акаунт на 1 викладача)</strong>
+              <span>Вхід за одноразовим 7-денним посиланням від адміністрації або заявка <code class="inline">/vykladach</code> у боті чи Mini App.</span>
             </div>
           </li>
           <li>
             <div class="b-ico mint">С</div>
             <div>
-              <strong>Старости — ліміт 1+1 на групу</strong>
-              <span>Заявка <code class="inline">/starosta</code> з ручною перевіркою: максимум 1 староста та 1 заступник.</span>
+              <strong>Старости (до 2 ролей на групу)</strong>
+              <span>Заявка <code class="inline">/starosta</code> з ручною перевіркою: не більше одного старости й одного заступника.</span>
             </div>
           </li>
           <li>
             <div class="b-ico">Ж</div>
             <div>
-              <strong>Прозорий системний журнал</strong>
-              <span>Усі дії з ДЗ, бронюванням аудиторій та ролями фіксуються в закритій групі адміністраторів.</span>
+              <strong>Системний журнал</strong>
+              <span>Бот записує в закриту групу адміністраторів кожну дію з ДЗ, бронюванням аудиторій і ролями.</span>
             </div>
           </li>
         </ul>
       </div>
 
       <div class="glass trust-card">
-        <div><span class="pill pill-mint">Приватність і контроль</span></div>
+        <div><span class="pill pill-mint">Приватність</span></div>
         <h3>Мінімум даних і сервер у ЄС</h3>
-        <p>Збираємо лише технічний мінімум для доставки розкладу та ролей. Ім’я й <code class="inline">@username</code> не зберігаються в таблицях БД; жодної реклами чи передачі третім особам.</p>
+        <p>Ми зберігаємо лише технічний мінімум для доставки розкладу й роботи ролей. Ім’я та <code class="inline">@username</code> у базі не зберігаються, реклами й передачі даних третім особам немає.</p>
 
         <div class="trust-spacer">
           <div class="mini-metrics">
             <div class="mini-m">
               <b>8–14 днів</b>
-              <span>зберігаються ДЗ</span>
+              <span>живуть ДЗ</span>
             </div>
             <div class="mini-m">
               <b>7 днів</b>
@@ -1752,7 +1736,7 @@
 
           <div class="forget-box">
             <span class="forget-cmd">/forget</span>
-            <span>Одна команда в боті миттєво видаляє ваші налаштування, підписки, ролі, броні аудиторій та історію сповіщень відповідно до Закону України «Про захист персональних даних».</span>
+            <span>Одна команда в боті одразу видаляє налаштування, підписки, ролі, броні аудиторій та історію сповіщень згідно із Законом України «Про захист персональних даних».</span>
           </div>
         </div>
       </div>
@@ -1765,9 +1749,9 @@
   <div class="container">
     <div class="glass cta-panel">
       <div>
-        <span class="pill pill-mint">Спробуйте просто зараз</span>
-        <h2>Відкрийте ФранкоБот у своєму Telegram</h2>
-        <p>Відскануйте QR-код або оберіть потрібний контакт нижче — розклад групи чи викладача відкриється за 10 секунд.</p>
+        <span class="pill pill-mint">Старт</span>
+        <h2>Відкрийте ФранкоБот у Telegram</h2>
+        <p>Наведіть камеру на QR-код або оберіть потрібний контакт нижче.</p>
 
         <div class="accounts-row">
           <a class="account-card" href="https://t.me/NLIF_UA_BOT" target="_blank" rel="noopener">
@@ -1876,8 +1860,8 @@
     cardBtns.forEach(b => b.classList.toggle('active', b.dataset.cardTheme === theme));
     const src = dark ? 'img/bot-card-dark.jpg' : 'img/bot-card-light.png';
     const cap = dark
-      ? 'Liquid Glass картка · темна тема'
-      : 'Liquid Glass картка · світла тема';
+      ? 'Картка розкладу · темна тема'
+      : 'Картка розкладу · світла тема';
     cardImg.src = src;
     cardWrap.dataset.zoom = src;
     cardWrap.dataset.cap = cap + ' (бот та inline)';
@@ -1891,11 +1875,11 @@
     roomImg.src = src;
     roomWrap.dataset.zoom = src;
     roomWrap.dataset.cap = book
-      ? 'Mini App: бронювання вільної аудиторії в один дотик із коментарем'
-      : 'Mini App у світлій темі: пошук вільних аудиторій у 3-му корпусі Хім-Біо';
-    roomTitle.textContent = book ? 'Бронювання в один дотик' : 'Вільні аудиторії · 5 корпусів';
+      ? 'Mini App: бронювання вільної аудиторії з коментарем'
+      : 'Mini App: пошук вільних аудиторій у 3-му корпусі Хім-Біо';
+    roomTitle.textContent = book ? 'Бронювання аудиторії' : 'Вільні аудиторії у 5 корпусах';
     roomText.textContent = book
-      ? 'Натисніть «Зайняти» на вільній аудиторії, додайте короткий коментар — і інші бачитимуть, що кабінет зайнятий.'
+      ? 'Натисніть «Зайняти» на вільній аудиторії й додайте коментар, щоб інші бачили зайнятий кабінет.'
       : 'Пошук по поверхах із кількістю місць (включно з корпусом 3 «Хім-Біо») та бронювання на пару для ролей.';
   }
 
@@ -1929,7 +1913,7 @@
     const heroCardSrc = dark ? 'img/bot-card-dark.jpg' : 'img/bot-card-light.png';
     heroCardImg.src = heroCardSrc;
     heroCardWrap.dataset.zoom = heroCardSrc;
-    heroCardTag.textContent = dark ? 'Liquid Glass · темна тема' : 'Liquid Glass · світла тема';
+    heroCardTag.textContent = dark ? 'Темна картка' : 'Світла картка';
 
     setCardTheme(dark ? 'dark' : 'light');
     setRoomsView(dark ? 'book' : 'light');
