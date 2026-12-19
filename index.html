@@ -181,39 +181,37 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     background-color: var(--bg-base);
+    background-image: var(--bg-sheen);
     min-height: 100%;
     overflow-x: clip;
   }
   body {
     margin: 0;
+    position: relative;
     min-height: 100vh;
     min-height: 100dvh;
     font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     color: var(--text);
     background-color: var(--bg-base);
     -webkit-font-smoothing: antialiased;
-    isolation: isolate;
   }
   img { display: block; max-width: 100%; height: auto; }
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; }
 
-  /* Full-bleed Liquid Glass Aurora Canvas (anchored past notch, bottom bar & overscroll on iOS/Android) */
+  /* Full-bleed Liquid Glass Aurora Canvas */
   .aurora {
     position: fixed;
-    left: -24px;
-    right: -24px;
-    top: -260px;
-    bottom: -260px;
+    inset: -120px -24px;
     z-index: 0;
     pointer-events: none;
     background-color: var(--bg-base);
     background-image:
-      radial-gradient(92vw 60vh at 8% 14%, var(--orb-1) 0%, transparent 64%),
-      radial-gradient(84vw 56vh at 92% 16%, var(--orb-2) 0%, transparent 64%),
+      radial-gradient(92vw 60vh at 8% 12%, var(--orb-1) 0%, transparent 64%),
+      radial-gradient(84vw 56vh at 92% 14%, var(--orb-2) 0%, transparent 64%),
       radial-gradient(86vw 54vh at 50% 46%, var(--orb-5) 0%, transparent 66%),
-      radial-gradient(88vw 58vh at 88% 74%, var(--orb-3) 0%, transparent 66%),
-      radial-gradient(82vw 56vh at 12% 86%, var(--orb-4) 0%, transparent 66%),
+      radial-gradient(88vw 58vh at 88% 76%, var(--orb-3) 0%, transparent 66%),
+      radial-gradient(82vw 56vh at 12% 88%, var(--orb-4) 0%, transparent 66%),
       var(--bg-sheen);
     background-repeat: no-repeat;
   }
@@ -279,7 +277,9 @@
   .btn:active { transform: scale(0.97); }
   .btn-primary {
     color: #ffffff;
+    border: 0;
     background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+    background-clip: padding-box;
     box-shadow: 0 10px 26px rgba(37, 99, 235, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.32);
   }
   .btn-primary:hover {
@@ -1134,6 +1134,21 @@
 
   /* Tablet & Mobile (<= 960px) — Clean Unified Dynamic-Glass Island */
   @media (max-width: 960px) {
+    /* Absolute full-document aurora on mobile: zero iOS Safari fixed-viewport bottom gap! */
+    .aurora {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        radial-gradient(120vw 420px at 10% 3%, var(--orb-1) 0%, transparent 70%),
+        radial-gradient(110vw 420px at 92% 14%, var(--orb-2) 0%, transparent 70%),
+        radial-gradient(120vw 520px at 18% 36%, var(--orb-5) 0%, transparent 72%),
+        radial-gradient(115vw 500px at 86% 58%, var(--orb-3) 0%, transparent 72%),
+        radial-gradient(120vw 480px at 16% 80%, var(--orb-4) 0%, transparent 72%),
+        radial-gradient(110vw 460px at 85% 97%, var(--orb-1) 0%, transparent 74%),
+        var(--bg-sheen);
+    }
     .nav-wrap { height: calc(62px + env(safe-area-inset-top, 0px)); overflow: visible; }
     .nav {
       padding: 6px 8px 6px 9px;
@@ -1168,13 +1183,17 @@
       opacity: 0;
       transition: grid-template-rows 0.32s var(--ease), opacity 0.22s var(--ease), margin-top 0.28s var(--ease);
     }
+    .nav.open {
+      background: var(--glass-strong);
+      box-shadow: 0 18px 44px rgba(3, 9, 26, 0.28), inset 0 1px 0 var(--specular);
+    }
     .nav.open .nav-mobile-menu { grid-template-rows: 1fr; opacity: 1; margin-top: 8px; }
     .nav-mobile-inner { overflow: hidden; }
     .nav-mobile-list {
       display: flex;
       flex-direction: column;
       gap: 3px;
-      padding: 8px 2px 4px;
+      padding: 10px 4px 10px;
       border-top: 1px solid var(--border);
     }
     .nav-mobile-list a:not(.btn) {
@@ -1192,16 +1211,23 @@
     .nav-m-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--accent)); }
     .nav-m-chev { color: var(--hint); font-size: 17px; }
     .nav-mobile-list a.nav-m-cta {
-      margin-top: 8px;
+      margin-top: 10px;
       width: 100%;
       padding: 12px 16px;
       border: 0;
-      border-radius: 16px;
+      outline: 0;
+      border-radius: 999px;
       font-size: 14px;
       font-weight: 700;
       color: #ffffff;
+      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      background-clip: padding-box;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .nav-mobile-list a.nav-m-cta:hover {
+      transform: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
     }
 
     .hero-grid { grid-template-columns: 1fr; gap: 26px; }
@@ -1785,29 +1811,29 @@
     <div class="sec-head center">
       <span class="pill">Як це працює</span>
       <h2>Три кроки для старту</h2>
-      <p>Бот бере дані напряму з <code class="inline">dekanat.zu.edu.ua</code>, кешує розклад на 10 хв на власному сервері й не перевантажує сайт університету.</p>
+      <p>Дані оновлюються з <code class="inline">dekanat.zu.edu.ua</code> через кеш на власному сервері без навантаження на сайт університету.</p>
     </div>
 
     <div class="steps-grid">
       <div class="glass step-card">
         <div class="step-num">1</div>
-        <h3>Відкрий бота і прийми правила</h3>
-        <p>Запусти <code class="inline">@NLIF_UA_BOT</code>, прочитай Правила спільноти й Політику конфіденційності та натисни «Погоджуюсь».</p>
+        <h3>Запусти бота</h3>
+        <p>Відкрий <code class="inline">@NLIF_UA_BOT</code>, ознайомся з правилами та натисни «Погоджуюсь».</p>
       </div>
       <div class="glass step-card">
         <div class="step-num">2</div>
-        <h3>Обери групу або викладача</h3>
-        <p>Знайди свою групу у списку категорій або введи назву чи прізвище викладача в пошуку. Вибір збережеться автоматично.</p>
+        <h3>Обери групу чи викладача</h3>
+        <p>Знайди свою групу у списку або через пошук. Вибір збережеться автоматично.</p>
       </div>
       <div class="glass step-card">
         <div class="step-num">3</div>
-        <h3>Увімкни розсилки й Mini App</h3>
-        <p>Налаштуй ранкові або вечірні сповіщення, нагадування за 5–20 хв до пари, календар <code class="inline">.ics</code> і винеси Mini App на головний екран.</p>
+        <h3>Налаштуй сповіщення</h3>
+        <p>Увімкни розсилки, нагадування за 5–20 хв, календар <code class="inline">.ics</code> і ярлик Mini App.</p>
       </div>
     </div>
 
     <div class="glass cats-strip">
-      <strong>Охоплюємо всі 5 освітніх категорій ЖДУ та НЛІФ:</strong>
+      <strong>Усі 5 категорій ЖДУ та НЛІФ:</strong>
       <div class="cat-tags">
         <span class="cat-tag">Науковий ліцей (НЛІФ)</span>
         <span class="cat-tag">Бакалаврат</span>
@@ -1829,26 +1855,26 @@
           <h2>Навіщо ми зробили ФранкоБот</h2>
           <div class="story-prose">
             <p>
-              Ми створили ФранкоБот для ЖДУ ім. Івана Франка та НЛІФ за власною ініціативою, щоб покращити освітній процес і спростити щоденну роботу з розкладом як викладачам, так і студентам. Коли під час або після повітряної тривоги мобільний зв’язок ледь ловить, щоразу заходити на сайт деканату й шукати свою групу довго. Потрібен був легкий інструмент, який відкриває пари за секунду.
+              Ми створили ФранкоБот для ЖДУ ім. Івана Франка та НЛІФ за власною ініціативою, щоб спростити роботу з розкладом викладачам і студентам. За слабкого зв’язку після тривоги заходити на сайт деканату довго, а в Telegram пари відкриваються за секунду.
             </p>
             <p>
-              Спочатку ми спроєктували базову структуру й написали початковий код бота. Згодом до проєкту долучилася команда ІнфоЧек: разом розширили функціонал, створили вбудований Mini App, винесли сервіс на окремий сервер у ЄС і налагодили захист даних. Сьогодні бот працює для всіх 5 категорій університету та ліцею на волонтерській основі й оновлюється за відгуками викладачів і студентів.
+              Почали з базового коду бота, а згодом разом із командою ІнфоЧек додали Mini App, перенесли сервіс на сервер у ЄС і налаштували захист даних. Проєкт працює на волонтерській основі для всіх 5 категорій університету та ліцею.
             </p>
           </div>
         </div>
 
         <div class="story-facts">
           <div class="story-fact">
-            <strong>Власна ініціатива для ЖДУ та НЛІФ</strong>
-            <span>Некомерційний проєкт без реклами, створений для реальної щоденної зручності в навчанні.</span>
+            <strong>Власна ініціатива</strong>
+            <span>Некомерційний проєкт без реклами для ЖДУ та НЛІФ.</span>
           </div>
           <div class="story-fact">
-            <strong>Разом із командою ІнфоЧек</strong>
-            <span>Спільна розробка коду, Mini App, хостингу та системного журналу модерації.</span>
+            <strong>Разом з ІнфоЧек</strong>
+            <span>Спільна розробка, Mini App, хостинг у ЄС і журнал модерації.</span>
           </div>
           <div class="story-fact">
-            <strong>Живий розвиток за відгуками</strong>
-            <span>Збираємо пропозиції викладачів, старост і студентів та регулярно додаємо потрібні функції.</span>
+            <strong>Оновлення за відгуками</strong>
+            <span>Додаємо функції за запитами викладачів, старост і студентів.</span>
           </div>
         </div>
       </div>
@@ -1863,27 +1889,27 @@
       <div class="glass trust-card">
         <div><span class="pill pill-violet">Ролі та контроль</span></div>
         <h3>Перевірка викладачів і старост</h3>
-        <p>Переглядати розклад може кожен. Додавати домашні завдання й бронювати аудиторії можуть лише підтверджені ролі.</p>
+        <p>Розклад бачить кожен. Додавати ДЗ і бронювати аудиторії можуть лише підтверджені ролі.</p>
         <ul class="bullet-list trust-spacer">
           <li>
             <div class="b-ico">В</div>
             <div>
               <strong>Викладачі (1 акаунт на 1 викладача)</strong>
-              <span>Вхід за одноразовим 7-денним посиланням від адміністрації або заявка <code class="inline">/vykladach</code> у боті чи Mini App.</span>
+              <span>7-денне посилання від адміністрації або заявка <code class="inline">/vykladach</code> у боті чи Mini App.</span>
             </div>
           </li>
           <li>
             <div class="b-ico mint">С</div>
             <div>
               <strong>Старости (до 2 ролей на групу)</strong>
-              <span>Заявка <code class="inline">/starosta</code> з ручною перевіркою: не більше одного старости й одного заступника.</span>
+              <span>Заявка <code class="inline">/starosta</code> з ручною перевіркою: староста й заступник.</span>
             </div>
           </li>
           <li>
             <div class="b-ico">Ж</div>
             <div>
               <strong>Системний журнал</strong>
-              <span>Бот записує в закриту групу адміністраторів кожну дію з ДЗ, бронюванням аудиторій і ролями.</span>
+              <span>Усі дії з ДЗ, бронюванням і ролями фіксуються в закритій групі адмінів.</span>
             </div>
           </li>
         </ul>
@@ -1892,7 +1918,7 @@
       <div class="glass trust-card">
         <div><span class="pill pill-mint">Приватність</span></div>
         <h3>Мінімум даних і сервер у ЄС</h3>
-        <p>Ми зберігаємо лише технічний мінімум для доставки розкладу й роботи ролей. Ім’я та <code class="inline">@username</code> у базі не зберігаються, реклами й передачі даних третім особам немає.</p>
+        <p>Зберігаємо лише технічний мінімум. Ім’я та <code class="inline">@username</code> у базі не зберігаються, реклами й передачі даних немає.</p>
 
         <div class="trust-spacer">
           <div class="mini-metrics">
@@ -1912,7 +1938,7 @@
 
           <div class="forget-box">
             <span class="forget-cmd">/forget</span>
-            <span>Одна команда в боті одразу видаляє налаштування, підписки, ролі, броні аудиторій та історію сповіщень згідно із Законом України «Про захист персональних даних».</span>
+            <span>Видаляє налаштування, підписки, ролі, броні та історію сповіщень в один дотик за Законом України «Про захист персональних даних».</span>
           </div>
         </div>
       </div>
