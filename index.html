@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#eaf1fc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#070f21" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#07122a" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>ФранкоБот: розклад ЖДУ та НЛІФ у Telegram</title>
@@ -27,7 +27,7 @@
         ? saved
         : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.dataset.theme = theme;
-    const bg = theme === 'dark' ? '#070f21' : '#eaf1fc';
+      const bg = theme === 'dark' ? '#07122a' : '#eaf1fc';
       if (saved === 'dark' || saved === 'light') {
         document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
           m.removeAttribute('media');
@@ -47,32 +47,32 @@
     --radius: 26px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-    /* Light Liquid Glass palette */
+    /* Light Liquid Glass palette (cool ice-blue + deep navy ink) */
     --bg-base: #eaf1fc;
-    --bg-sheen: linear-gradient(155deg, rgba(219, 234, 254, 0.78) 0%, rgba(238, 244, 252, 0.45) 48%, rgba(209, 250, 229, 0.46) 100%);
+    --bg-sheen: linear-gradient(155deg, rgba(219, 234, 254, 0.84) 0%, rgba(238, 244, 253, 0.56) 52%, rgba(224, 236, 255, 0.72) 100%);
     --orb-1: rgba(37, 99, 235, 0.28);
-    --orb-2: rgba(16, 185, 129, 0.24);
-    --orb-3: rgba(99, 102, 241, 0.23);
-    --orb-4: rgba(14, 165, 233, 0.25);
-    --orb-5: rgba(30, 58, 138, 0.14);
+    --orb-2: rgba(59, 130, 246, 0.22);
+    --orb-3: rgba(99, 102, 241, 0.22);
+    --orb-4: rgba(14, 165, 233, 0.22);
+    --orb-5: rgba(30, 58, 138, 0.16);
 
-    --glass: rgba(255, 255, 255, 0.74);
-    --glass-sub: rgba(255, 255, 255, 0.64);
-    --glass-strong: rgba(255, 255, 255, 0.92);
-    --glass-nav: rgba(244, 248, 255, 0.82);
-    --glass-cta: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(235, 247, 255, 0.84) 100%);
+    --glass: rgba(255, 255, 255, 0.76);
+    --glass-sub: rgba(247, 250, 255, 0.68);
+    --glass-strong: rgba(255, 255, 255, 0.94);
+    --glass-nav: rgba(240, 246, 255, 0.86);
+    --glass-cta: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(233, 243, 255, 0.88) 100%);
     --specular: rgba(255, 255, 255, 0.96);
-    --border: rgba(15, 23, 42, 0.08);
-    --border-strong: rgba(15, 23, 42, 0.14);
-    --nav-border: rgba(255, 255, 255, 0.92);
+    --border: rgba(15, 35, 80, 0.09);
+    --border-strong: rgba(29, 78, 216, 0.16);
+    --nav-border: rgba(37, 99, 235, 0.16);
 
-    --text: #0b1220;
-    --body: #334155;
-    --hint: #55637a;
+    --text: #0b1b3a;
+    --body: #2c3e5e;
+    --hint: #536584;
 
     --accent: #2563eb;
     --accent-soft: rgba(37, 99, 235, 0.10);
-    --accent-border: rgba(37, 99, 235, 0.20);
+    --accent-border: rgba(37, 99, 235, 0.22);
     --accent-text: #1d4ed8;
 
     --mint-soft: rgba(16, 185, 129, 0.11);
@@ -86,79 +86,80 @@
     --amber-soft: rgba(245, 158, 11, 0.12);
     --amber-border: rgba(245, 158, 11, 0.26);
     --amber-text: #b45309;
-    --grad-1: #2563eb;
-    --grad-2: #0ea5e9;
-    --grad-3: #10b981;
+    --grad-1: #1d4ed8;
+    --grad-2: #2563eb;
+    --grad-3: #0ea5e9;
 
-    --device-bg: linear-gradient(145deg, #ffffff 0%, #dbe4f3 100%);
+    --device-bg: linear-gradient(145deg, #ffffff 0%, #d8e4f8 100%);
     --device-border: rgba(255, 255, 255, 0.98);
     --screen-bg: #eef3fa;
-    --seg-bg: rgba(15, 23, 42, 0.065);
+    --seg-bg: rgba(15, 35, 80, 0.07);
     --seg-active: #ffffff;
-    --seg-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
-    --forget-bg: rgba(37, 99, 235, 0.065);
+    --seg-shadow: 0 4px 12px rgba(15, 35, 80, 0.10);
+    --forget-bg: rgba(37, 99, 235, 0.07);
     --forget-cmd-bg: #ffffff;
 
-    --shadow-glass: 0 14px 36px rgba(15, 23, 42, 0.06), inset 0 1px 0 var(--specular);
-    --shadow-lift: 0 22px 52px rgba(15, 23, 42, 0.10), inset 0 1px 0 var(--specular);
-    --shadow-phone: 0 22px 54px rgba(15, 23, 42, 0.15), 0 4px 12px rgba(15, 23, 42, 0.06);
+    --shadow-glass: 0 14px 36px rgba(15, 35, 80, 0.065), inset 0 1px 0 var(--specular);
+    --shadow-lift: 0 22px 52px rgba(15, 35, 80, 0.11), inset 0 1px 0 var(--specular);
+    --shadow-phone: 0 22px 54px rgba(15, 35, 80, 0.16), 0 4px 12px rgba(15, 35, 80, 0.06);
   }
 
   html[data-theme="dark"] {
-    --bg-base: #070f21;
-    --bg-sheen: linear-gradient(155deg, #0d1d3d 0%, #071022 50%, #071b2b 100%);
-    --orb-1: rgba(37, 99, 235, 0.44);
-    --orb-2: rgba(16, 185, 129, 0.28);
-    --orb-3: rgba(99, 102, 241, 0.34);
-    --orb-4: rgba(14, 165, 233, 0.30);
-    --orb-5: rgba(29, 78, 216, 0.36);
+    /* Deep Navy Liquid Glass palette (predominantly rich dark blue) */
+    --bg-base: #07122a;
+    --bg-sheen: linear-gradient(155deg, #0f2554 0%, #07132c 52%, #0a1c44 100%);
+    --orb-1: rgba(37, 99, 235, 0.48);
+    --orb-2: rgba(29, 78, 216, 0.40);
+    --orb-3: rgba(79, 70, 229, 0.28);
+    --orb-4: rgba(14, 165, 233, 0.26);
+    --orb-5: rgba(30, 64, 175, 0.38);
 
-    --glass: rgba(18, 28, 48, 0.68);
-    --glass-sub: rgba(12, 20, 38, 0.62);
-    --glass-strong: rgba(26, 38, 62, 0.90);
-    --glass-nav: rgba(11, 18, 34, 0.84);
-    --glass-cta: linear-gradient(135deg, rgba(20, 32, 56, 0.86) 0%, rgba(12, 34, 52, 0.82) 100%);
-    --specular: rgba(255, 255, 255, 0.14);
-    --border: rgba(255, 255, 255, 0.10);
-    --border-strong: rgba(255, 255, 255, 0.18);
-    --nav-border: rgba(255, 255, 255, 0.13);
+    --glass: rgba(14, 30, 64, 0.72);
+    --glass-sub: rgba(10, 22, 50, 0.68);
+    --glass-strong: rgba(20, 41, 84, 0.90);
+    --glass-nav: rgba(12, 27, 62, 0.84);
+    --glass-cta: linear-gradient(135deg, rgba(16, 36, 78, 0.88) 0%, rgba(11, 27, 60, 0.86) 100%);
+    --specular: rgba(191, 219, 254, 0.18);
+    --border: rgba(147, 197, 253, 0.14);
+    --border-strong: rgba(147, 197, 253, 0.24);
+    --nav-border: rgba(147, 197, 253, 0.24);
 
-    --text: #f8fafc;
-    --body: #cbd5e1;
-    --hint: #94a3b8;
+    --text: #f1f5ff;
+    --body: #cbd8f0;
+    --hint: #8fa6cc;
 
     --accent: #38bdf8;
-    --accent-soft: rgba(56, 189, 248, 0.14);
-    --accent-border: rgba(56, 189, 248, 0.30);
-    --accent-text: #7dd3fc;
+    --accent-soft: rgba(59, 130, 246, 0.20);
+    --accent-border: rgba(96, 165, 250, 0.36);
+    --accent-text: #93c5fd;
 
     --mint-soft: rgba(52, 211, 153, 0.14);
     --mint-border: rgba(52, 211, 153, 0.28);
     --mint-text: #6ee7b7;
 
-    --violet-soft: rgba(167, 139, 250, 0.15);
-    --violet-border: rgba(167, 139, 250, 0.30);
-    --violet-text: #c4b5fd;
+    --violet-soft: rgba(129, 140, 248, 0.18);
+    --violet-border: rgba(165, 180, 252, 0.32);
+    --violet-text: #c7d2fe;
 
     --amber-soft: rgba(251, 191, 36, 0.14);
     --amber-border: rgba(251, 191, 36, 0.30);
     --amber-text: #fcd34d;
     --grad-1: #60a5fa;
     --grad-2: #38bdf8;
-    --grad-3: #34d399;
+    --grad-3: #818cf8;
 
-    --device-bg: linear-gradient(145deg, #1e2d48 0%, #0d1629 100%);
-    --device-border: rgba(255, 255, 255, 0.18);
-    --screen-bg: #0c1322;
-    --seg-bg: rgba(255, 255, 255, 0.08);
-    --seg-active: rgba(255, 255, 255, 0.18);
-    --seg-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
-    --forget-bg: rgba(56, 189, 248, 0.10);
-    --forget-cmd-bg: rgba(15, 23, 42, 0.88);
+    --device-bg: linear-gradient(145deg, #1b3466 0%, #0b1938 100%);
+    --device-border: rgba(147, 197, 253, 0.24);
+    --screen-bg: #0b152b;
+    --seg-bg: rgba(147, 197, 253, 0.11);
+    --seg-active: rgba(59, 130, 246, 0.34);
+    --seg-shadow: 0 4px 14px rgba(4, 10, 28, 0.38);
+    --forget-bg: rgba(59, 130, 246, 0.14);
+    --forget-cmd-bg: rgba(11, 25, 56, 0.90);
 
-    --shadow-glass: 0 16px 38px rgba(0, 0, 0, 0.36), inset 0 1px 0 var(--specular);
-    --shadow-lift: 0 26px 56px rgba(0, 0, 0, 0.48), inset 0 1px 0 var(--specular);
-    --shadow-phone: 0 26px 60px rgba(0, 0, 0, 0.52), 0 6px 18px rgba(0, 0, 0, 0.28);
+    --shadow-glass: 0 16px 38px rgba(3, 9, 26, 0.42), inset 0 1px 0 var(--specular);
+    --shadow-lift: 0 26px 56px rgba(3, 9, 26, 0.54), inset 0 1px 0 var(--specular);
+    --shadow-phone: 0 26px 60px rgba(3, 9, 26, 0.56), 0 6px 18px rgba(3, 9, 26, 0.32);
   }
 
   /* WebKit/Safari-safe dual-theme image switching (pure opacity crossfade, never display:none) */
@@ -2031,7 +2032,7 @@
   function applyTheme(theme, persist = false) {
     const next = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.dataset.theme = next;
-    const bg = next === 'dark' ? '#070f21' : '#eaf1fc';
+    const bg = next === 'dark' ? '#07122a' : '#eaf1fc';
     if (persist) {
       document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
         m.removeAttribute('media');
